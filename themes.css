@@ -1095,3 +1095,64 @@ html[data-theme="cherteya_new"] ::-webkit-scrollbar-thumb:hover {
         top: -9px !important;
     }
 }
+/* ==========================================================================
+   ФИКСЫ СЕТКИ, ОТСТУПОВ И КОНТРАСТА (cherteya_new)
+   ========================================================================== */
+
+/* 1. Жёстко выравниваем ширину всех карточек и высоту постеров в плитке */
+html[data-theme="cherteya_new"] .movies-grid {
+    padding: 36px 20px 24px !important;
+    align-items: stretch;
+}
+
+html[data-theme="cherteya_new"] .card-view-item {
+    min-width: 0 !important;
+    width: 100% !important;
+}
+
+html[data-theme="cherteya_new"] .card-top {
+    flex-shrink: 0 !important;
+}
+
+html[data-theme="cherteya_new"] .card-content {
+    min-width: 0 !important;
+}
+
+/* 2. Аккуратный скотч и отступ для бейджей «ФИЛЬМ» / «В ОЧЕРЕДИ» */
+html[data-theme="cherteya_new"] .card-view-item::before {
+    width: 58px !important;
+    height: 17px !important;
+    top: -10px !important;
+}
+
+html[data-theme="cherteya_new"] .card-overlay {
+    padding: 13px 8px 10px !important;
+}
+
+/* 3. Бирка ✦ на линии шапки чуть аккуратнее, чтобы не касалась карточек */
+html[data-theme="cherteya_new"] .header::after {
+    font-size: 16px !important;
+    padding: 1px 12px !important;
+    bottom: -14px !important;
+}
+
+/* 4. Тёплые разделители внутри карточек и контраст в счётчиках */
+html[data-theme="cherteya_new"] .card-content > div[style*="border-bottom"] {
+    border-bottom-color: rgba(43, 26, 18, 0.22) !important;
+}
+
+html[data-theme="cherteya_new"] .stat-pill strong[style*="--cute-pink"] {
+    color: #FF9EB5 !important;
+}
+
+/* 5. Читаемый разделитель «Просмотрено / Брошено» на светлой бумаге */
+html[data-theme="cherteya_new"] .movies-grid > div[style*="grid-column"] div[style*="border-top"],
+html[data-theme="cherteya_new"] .movies-grid > div[style*="grid-column"] div[style*="border-bottom"] {
+    border-color: rgba(43, 26, 18, 0.3) !important;
+}
+
+html[data-theme="cherteya_new"] .movies-grid > div[style*="grid-column"] span,
+html[data-theme="cherteya_new"] td[colspan="6"] span {
+    color: var(--cn-ink) !important;
+    text-shadow: 2px 2px 0 var(--cn-yellow) !important;
+}

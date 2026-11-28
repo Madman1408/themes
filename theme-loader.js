@@ -3,23 +3,45 @@
     const DEFAULT_THEME = 'cherteya_old';
 
     const FLOATING_STICKERS = [
-        // 1. Кружка-лягушка с анимированным дымком
+        // 1. Белая кружка на зелёной подставке-лягушке с анимированным дымком
         {
             name: 'mug',
-            sizeMult: 1.02,
-            svg: `<svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
-                <path class="cnew-steam cnew-steam-1" d="M25 22 Q21 15 26 9" fill="none" stroke="#FFFDF8" stroke-width="2.6" stroke-linecap="round"/>
-                <path class="cnew-steam cnew-steam-2" d="M36 20 Q40 13 35 6" fill="none" stroke="#FFFDF8" stroke-width="2.6" stroke-linecap="round"/>
-                <path d="M51 39 C60 39 60 51 51 51" fill="none" stroke="#FFFDF8" stroke-width="5.5" stroke-linecap="round"/>
-                <path d="M51 39 C60 39 60 51 51 51" fill="none" stroke="#2B1A12" stroke-width="2.2" stroke-linecap="round"/>
-                <circle cx="23" cy="28" r="7" fill="#6F8A48" stroke="#2B1A12" stroke-width="2.4"/>
-                <circle cx="43" cy="28" r="7" fill="#6F8A48" stroke="#2B1A12" stroke-width="2.4"/>
-                <path d="M21 28 Q23 26 25 28" fill="none" stroke="#2B1A12" stroke-width="1.8" stroke-linecap="round"/>
-                <path d="M41 28 Q43 26 45 28" fill="none" stroke="#2B1A12" stroke-width="1.8" stroke-linecap="round"/>
-                <circle cx="33" cy="44" r="19" fill="#6F8A48" stroke="#2B1A12" stroke-width="2.6"/>
-                <circle cx="33" cy="44" r="14.5" fill="#F6ECD9" stroke="#2B1A12" stroke-width="1.8"/>
-                <circle cx="33" cy="44" r="12" fill="#B5754A"/>
-                <ellipse cx="29" cy="40" rx="4" ry="2.2" fill="#D59A6E" opacity="0.6" transform="rotate(-25 29 40)"/>
+            sizeMult: 1.08,
+            svg: `<svg viewBox="0 0 86 84" xmlns="http://www.w3.org/2000/svg">
+                <!-- Анимированный дымок -->
+                <path class="cnew-steam cnew-steam-1" d="M31 18 Q27 11 32 5" fill="none" stroke="#FFFDF8" stroke-width="2.5" stroke-linecap="round"/>
+                <path class="cnew-steam cnew-steam-2" d="M43 16 Q47 9 42 3" fill="none" stroke="#FFFDF8" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Общий тёмный контур зелёной подставки с ушками -->
+                <g fill="#3B1D14" stroke="#3B1D14" stroke-width="5.6" stroke-linejoin="round">
+                    <circle cx="20.5" cy="25.5" r="9.2"/>
+                    <circle cx="55.5" cy="25.5" r="9.2"/>
+                    <circle cx="38" cy="48" r="27"/>
+                </g>
+                <!-- Оливковая заливка подставки (без швов между ушками и кругом) -->
+                <g fill="#5C7934">
+                    <circle cx="20.5" cy="25.5" r="9.2"/>
+                    <circle cx="55.5" cy="25.5" r="9.2"/>
+                    <circle cx="38" cy="48" r="27"/>
+                </g>
+                <!-- Три бордовых штриха на каждом ушке -->
+                <g stroke="#4E1F1B" stroke-width="2.3" stroke-linecap="round">
+                    <line x1="17.2" y1="26.5" x2="15.2" y2="23.2"/>
+                    <line x1="20.2" y1="25.2" x2="19.8" y2="21.0"/>
+                    <line x1="23.2" y1="25.8" x2="24.5" y2="22.0"/>
+                    <line x1="52.8" y1="25.8" x2="51.5" y2="22.0"/>
+                    <line x1="55.8" y1="25.2" x2="56.2" y2="21.0"/>
+                    <line x1="58.8" y1="26.5" x2="60.8" y2="23.2"/>
+                </g>
+                <!-- Сплошная белая ручка кружки справа -->
+                <path d="M59 44.5 L74.5 47.2 C78.8 48 79.8 51.2 79.2 54.4 C78.6 57.4 76 59.4 71.8 58.6 L57.5 55.8 Z" fill="#FFFDF9" stroke="#3B1D14" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M58.5 53.5 L72.2 56.2 C75.2 56.8 77.2 55.6 77.8 53.8" fill="none" stroke="#E5DDD2" stroke-width="2" stroke-linecap="round"/>
+                <!-- Белый ободок кружки + тёплый золотистый внутренний кант -->
+                <circle cx="38" cy="48" r="22.2" fill="#FFFDF9" stroke="#3B1D14" stroke-width="2.5"/>
+                <circle cx="38" cy="48" r="20.0" fill="#F2CA52"/>
+                <!-- Напиток: тёмная тень сверху-справа + светлая дуга какао снизу-слева -->
+                <circle cx="38" cy="48" r="18.2" fill="#8A4E35" stroke="#4D2619" stroke-width="1.2"/>
+                <path d="M27.2 33.4 A18.2 18.2 0 1 0 49.4 62.2 C51.2 49.2 42.8 36.2 27.2 33.4 Z" fill="#C9784E"/>
+                <path d="M23.5 41.5 A16 16 0 0 1 35 31.8" fill="none" stroke="#E29A71" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
             </svg>`
         },
         // 2. Батончик Snickers с сердечком
@@ -36,20 +58,33 @@
                 <path d="M66 25 C66 25 61.5 21.8 61.5 18.8 C61.5 17.3 62.7 16.3 64 16.3 C64.9 16.3 65.6 16.9 66 17.7 C66.4 16.9 67.1 16.3 68 16.3 C69.3 16.3 70.5 17.3 70.5 18.8 C70.5 21.8 66 25 66 25 Z" fill="#FAF3E4" stroke="#2B1A12" stroke-width="1.2"/>
             </svg>`
         },
-        // 3. Очки в оливково-коричневой оправе
+        // 3. Очки Wayfarer в оливковой оправе со сложенными дужками
         {
             name: 'glasses',
-            sizeMult: 1.12,
-            svg: `<svg viewBox="0 0 84 42" xmlns="http://www.w3.org/2000/svg">
-                <path d="M35 20 Q42 15 49 20" fill="none" stroke="#2B1A12" stroke-width="3.2" stroke-linecap="round"/>
-                <path d="M4 17 L11 18" stroke="#2B1A12" stroke-width="3.2" stroke-linecap="round"/>
-                <path d="M73 18 L80 17" stroke="#2B1A12" stroke-width="3.2" stroke-linecap="round"/>
-                <rect x="10" y="10" width="26" height="22" rx="10" fill="rgba(255,244,210,0.45)" stroke="#5D6B37" stroke-width="4.5"/>
-                <rect x="10" y="10" width="26" height="22" rx="10" fill="none" stroke="#2B1A12" stroke-width="2"/>
-                <rect x="48" y="10" width="26" height="22" rx="10" fill="rgba(255,244,210,0.45)" stroke="#5D6B37" stroke-width="4.5"/>
-                <rect x="48" y="10" width="26" height="22" rx="10" fill="none" stroke="#2B1A12" stroke-width="2"/>
-                <path d="M16 16 L22 14" stroke="#FFFDF8" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
-                <path d="M54 16 L60 14" stroke="#FFFDF8" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+            sizeMult: 1.24,
+            svg: `<svg viewBox="0 0 104 48" xmlns="http://www.w3.org/2000/svg">
+                <!-- Сложенные дужки сзади линз (тёмный контур + приглушённая заливка) -->
+                <g fill="none" stroke-linecap="round">
+                    <path d="M16 16 C38 19 64 25 91 37" stroke="#3B1D14" stroke-width="10"/>
+                    <path d="M16 16 C38 19 64 25 91 37" stroke="#5E5D4F" stroke-width="5.2"/>
+                    <path d="M88 16 C66 19 40 25 13 37" stroke="#3B1D14" stroke-width="10"/>
+                    <path d="M88 16 C66 19 40 25 13 37" stroke="#535648" stroke-width="5.2"/>
+                </g>
+                <!-- Полупрозрачные линзы с лёгким бликом -->
+                <path d="M15 16.5 C24 15.2 37 15.8 43.5 17.5 C44.5 28 40 36.8 29 36.8 C18 36.8 14 28.5 15 16.5 Z" fill="rgba(255,248,230,0.16)"/>
+                <path d="M89 16.5 C80 15.2 67 15.8 60.5 17.5 C59.5 28 64 36.8 75 36.8 C86 36.8 90 28.5 89 16.5 Z" fill="rgba(255,248,230,0.16)"/>
+                <path d="M19 21 L26 18.5" stroke="#FFFDF8" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+                <path d="M65 21 L72 18.5" stroke="#FFFDF8" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+                <!-- Основная оливковая оправа Wayfarer с толстым мостиком и уголками -->
+                <path fill="#637E35" stroke="#3B1D14" stroke-width="2.7" stroke-linejoin="round" fill-rule="evenodd" d="
+                    M8.5 9.5 L15.5 9.5 L17 11.2 C28 10.6 41 11.5 47 13.2 Q52 14.4 57 13.2 C63 11.5 76 10.6 87 11.2 L88.5 9.5 L95.5 9.5
+                    Q98 9.5 98 12 L97.5 16.5 Q97 19 94.8 20 C94.2 31.5 88.8 41.8 75 41.8 C63 41.8 58 34.5 56.5 25.5
+                    Q52 21.8 47.5 25.5 C46 34.5 41 41.8 29 41.8 C15.2 41.8 9.8 31.5 9.2 20 Q7 19 6.5 16.5 L6 12 Q6 9.5 8.5 9.5 Z
+                    M15 16.5 C24 15.2 37 15.8 43.5 17.5 C44.5 28 40 36.8 29 36.8 C18 36.8 14 28.5 15 16.5 Z
+                    M89 16.5 C80 15.2 67 15.8 60.5 17.5 C59.5 28 64 36.8 75 36.8 C86 36.8 90 28.5 89 16.5 Z
+                "/>
+                <!-- Светлый блик по верхнему краю оправы -->
+                <path d="M18 13.2 C28 12.6 39 13.2 45.5 14.6 M58.5 14.6 C65 13.2 76 12.6 86 13.2" fill="none" stroke="#85A24C" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/>
             </svg>`
         },
         // 4. Карандашик
@@ -329,6 +364,7 @@
     }
 
     function mountCherteyaNewExtras() {
+        if (document.documentElement.getAttribute('data-theme') !== 'cherteya_new') return;
         mountCherteyaNewAmbient();
         mountCustomSelects();
     }
@@ -343,7 +379,7 @@
             if (document.body) {
                 mountCherteyaNewExtras();
                 if (document.readyState === 'loading') {
-                    document.addEventListener('DOMContentLoaded', mountCustomSelects, { once: true });
+                    document.addEventListener('DOMContentLoaded', mountCherteyaNewExtras, { once: true });
                 }
             } else {
                 document.addEventListener('DOMContentLoaded', mountCherteyaNewExtras, { once: true });
@@ -353,10 +389,12 @@
         }
     }
 
-    function applyTheme(name) {
+    function applyTheme(name, persist = true) {
         const clean = (name || DEFAULT_THEME).trim();
         document.documentElement.setAttribute('data-theme', clean);
-        try { localStorage.setItem(STORAGE_KEY, clean); } catch (e) {}
+        if (persist) {
+            try { localStorage.setItem(STORAGE_KEY, clean); } catch (e) {}
+        }
         syncAmbient(clean);
         window.dispatchEvent(new CustomEvent('siteThemeChanged', { detail: { theme: clean } }));
     }
@@ -364,7 +402,7 @@
     const params = new URLSearchParams(window.location.search);
     const urlTheme = params.get('siteTheme') || params.get('theme');
     if (urlTheme) {
-        applyTheme(urlTheme);
+        applyTheme(urlTheme, false);
         return;
     }
 
@@ -378,13 +416,17 @@
 
     if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
         fetch('/themes/theme.json?t=' + Date.now(), { cache: 'no-store' })
-            .then(r => r.ok ? r.json() : null)
-            .then(data => {
-                if (data && data.theme) applyTheme(data.theme);
-                else if (!document.documentElement.getAttribute('data-theme')) applyTheme(DEFAULT_THEME);
+            .then(r => {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.json();
             })
-            .catch(() => {
-                if (!document.documentElement.getAttribute('data-theme')) applyTheme(DEFAULT_THEME);
+            .then(data => {
+                if (data && data.theme) applyTheme(data.theme, true);
+                else applyTheme(DEFAULT_THEME, true);
+            })
+            .catch(err => {
+                console.warn('[ThemeLoader] Ошибка загрузки /themes/theme.json:', err);
+                if (!document.documentElement.getAttribute('data-theme')) applyTheme(DEFAULT_THEME, false);
             });
     }
 })();

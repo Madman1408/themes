@@ -8,6 +8,7 @@
 
 /* ==========================================================================
    ТЕМА: cherteya NEW — Уютный Скетчбук & Стикербук
+   (Старая тема cherteya_old не переопределяется и остаётся 1-в-1 оригиналом)
    ========================================================================== */
 
 html[data-theme="cherteya_new"] {
@@ -37,21 +38,38 @@ html[data-theme="cherteya_new"] {
     --cn-leather-dark: #B34F15;
     --cn-mint-bright: #34D899;
     --cn-yellow: #FEF08A;
+    --cn-orange-note: #FDBA74;
+    --cn-green-note: #A7F3D0;
+    --cn-coral: #F9735B;
     --cn-purple: #5B558A;
+
+    /* Фирменный волнистый узор скотча (как рожки маскота и стикер COMMANDS) */
+    --cn-wavy-tape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Crect width='44' height='22' fill='%2334D899'/%3E%3Cpath d='M-6 6 Q5 1 16 6 T38 6 T60 6' fill='none' stroke='%23164B35' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M-6 15 Q5 20 16 15 T38 15 T60 15' fill='none' stroke='%23164B35' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+
+    /* Цвета для WebGL-шейдера в OBS-оверлеях */
+    --shader-c1: 0.14, 0.08, 0.04;
+    --shader-c2: 0.92, 0.50, 0.22;
+    --shader-c3: 0.22, 0.85, 0.60;
+    --shader-c4: 0.98, 0.85, 0.40;
 }
 
-/* --- Анимации --- */
+/* --- Ключевые анимации --- */
 @keyframes cnewSunDrift {
-    0%   { transform: translate3d(-4%, -2%, 0) rotate(-18deg) scale(1); opacity: 0.42; }
-    50%  { transform: translate3d(4%, 2%, 0) rotate(-16deg) scale(1.04); opacity: 0.62; }
-    100% { transform: translate3d(-4%, -2%, 0) rotate(-18deg) scale(1); opacity: 0.42; }
+    0%   { transform: translate3d(-4%, -2%, 0) rotate(-18deg) scale(1); opacity: 0.45; }
+    50%  { transform: translate3d(4%, 2%, 0) rotate(-16deg) scale(1.05); opacity: 0.68; }
+    100% { transform: translate3d(-4%, -2%, 0) rotate(-18deg) scale(1); opacity: 0.45; }
+}
+
+@keyframes cnewShadowSway {
+    0%, 100% { transform: translate3d(0, 0, 0) skewX(-16deg); opacity: 0.26; }
+    50%      { transform: translate3d(2.5%, 1.5%, 0) skewX(-13deg); opacity: 0.36; }
 }
 
 @keyframes cnewMoteFloat {
-    0%   { transform: translate3d(0, 105vh, 0) rotate(0deg) scale(0.7); opacity: 0; }
-    12%  { opacity: 0.78; }
-    85%  { opacity: 0.68; }
-    100% { transform: translate3d(var(--drift, 20px), -10vh, 0) rotate(220deg) scale(1.1); opacity: 0; }
+    0%   { transform: translate3d(0, 106vh, 0) rotate(0deg) scale(0.65); opacity: 0; }
+    14%  { opacity: 0.82; }
+    84%  { opacity: 0.72; }
+    100% { transform: translate3d(var(--drift, 24px), -10vh, 0) rotate(220deg) scale(1.12); opacity: 0; }
 }
 
 @keyframes cnewCardPop {
@@ -61,26 +79,26 @@ html[data-theme="cherteya_new"] {
 
 @keyframes cnewStickerBob {
     0%, 100% { transform: translateY(0) rotate(-1.5deg); }
-    50%      { transform: translateY(-10px) rotate(1.5deg); }
+    50%      { transform: translateY(-11px) rotate(1.5deg); }
 }
 
 @keyframes cnewLeafWiggle {
-    0%, 100% { transform: rotate(-7deg) scale(1); }
+    0%, 100% { transform: rotate(-8deg) scale(1); }
     50%      { transform: rotate(9deg) scale(1.12); }
 }
 
 @keyframes cnewShimmer {
     0%   { transform: translateX(-140%) skewX(-24deg); }
-    100% { transform: translateX(260%) skewX(-24deg); }
+    100% { transform: translateX(280%) skewX(-24deg); }
 }
 
 @keyframes cnewDiceWiggle {
     0%, 100% { transform: rotate(0deg); }
-    25%      { transform: rotate(-6deg); }
-    75%      { transform: rotate(6deg); }
+    25%      { transform: rotate(-7deg); }
+    75%      { transform: rotate(7deg); }
 }
 
-/* --- Фоновый слой солнечного стола --- */
+/* --- Фон деревянного стола и живое освещение --- */
 html[data-theme="cherteya_new"] #starsCanvas {
     display: none !important;
 }
@@ -88,16 +106,16 @@ html[data-theme="cherteya_new"] #starsCanvas {
 html[data-theme="cherteya_new"] body {
     background-color: #6E4427 !important;
     background-image:
-        radial-gradient(ellipse at 18% 12%, rgba(255, 224, 150, 0.34) 0%, transparent 52%),
-        radial-gradient(ellipse at 86% 85%, rgba(52, 216, 153, 0.16) 0%, transparent 48%),
+        radial-gradient(ellipse at 16% 10%, rgba(255, 226, 154, 0.36) 0%, transparent 50%),
+        radial-gradient(ellipse at 86% 84%, rgba(52, 216, 153, 0.16) 0%, transparent 46%),
         repeating-linear-gradient(
             90deg,
-            rgba(43, 26, 18, 0.06) 0px,
-            rgba(43, 26, 18, 0.06) 3px,
+            rgba(43, 26, 18, 0.055) 0px,
+            rgba(43, 26, 18, 0.055) 3px,
             transparent 3px,
-            transparent 38px
+            transparent 40px
         ),
-        linear-gradient(155deg, #8A5833 0%, #6B4124 52%, #4D2D18 100%) !important;
+        linear-gradient(155deg, #8F5C36 0%, #6D4325 52%, #4D2D18 100%) !important;
     background-attachment: fixed !important;
     color: var(--cn-ink);
 }
@@ -118,16 +136,32 @@ html[data-theme="cherteya_new"] body::before {
     position: absolute;
     inset: -35%;
     background: repeating-linear-gradient(
-        112deg,
+        114deg,
         transparent 0%,
         transparent 11%,
         rgba(255, 241, 194, 0.11) 14%,
-        rgba(255, 241, 194, 0.18) 19%,
+        rgba(255, 241, 194, 0.19) 19%,
         rgba(255, 241, 194, 0.08) 23%,
         transparent 27%
     );
     filter: blur(18px);
     animation: cnewSunDrift 18s ease-in-out infinite;
+    will-change: transform, opacity;
+}
+
+.cnew-leaf-shadows {
+    position: absolute;
+    inset: -20%;
+    background: repeating-linear-gradient(
+        -32deg,
+        transparent 0%,
+        transparent 19%,
+        rgba(34, 18, 9, 0.22) 23%,
+        rgba(34, 18, 9, 0.08) 27%,
+        transparent 33%
+    );
+    filter: blur(22px);
+    animation: cnewShadowSway 22s ease-in-out infinite;
     will-change: transform, opacity;
 }
 
@@ -139,19 +173,19 @@ html[data-theme="cherteya_new"] body::before {
 .cnew-mote {
     position: absolute;
     top: 0;
-    color: rgba(255, 244, 210, 0.72);
-    text-shadow: 0 0 8px rgba(254, 240, 138, 0.65);
+    color: rgba(255, 244, 210, 0.78);
+    text-shadow: 0 0 8px rgba(254, 240, 138, 0.7);
     animation: cnewMoteFloat linear infinite;
     will-change: transform, opacity;
     user-select: none;
 }
 .cnew-mote.is-mint {
-    color: rgba(52, 216, 153, 0.75);
-    text-shadow: 0 0 10px rgba(52, 216, 153, 0.6);
+    color: rgba(52, 216, 153, 0.82);
+    text-shadow: 0 0 10px rgba(52, 216, 153, 0.65);
 }
 .cnew-mote.is-warm {
-    color: rgba(253, 224, 71, 0.8);
-    text-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
+    color: rgba(253, 224, 71, 0.85);
+    text-shadow: 0 0 10px rgba(245, 158, 11, 0.65);
 }
 
 html[data-theme="cherteya_new"] .main-wrapper {
@@ -159,17 +193,18 @@ html[data-theme="cherteya_new"] .main-wrapper {
     z-index: 2;
 }
 
-/* Боковые арты — эффект белой стикер-вырубки и плавного покачивания */
+/* Боковые арты — белая стикер-вырубка и лёгкое парение */
 html[data-theme="cherteya_new"] .girl-img,
 html[data-theme="cherteya_new"] .modal-girl-img {
     filter:
         drop-shadow(0 0 2px #FFFDF8)
         drop-shadow(0 0 2px #FFFDF8)
+        drop-shadow(0 0 1px var(--cn-ink))
         drop-shadow(6px 12px 18px rgba(43, 26, 18, 0.45));
     animation: cnewStickerBob 6.5s ease-in-out infinite;
 }
 
-/* --- Главный скетчбук (Оранжевая обложка + Кремовая бумага в клетку) --- */
+/* --- Главный скетчбук (Оранжевая кожаная обложка + Кремовая клетка) --- */
 html[data-theme="cherteya_new"] .container {
     background: linear-gradient(145deg, #E2782E 0%, #C85B1B 55%, #A94712 100%) !important;
     backdrop-filter: none !important;
@@ -178,13 +213,13 @@ html[data-theme="cherteya_new"] .container {
     border-radius: 26px !important;
     padding: 10px !important;
     box-shadow:
-        10px 12px 0 rgba(43, 26, 18, 0.52),
+        10px 12px 0 rgba(43, 26, 18, 0.55),
         0 24px 55px rgba(26, 13, 6, 0.55) !important;
 }
 
 html[data-theme="cherteya_new"] .container::before {
     top: 4px; left: 4px; right: 4px; bottom: 4px;
-    border: 2px dashed rgba(255, 240, 210, 0.55) !important;
+    border: 2px dashed rgba(255, 240, 210, 0.58) !important;
     border-radius: 20px !important;
 }
 
@@ -196,12 +231,12 @@ html[data-theme="cherteya_new"] .content-wrapper {
     background-size: 26px 26px !important;
     border: 2.5px solid var(--cn-ink) !important;
     border-radius: 17px !important;
-    box-shadow: inset 0 0 35px rgba(139, 90, 43, 0.12) !important;
+    box-shadow: inset 0 0 38px rgba(139, 90, 43, 0.12) !important;
 }
 
 /* --- Шапка скетчбука --- */
 html[data-theme="cherteya_new"] .header {
-    background: linear-gradient(180deg, rgba(254, 240, 138, 0.28) 0%, rgba(250, 243, 228, 0) 100%) !important;
+    background: linear-gradient(180deg, rgba(254, 240, 138, 0.3) 0%, rgba(250, 243, 228, 0) 100%) !important;
     border-bottom: 2.5px dashed rgba(43, 26, 18, 0.28) !important;
 }
 
@@ -233,7 +268,7 @@ html[data-theme="cherteya_new"] .header-top h1::after {
     animation-delay: -1.7s;
 }
 
-/* --- Кнопки шапки (Стикерный стиль) --- */
+/* --- Кнопки в шапке --- */
 html[data-theme="cherteya_new"] .back-btn {
     background: var(--cn-paper-bright) !important;
     color: var(--cn-ink) !important;
@@ -266,8 +301,8 @@ html[data-theme="cherteya_new"] .my-tops-btn::after {
     content: '';
     position: absolute;
     top: 0; left: 0; width: 45%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
-    animation: cnewShimmer 3.8s ease-in-out infinite;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+    animation: cnewShimmer 3.6s ease-in-out infinite;
     pointer-events: none;
 }
 html[data-theme="cherteya_new"] .my-tops-btn:hover {
@@ -304,7 +339,7 @@ html[data-theme="cherteya_new"] .creator-badge:hover .creator-name {
     text-shadow: none !important;
 }
 
-/* --- Поиск, фильтры, кнопки --- */
+/* --- Поиск, фильтры и кнопки управления --- */
 html[data-theme="cherteya_new"] .search-box,
 html[data-theme="cherteya_new"] .sort-select {
     background-color: var(--cn-paper-bright) !important;
@@ -342,7 +377,11 @@ html[data-theme="cherteya_new"] .random-btn {
 html[data-theme="cherteya_new"] .random-btn:hover {
     transform: translate(-2px, -2px);
     box-shadow: 5px 5px 0 var(--cn-ink) !important;
-    animation: cnewDiceWiggle 0.4s ease;
+    animation: cnewDiceWiggle 0.42s ease;
+}
+html[data-theme="cherteya_new"] .random-btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--cn-ink) !important;
 }
 
 html[data-theme="cherteya_new"] .view-toggle-btn {
@@ -358,18 +397,23 @@ html[data-theme="cherteya_new"] .view-toggle-btn:hover {
     transform: translate(-2px, -2px);
     box-shadow: 5px 5px 0 var(--cn-ink) !important;
 }
+html[data-theme="cherteya_new"] .view-toggle-btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--cn-ink) !important;
+}
 
-/* --- Панель статистики (Контрастные стикеры-таблетки) --- */
+/* --- Панель счётчиков (контрастные стикеры-таблетки) --- */
 html[data-theme="cherteya_new"] .stat-pill {
     background: var(--cn-ink) !important;
     color: #F6ECD9 !important;
     border: 2px solid var(--cn-ink) !important;
-    box-shadow: 0 0 0 2px var(--cn-paper-bright), 3px 3px 0 2px rgba(43, 26, 18, 0.3) !important;
+    box-shadow: 0 0 0 2px var(--cn-paper-bright), 3px 3px 0 2px rgba(43, 26, 18, 0.28) !important;
     padding: 5px 13px !important;
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 html[data-theme="cherteya_new"] .stat-pill:hover {
     transform: translateY(-2px);
+    box-shadow: 0 0 0 2px var(--cn-paper-bright), 4px 5px 0 2px rgba(43, 26, 18, 0.35) !important;
 }
 html[data-theme="cherteya_new"] .stat-pill strong {
     color: var(--cn-mint-bright);
@@ -379,10 +423,10 @@ html[data-theme="cherteya_new"] .stat-pill.top-pill {
     border-color: #FACC15 !important;
 }
 
-/* --- Режим Плитки: Карточки-Полароиды с мятным волнистым скотчем --- */
+/* --- Режим Плитки: Карточки-Полароиды с фирменным волнистым скотчем --- */
 html[data-theme="cherteya_new"] .movies-grid {
-    gap: 22px 16px;
-    padding: 26px 20px 22px;
+    gap: 24px 16px;
+    padding: 28px 20px 22px;
 }
 
 html[data-theme="cherteya_new"] .card-view-item {
@@ -394,28 +438,23 @@ html[data-theme="cherteya_new"] .card-view-item {
     -webkit-backdrop-filter: none !important;
     overflow: visible !important;
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease !important;
-    animation: cnewCardPop 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation: cnewCardPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-/* Полоска мятного скотча с арбузным узором сверху каждой карточки */
+/* Полоска волнистого мятного скотча сверху каждой карточки */
 html[data-theme="cherteya_new"] .card-view-item::before {
     content: '' !important;
     position: absolute !important;
-    top: -10px !important;
+    top: -11px !important;
     left: 50% !important;
     right: auto !important;
     bottom: auto !important;
-    width: 66px !important;
-    height: 19px !important;
+    width: 70px !important;
+    height: 20px !important;
     transform: translateX(-50%) rotate(-2.5deg);
-    background:
-        repeating-linear-gradient(
-            -45deg,
-            #34D899 0px,
-            #34D899 7px,
-            #1B8F63 7px,
-            #1B8F63 11px
-        ) !important;
+    background-color: var(--cn-mint-bright) !important;
+    background-image: var(--cn-wavy-tape) !important;
+    background-size: 44px 22px !important;
     border: 2px solid var(--cn-ink) !important;
     border-radius: 4px !important;
     box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.35) !important;
@@ -457,7 +496,7 @@ html[data-theme="cherteya_new"] .card-top::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(115deg, transparent 28%, rgba(255, 253, 240, 0.34) 48%, transparent 66%);
+    background: linear-gradient(115deg, transparent 28%, rgba(255, 253, 240, 0.36) 48%, transparent 66%);
     transform: translateX(-130%);
     transition: transform 0.65s ease;
     pointer-events: none;
@@ -479,7 +518,7 @@ html[data-theme="cherteya_new"] .card-status {
 }
 html[data-theme="cherteya_new"] .card-mini-badge {
     background: rgba(43, 26, 18, 0.92) !important;
-    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5) !important;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45) !important;
 }
 
 html[data-theme="cherteya_new"] .card-content {
@@ -505,24 +544,22 @@ html[data-theme="cherteya_new"] .card-queue-box {
     box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.25) !important;
 }
 html[data-theme="cherteya_new"] .card-queue-label {
-    color: #FDBA74 !important;
+    color: var(--cn-orange-note) !important;
 }
 html[data-theme="cherteya_new"] .card-queue-name {
-    color: #FAF3E4 !important;
+    color: var(--cn-paper) !important;
 }
 html[data-theme="cherteya_new"] .card-user-avatar {
     border-color: var(--cn-mint-bright) !important;
 }
 
-/* Кнопки действий в углу карточки */
 html[data-theme="cherteya_new"] .card-copy-btn,
 html[data-theme="cherteya_new"] .card-tg-btn,
 html[data-theme="cherteya_new"] .card-play-btn {
     background: rgba(43, 26, 18, 0.92) !important;
     box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45) !important;
 }
-
-/* --- Режим Списка (Таблица в скетчбуке) --- */
+/* --- Режим Списка (Таблица на листах скетчбука) --- */
 html[data-theme="cherteya_new"] th {
     background: rgba(241, 227, 198, 0.96) !important;
     color: var(--cn-ink) !important;
@@ -533,10 +570,10 @@ html[data-theme="cherteya_new"] td {
     border-bottom: 1.5px dashed rgba(43, 26, 18, 0.22) !important;
 }
 html[data-theme="cherteya_new"] tr.movie-row:hover {
-    background-color: rgba(254, 240, 138, 0.26) !important;
+    background-color: rgba(254, 240, 138, 0.28) !important;
 }
 html[data-theme="cherteya_new"] td:nth-child(2)::before {
-    background: radial-gradient(ellipse at 25% 50%, rgba(52, 216, 153, 0.12) 0%, transparent 70%) !important;
+    background: radial-gradient(ellipse at 25% 50%, rgba(52, 216, 153, 0.14) 0%, transparent 70%) !important;
 }
 
 html[data-theme="cherteya_new"] .poster-wrapper {
@@ -612,7 +649,7 @@ html[data-theme="cherteya_new"] .movie-overview-wrapper.expanded .movie-overview
     color: var(--cn-ink) !important;
 }
 
-/* Вкладки Отзыв / Описание как ярлычки папок + жёлтый стикер отзыва */
+/* Вкладки Отзыв / Описание + жёлтый стикер рукописного отзыва */
 html[data-theme="cherteya_new"] .list-tab-btn {
     background: var(--cn-kraft) !important;
     color: var(--cn-ink) !important;
@@ -630,10 +667,10 @@ html[data-theme="cherteya_new"] .movie-review-text {
     border-left: 4px solid var(--cn-leather) !important;
     border-radius: 4px 10px 10px 4px !important;
     font-family: var(--font-hand) !important;
-    font-size: 19px !important;
-    line-height: 1.3 !important;
+    font-size: 20px !important;
+    line-height: 1.28 !important;
     font-style: normal !important;
-    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.25);
+    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.22);
 }
 
 html[data-theme="cherteya_new"] .req-avatar {
@@ -655,5 +692,406 @@ html[data-theme="cherteya_new"] .director-avatar {
     border: 2.5px solid var(--cn-leather) !important;
 }
 
-/* Плашки дат, времени и статусов в таблице (контрастный эспрессо) */
-html
+/* Плашки дат, времени, статусов и оценок (тёмный эспрессо — цветные оценки светятся чётко) */
+html[data-theme="cherteya_new"] .badge-status {
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .date-badge:not(.top-rank-badge):not(.legendary-badge),
+html[data-theme="cherteya_new"] .time-box {
+    background: var(--cn-ink) !important;
+    color: #FAF3E4;
+    border: 1.5px solid var(--cn-ink);
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.28) !important;
+}
+html[data-theme="cherteya_new"] .time-box svg {
+    stroke: var(--cn-mint-bright) !important;
+}
+html[data-theme="cherteya_new"] .date-badge svg,
+html[data-theme="cherteya_new"] .modal-grid-box svg {
+    fill: #93C5FD;
+    stroke: #93C5FD;
+}
+html[data-theme="cherteya_new"] .top-rank-badge {
+    background: linear-gradient(135deg, #FEF08A 0%, #F59E0B 100%) !important;
+    color: var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    text-shadow: none !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .legendary-badge {
+    background: linear-gradient(135deg, #3A2516 0%, #2B1A12 100%) !important;
+    border: 2px solid #FACC15 !important;
+    box-shadow: 3px 3px 0 var(--cn-ink), 0 0 16px rgba(250, 204, 21, 0.45) !important;
+}
+
+/* Кнопки ссылок (ТГ / YouTube / Boosty) на контрастном эспрессо */
+html[data-theme="cherteya_new"] .tg-link-btn,
+html[data-theme="cherteya_new"] .play-link-btn,
+html[data-theme="cherteya_new"] .tg-modal-badge,
+html[data-theme="cherteya_new"] .play-modal-badge {
+    background: var(--cn-ink) !important;
+    border-width: 1.5px !important;
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.35) !important;
+}
+html[data-theme="cherteya_new"] .tg-link-btn:hover,
+html[data-theme="cherteya_new"] .play-link-btn:hover,
+html[data-theme="cherteya_new"] .tg-modal-badge:hover,
+html[data-theme="cherteya_new"] .play-modal-badge:hover {
+    color: var(--cn-ink) !important;
+    transform: translate(-1px, -2px);
+    box-shadow: 3px 4px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .tg-link-btn.tg-post:hover,
+html[data-theme="cherteya_new"] .play-link-btn.tg-rec:hover,
+html[data-theme="cherteya_new"] .play-link-btn.tg-post:hover,
+html[data-theme="cherteya_new"] .tg-modal-badge:not(.review-link):hover,
+html[data-theme="cherteya_new"] .play-modal-badge.tg-rec:hover,
+html[data-theme="cherteya_new"] .play-modal-badge.tg-post:hover {
+    background: #38BDF8 !important;
+}
+html[data-theme="cherteya_new"] .tg-link-btn.review-link:hover,
+html[data-theme="cherteya_new"] .tg-modal-badge.review-link:hover {
+    background: var(--cn-yellow) !important;
+}
+html[data-theme="cherteya_new"] .play-link-btn.boosty:hover,
+html[data-theme="cherteya_new"] .play-modal-badge.boosty:hover {
+    background: #F58220 !important;
+}
+html[data-theme="cherteya_new"] .play-link-btn.yt:hover,
+html[data-theme="cherteya_new"] .play-modal-badge.yt:hover {
+    background: #FF4A4A !important;
+}
+html[data-theme="cherteya_new"] .watch-online-btn {
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+}
+
+/* --- Модальное окно фильма (Разворот скетчбука) --- */
+html[data-theme="cherteya_new"] .modal-overlay {
+    background: rgba(34, 19, 10, 0.78) !important;
+    backdrop-filter: blur(6px);
+}
+
+html[data-theme="cherteya_new"] .modal-content {
+    background: linear-gradient(145deg, #E2782E 0%, #B34F15 100%) !important;
+    border: 3px solid var(--cn-ink) !important;
+    border-radius: 26px !important;
+    padding: 8px !important;
+    box-shadow: 10px 12px 0 rgba(26, 13, 6, 0.65), 0 25px 60px rgba(0, 0, 0, 0.65) !important;
+}
+
+html[data-theme="cherteya_new"] .modal-inner {
+    background-color: var(--cn-paper) !important;
+    background-image:
+        linear-gradient(rgba(166, 127, 94, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(166, 127, 94, 0.14) 1px, transparent 1px) !important;
+    background-size: 26px 26px !important;
+    border: 2.5px solid var(--cn-ink) !important;
+    border-radius: 18px !important;
+}
+
+html[data-theme="cherteya_new"] .close-btn {
+    background: var(--cn-paper-bright) !important;
+    color: var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .close-btn:hover {
+    background: var(--cn-coral) !important;
+    color: #FFFDF8 !important;
+}
+
+html[data-theme="cherteya_new"] .modal-hero {
+    background-color: var(--cn-ink) !important;
+    box-shadow: none !important;
+    border-bottom: 2.5px solid var(--cn-ink);
+}
+html[data-theme="cherteya_new"] .modal-hero::after {
+    background: linear-gradient(to top, var(--cn-paper) 0%, rgba(250, 243, 228, 0.25) 55%, transparent 100%) !important;
+}
+
+html[data-theme="cherteya_new"] .modal-poster {
+    padding: 5px;
+    background: var(--cn-paper-bright);
+    border: 2.5px solid var(--cn-ink) !important;
+    border-radius: 16px !important;
+    box-shadow: 6px 6px 0 var(--cn-ink) !important;
+}
+
+html[data-theme="cherteya_new"] .modal-info-main {
+    background: var(--cn-paper-bright) !important;
+    border: 2.5px solid var(--cn-ink) !important;
+    border-radius: 20px !important;
+    box-shadow: 5px 5px 0 rgba(43, 26, 18, 0.22) !important;
+}
+
+html[data-theme="cherteya_new"] .modal-title {
+    color: var(--cn-ink) !important;
+    text-shadow: 2px 2px 0 var(--cn-yellow) !important;
+}
+html[data-theme="cherteya_new"] .modal-year {
+    color: var(--text-muted) !important;
+    opacity: 1 !important;
+}
+html[data-theme="cherteya_new"] .modal-meta-wrapper {
+    border-bottom: 2px dashed rgba(43, 26, 18, 0.22) !important;
+}
+
+/* Отзыв стримера в модалке — жёлтый стикер с рукописным текстом */
+html[data-theme="cherteya_new"] #modalReviewBlock > div:first-child {
+    color: var(--cn-leather-dark) !important;
+}
+html[data-theme="cherteya_new"] .modal-review-text {
+    background: var(--cn-yellow) !important;
+    color: var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-left: 5px solid var(--cn-leather) !important;
+    border-radius: 6px 14px 14px 6px !important;
+    font-family: var(--font-hand) !important;
+    font-size: 22px !important;
+    line-height: 1.32 !important;
+    font-style: normal !important;
+    box-shadow: 4px 4px 0 rgba(43, 26, 18, 0.25) !important;
+}
+
+html[data-theme="cherteya_new"] .modal-overview {
+    color: var(--cn-ink) !important;
+}
+
+html[data-theme="cherteya_new"] .crew-card img {
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .crew-card.director img {
+    border: 2.5px solid var(--cn-leather) !important;
+}
+html[data-theme="cherteya_new"] .crew-card span {
+    color: var(--cn-ink) !important;
+}
+
+html[data-theme="cherteya_new"] .modal-grid {
+    background: var(--cn-kraft) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 16px !important;
+}
+html[data-theme="cherteya_new"] .grid-item.border-right,
+html[data-theme="cherteya_new"] .grid-item.border-bottom,
+html[data-theme="cherteya_new"] .border-right-dashed {
+    border-color: rgba(43, 26, 18, 0.28) !important;
+}
+html[data-theme="cherteya_new"] .grid-label {
+    color: var(--text-muted) !important;
+}
+html[data-theme="cherteya_new"] .modal-grid-box:not(.top-rank-badge):not(.legendary-badge) {
+    background: var(--cn-ink) !important;
+    color: #FAF3E4;
+    border: 1.5px solid var(--cn-ink);
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.28) !important;
+}
+html[data-theme="cherteya_new"] .modal-requester-link span.name-text {
+    color: var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .modal-requester-link:hover span.name-text {
+    color: var(--cn-leather) !important;
+    text-shadow: none !important;
+}
+
+html[data-theme="cherteya_new"] .media-thumb {
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: 3px 3px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .media-thumb:hover {
+    border-color: var(--cn-leather) !important;
+    transform: translate(-1px, -2px) scale(1.04);
+}
+html[data-theme="cherteya_new"] .trailer-container {
+    border: 2.5px solid var(--cn-ink) !important;
+    box-shadow: 6px 6px 0 var(--cn-ink) !important;
+}
+
+/* --- Модальное окно «Мои Топы» --- */
+html[data-theme="cherteya_new"] .tops-modal-content {
+    background: linear-gradient(145deg, #FACC15 0%, #D96B27 100%) !important;
+    border: 3px solid var(--cn-ink) !important;
+    padding: 7px !important;
+    box-shadow: 10px 12px 0 rgba(26, 13, 6, 0.65) !important;
+}
+html[data-theme="cherteya_new"] .tops-modal-inner {
+    background-color: var(--cn-paper) !important;
+    background-image:
+        linear-gradient(rgba(166, 127, 94, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(166, 127, 94, 0.14) 1px, transparent 1px) !important;
+    background-size: 26px 26px !important;
+    border: 2.5px solid var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .tops-modal-header {
+    border-bottom: 2px dashed rgba(43, 26, 18, 0.28) !important;
+}
+html[data-theme="cherteya_new"] .tops-modal-title {
+    color: var(--cn-ink) !important;
+    text-shadow: 2px 2px 0 var(--cn-yellow) !important;
+}
+html[data-theme="cherteya_new"] .tops-modal-subtitle {
+    color: var(--text-muted) !important;
+}
+
+html[data-theme="cherteya_new"] .top-item-row {
+    background: var(--cn-paper-bright) !important;
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: 3px 3px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .top-item-row.rank-1 {
+    background: linear-gradient(90deg, #FEF08A 0%, #FFFDF8 62%) !important;
+}
+html[data-theme="cherteya_new"] .top-item-row.rank-2 {
+    background: linear-gradient(90deg, #E2E8F0 0%, #FFFDF8 62%) !important;
+}
+html[data-theme="cherteya_new"] .top-item-row.rank-3 {
+    background: linear-gradient(90deg, #FED7AA 0%, #FFFDF8 62%) !important;
+}
+html[data-theme="cherteya_new"] .top-item-row:hover {
+    transform: translate(-2px, -2px) !important;
+    box-shadow: 5px 5px 0 var(--cn-ink) !important;
+    border-color: var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .top-rank-num {
+    background: var(--cn-ink) !important;
+    color: var(--cn-yellow) !important;
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.25) !important;
+}
+html[data-theme="cherteya_new"] .top-item-row.rank-1 .top-rank-num {
+    background: #FACC15 !important;
+    color: var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .top-item-row.rank-2 .top-rank-num {
+    background: #CBD5E1 !important;
+    color: var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .top-item-row.rank-3 .top-rank-num {
+    background: #FB923C !important;
+    color: var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .top-item-poster {
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .top-item-title {
+    color: var(--cn-ink) !important;
+    text-shadow: none !important;
+}
+html[data-theme="cherteya_new"] .top-item-year,
+html[data-theme="cherteya_new"] .top-item-genres {
+    color: var(--text-muted) !important;
+}
+html[data-theme="cherteya_new"] .top-item-requester {
+    color: var(--mint-dark) !important;
+}
+html[data-theme="cherteya_new"] .top-item-score {
+    background: var(--cn-ink) !important;
+    color: #FAF3E4;
+    border: 1.5px solid var(--cn-ink);
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.25);
+}
+
+/* --- Лайтбокс, Окно частей, Подвал, Тосты, Скроллбар --- */
+html[data-theme="cherteya_new"] .lightbox-overlay {
+    background: rgba(34, 19, 10, 0.88) !important;
+}
+html[data-theme="cherteya_new"] .lightbox-img,
+html[data-theme="cherteya_new"] .lightbox-video {
+    border: 3px solid var(--cn-paper-bright) !important;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7) !important;
+}
+html[data-theme="cherteya_new"] .lightbox-close,
+html[data-theme="cherteya_new"] .lightbox-nav {
+    background: var(--cn-paper-bright) !important;
+    color: var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .lightbox-close:hover,
+html[data-theme="cherteya_new"] .lightbox-nav:hover {
+    background: var(--cn-mint-bright) !important;
+    color: var(--cn-ink) !important;
+}
+
+html[data-theme="cherteya_new"] .parts-modal-content {
+    background: var(--cn-paper) !important;
+    border: 3px solid var(--cn-ink) !important;
+    box-shadow: 8px 8px 0 rgba(26, 13, 6, 0.65) !important;
+}
+html[data-theme="cherteya_new"] #partsModalTitle {
+    color: var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .part-item-btn {
+    background: var(--cn-ink) !important;
+    color: #FAF3E4 !important;
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.3) !important;
+}
+html[data-theme="cherteya_new"] .part-item-btn:hover {
+    background: var(--cn-mint-bright) !important;
+    color: var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .part-item-btn:hover span {
+    color: var(--cn-ink) !important;
+}
+
+html[data-theme="cherteya_new"] .footer-badge {
+    opacity: 1 !important;
+}
+html[data-theme="cherteya_new"] .footer-badge img {
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .footer-badge .creator-label {
+    color: var(--text-muted) !important;
+}
+html[data-theme="cherteya_new"] .footer-badge .creator-name {
+    color: var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .footer-badge:hover .creator-name {
+    color: var(--cn-leather) !important;
+}
+
+html[data-theme="cherteya_new"] .site-toast {
+    background: var(--cn-ink) !important;
+    color: var(--cn-yellow) !important;
+    border: 2px solid var(--cn-mint-bright) !important;
+    box-shadow: 5px 5px 0 rgba(26, 13, 6, 0.55) !important;
+}
+
+html[data-theme="cherteya_new"]::-webkit-scrollbar-track,
+html[data-theme="cherteya_new"] ::-webkit-scrollbar-track {
+    background: var(--cn-kraft);
+}
+html[data-theme="cherteya_new"]::-webkit-scrollbar-thumb,
+html[data-theme="cherteya_new"] ::-webkit-scrollbar-thumb {
+    background: var(--cn-leather);
+    border-radius: 6px;
+    border: 2px solid var(--cn-kraft);
+}
+html[data-theme="cherteya_new"]::-webkit-scrollbar-thumb:hover,
+html[data-theme="cherteya_new"] ::-webkit-scrollbar-thumb:hover {
+    background: var(--cn-leather-dark);
+}
+
+/* Мобильная адаптация скетчбука */
+@media (max-width: 768px) {
+    html[data-theme="cherteya_new"] .container {
+        padding: 6px !important;
+        border-radius: 20px !important;
+        box-shadow: 6px 7px 0 rgba(43, 26, 18, 0.5) !important;
+    }
+    html[data-theme="cherteya_new"] .movies-grid {
+        gap: 18px 10px;
+        padding: 20px 10px 14px;
+    }
+    html[data-theme="cherteya_new"] .card-view-item::before {
+        width: 54px !important;
+        height: 16px !important;
+        top: -9px !important;
+    }
+}

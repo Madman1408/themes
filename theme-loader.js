@@ -1,81 +1,99 @@
 (function () {
-    const STORAGE_KEY = 'cherteya_active_theme';
+    const STORAGE_KEY = 'streamer_site_theme';
     const DEFAULT_THEME = 'cherteya_old';
 
-    const params = new URLSearchParams(window.location.search);
-    const forcedTheme = params.get('theme') || params.get('siteTheme');
+    function mountCherteyaNewAmbient() {
+        if (!document.body || document.getElementById('theme-ambient-layer')) return;
 
-    function syncAmbientLayer(themeName) {
-        const mount = () => {
-            const existing = document.getElementById('theme-ambient-layer');
-            if (themeName !== 'cherteya_new') {
-                if (existing) existing.remove();
-                return;
-            }
-            if (existing) return;
+        const layer = document.createElement('div');
+        layer.id = 'theme-ambient-layer';
+        layer.setAttribute('aria-hidden', 'true');
 
-            const layer = document.createElement('div');
-            layer.id = 'theme-ambient-layer';
-            layer.setAttribute('aria-hidden', 'true');
+        const rays = document.createElement('div');
+        rays.className = 'cnew-sunrays';
+        layer.appendChild(rays);
 
-            // Диагональные солнечные лучи
-            const rays = document.createElement('div');
-            rays.className = 'cnew-sunrays';
-            layer.appendChild(rays);
+        const shadows = document.createElement('div');
+        shadows.className = 'cnew-leaf-shadows';
+        layer.appendChild(shadows);
 
-            // Лёгкие парящие пылинки и мятные/золотые искорки
-            const motesWrap = document.createElement('div');
-            motesWrap.className = 'cnew-motes';
-            const symbols = ['✦', '•', '✧', '•', '⋆'];
-            const count = window.innerWidth < 768 ? 14 : 26;
+        const motes = document.createElement('div');
+        motes.className = 'cnew-motes';
 
-            for (let i = 0; i < count; i++) {
-                const el = document.createElement('span');
-                const isMint = i % 4 === 0;
-                const isWarm = i % 3 === 0;
-                el.className = 'cnew-mote' + (isMint ? ' is-mint' : (isWarm ? ' is-warm' : ''));
-                el.textContent = symbols[i % symbols.length];
-                el.style.left = (Math.random() * 98) + 'vw';
-                el.style.fontSize = (9 + Math.random() * 11).toFixed(1) + 'px';
-                el.style.animationDuration = (11 + Math.random() * 14).toFixed(1) + 's';
-                el.style.animationDelay = (-Math.random() * 20).toFixed(1) + 's';
-                el.style.setProperty('--drift', ((Math.random() * 60) - 30).toFixed(0) + 'px');
-                motesWrap.appendChild(el);
-            }
-            layer.appendChild(motesWrap);
-            document.body.prepend(layer);
-        };
+        const symbols = ['✦', '•', '✧', '•', '⋆', '•'];
+        const moteCount = window.innerWidth < 768 ? 12 : 24;
 
-        if (document.body) mount();
-        else document.addEventListener('DOMContentLoaded', mount, { once: true });
-    }
+        for (let i = 0; i < moteCount; i++) {
+            const el = document.createElement('span');
+            const variant = i % 3 === 0 ? ' is-mint' : (i % 3 === 1 ? ' is-warm' : '');
+            el.className = 'cnew-mote' + variant;
+            el.textContent = symbols[i % symbols.length];
 
-    function applyTheme(themeName, persist) {
-        const clean = (themeName || DEFAULT_THEME).trim() || DEFAULT_THEME;
-        document.documentElement.setAttribute('data-theme', clean);
-        if (persist) {
-            try { localStorage.setItem(STORAGE_KEY, clean); } catch (_) {}
+            const left = (Math.random() * 96 + 2).toFixed(1);
+            const size = (Math.random() * 10 + 8).toFixed(0);
+            const duration = (Math.random() * 14 + 14).toFixed(1);
+            const delay = (-Math.random() * 24).toFixed(1);
+            const drift = ((Math.random() - 0.5) * 90).toFixed(0);
+
+            el.style.left = left + 'vw';
+            el.style.fontSize = size + 'px';
+            el.style.animationDuration = duration + 's';
+            el.style.animationDelay = delay + 's';
+            el.style.setProperty('--drift', drift + 'px');
+
+            motes.appendChild(el);
         }
-        syncAmbientLayer(clean);
+
+        layer.appendChild(motes);
+        document.body.insertBefore(layer, document.body.firstChild);
     }
 
-    // 1. Мгновенное применение до отрисовки (URL-параметр или кэш)
-    if (forcedTheme) {
-        applyTheme(forcedTheme, false);
+    function unmountAmbient() {
+        const existing = document.getElementById('theme-ambient-layer');
+        if (existing) existing.remove();
+    }
+
+    function syncAmbient(themeName) {
+        if (themeName === 'cherteya_new') {
+            if (document.body) mountCherteyaNewAmbient();
+            else document.addEventListener('DOMContentLoaded', mountCherteyaNewAmbient, { once: true });
+        } else {
+            unmountAmbient();
+        }
+    }
+
+    function applyTheme(name) {
+        const clean = (name || DEFAULT_THEME).trim();
+        document.documentElement.setAttribute('data-theme', clean);
+        try { localStorage.setItem(STORAGE_KEY, clean); } catch (e) {}
+        syncAmbient(clean);
+        window.dispatchEvent(new CustomEvent('siteThemeChanged', { detail: { theme: clean } }));
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const urlTheme = params.get('siteTheme') || params.get('theme');
+    if (urlTheme) {
+        applyTheme(urlTheme);
         return;
     }
 
-    let cached = null;
-    try { cached = localStorage.getItem(STORAGE_KEY); } catch (_) {}
-    applyTheme(cached || DEFAULT_THEME, false);
+    try {
+        const cached = localStorage.getItem(STORAGE_KEY);
+        if (cached) {
+            document.documentElement.setAttribute('data-theme', cached);
+            syncAmbient(cached);
+        }
+    } catch (e) {}
 
-    // 2. Актуальная тема из /themes/theme.json (на GitHub Pages)
-    if (window.location.protocol !== 'file:') {
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
         fetch('/themes/theme.json?t=' + Date.now(), { cache: 'no-store' })
             .then(r => r.ok ? r.json() : null)
             .then(data => {
-                if (data && data.theme) applyTheme(data.theme, true);
+                if (data && data.theme) applyTheme(data.theme);
+                else if (!document.documentElement.getAttribute('data-theme')) applyTheme(DEFAULT_THEME);
             })
-            .catch(() => {});
+            .catch(() => {
+                if (!document.documentElement.getAttribute('data-theme')) applyTheme(DEFAULT_THEME);
+            });
     }
 })();

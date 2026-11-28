@@ -1456,3 +1456,124 @@ html[data-theme="cherteya_new"] .modal-requester-link .req-avatar {
 html[data-theme="cherteya_new"] .modal-requester-link:hover span.name-text {
     color: var(--mint-dark) !important;
 }
+
+/* ==========================================================================
+   ПЛАШКИ ДЛЯ ОПИСАНИЯ, ОТЗЫВОВ И АКТЁРОВ В РЕЖИМЕ «СПИСКОМ» (cherteya_new)
+   ========================================================================== */
+
+/* Запас справа и снизу, чтобы тени рамок не подрезались */
+html[data-theme="cherteya_new"] .movie-info {
+    padding: 0 6px 6px 10px !important;
+}
+
+/* Вкладки «✨ Отзыв» / «📖 Описание» как ярлычки сверху плашки */
+html[data-theme="cherteya_new"] .list-tabs-container {
+    gap: 6px !important;
+    margin-top: 10px !important;
+    margin-bottom: 0 !important;
+    padding-left: 10px !important;
+    position: relative;
+    z-index: 2;
+}
+
+html[data-theme="cherteya_new"] .list-tab-btn {
+    background: var(--cn-kraft) !important;
+    color: var(--text-muted) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-bottom: none !important;
+    border-radius: 10px 10px 0 0 !important;
+    padding: 4px 12px !important;
+    font-size: 11px !important;
+    box-shadow: none !important;
+    transition: background 0.2s ease, color 0.2s ease !important;
+}
+
+html[data-theme="cherteya_new"] .list-tab-btn:hover {
+    color: var(--cn-ink) !important;
+    background: var(--cn-paper-bright) !important;
+}
+
+html[data-theme="cherteya_new"] .list-tab-btn.active {
+    color: var(--cn-ink) !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="cherteya_new"] .list-tab-btn.active[onclick*="overview"] {
+    background: #D1FAE5 !important;
+}
+
+html[data-theme="cherteya_new"] .list-tab-btn.active[onclick*="review"] {
+    background: var(--cn-yellow) !important;
+}
+
+/* Плашка для Описания */
+html[data-theme="cherteya_new"] .movie-overview-wrapper {
+    margin-top: 0 !important;
+    padding: 10px 14px !important;
+    max-height: 76px;
+    background: var(--cn-paper-bright) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 12px !important;
+    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.24) !important;
+}
+
+html[data-theme="cherteya_new"] .movie-overview-text {
+    line-height: 1.5 !important;
+}
+
+/* Плашка-стикер для Отзыва */
+html[data-theme="cherteya_new"] .movie-review-wrapper {
+    margin-top: 0 !important;
+    padding: 10px 14px !important;
+    max-height: 82px;
+    background: var(--cn-yellow) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-left: 5px solid var(--cn-leather) !important;
+    border-radius: 6px 12px 12px 6px !important;
+    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.26) !important;
+}
+
+html[data-theme="cherteya_new"] .movie-review-text,
+html[data-theme="cherteya_new"] tr.movie-row:has(.poster-wrapper:hover) .movie-review-text,
+html[data-theme="cherteya_new"] .movie-review-wrapper.expanded .movie-review-text {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    color: var(--cn-ink) !important;
+}
+
+html[data-theme="cherteya_new"] tr.movie-row:has(.poster-wrapper:hover) .movie-overview-wrapper,
+html[data-theme="cherteya_new"] tr.movie-row:has(.poster-wrapper:hover) .movie-review-wrapper {
+    max-height: 320px;
+}
+
+/* Плашка для Режиссёра и Актёров */
+html[data-theme="cherteya_new"] .crew-section:empty {
+    display: none !important;
+}
+
+html[data-theme="cherteya_new"] .crew-section {
+    display: inline-flex !important;
+    width: fit-content;
+    max-width: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px !important;
+    margin-top: 10px !important;
+    padding: 6px 12px !important;
+    background: var(--cn-paper-bright) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 14px !important;
+    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.24) !important;
+}
+
+html[data-theme="cherteya_new"] .crew-section > div[style*="width: 1px"] {
+    background: rgba(43, 26, 18, 0.3) !important;
+    margin: 0 2px !important;
+}
+
+html[data-theme="cherteya_new"] .crew-section .avatar:hover {
+    transform: translateY(-2px) scale(1.06);
+}

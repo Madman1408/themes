@@ -1209,3 +1209,196 @@ html[data-theme="cherteya_new"] #modalGenres .outline-badge {
 html[data-theme="cherteya_new"] .card-overlay {
     padding: 7px 7px 10px !important;
 }
+
+/* ==========================================================================
+   ДОРАБОТКИ: РАМКИ МОДАЛКИ, РАМКИ НАЗВАНИЙ, FOOTER-ПЛАШКА И СТИКЕРЫ ФОНА
+   ========================================================================== */
+
+/* 1. Анимация парящих предметов с постера (кружка с дымком, snickers, очки, карандаш, блокнот) */
+@keyframes cnewStickerRise {
+    0% {
+        transform: translate3d(0, 108vh, 0) rotate(var(--rot-start, -10deg)) scale(0.85);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.86;
+    }
+    86% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate3d(var(--drift, 20px), -18vh, 0) rotate(var(--rot-end, 14deg)) scale(1.04);
+        opacity: 0;
+    }
+}
+
+@keyframes cnewSteamPulse {
+    0%, 100% {
+        opacity: 0.25;
+        transform: translateY(3px) scaleY(0.85);
+    }
+    50% {
+        opacity: 0.95;
+        transform: translateY(-2px) scaleY(1.1);
+    }
+}
+
+.cnew-float-item {
+    position: absolute;
+    top: 0;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+    filter:
+        drop-shadow(0 0 1.5px rgba(255, 253, 248, 0.85))
+        drop-shadow(3px 5px 6px rgba(26, 13, 6, 0.42));
+    animation: cnewStickerRise linear infinite;
+    will-change: transform, opacity;
+}
+
+.cnew-float-item svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.cnew-float-item .cnew-steam {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: cnewSteamPulse 2.4s ease-in-out infinite;
+}
+
+.cnew-float-item .cnew-steam-2 {
+    animation-delay: -1.1s;
+}
+
+/* 2. Рамка для Описания в модальном окне (ярлычок + карточка) */
+html[data-theme="cherteya_new"] #modalOverviewLabel {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    background: #D1FAE5 !important;
+    color: var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-bottom: none !important;
+    border-radius: 10px 10px 0 0 !important;
+    padding: 4px 12px !important;
+    margin-bottom: 0 !important;
+    position: relative;
+    z-index: 2;
+}
+
+html[data-theme="cherteya_new"] .modal-overview {
+    background: var(--cn-paper) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 0 14px 14px 14px !important;
+    padding: 14px 18px !important;
+    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.22) !important;
+    margin-bottom: 24px !important;
+}
+
+/* 3. Рамки для Творца и Актёров (Лица) в модальном окне */
+html[data-theme="cherteya_new"] .modal-crew-section {
+    gap: 16px !important;
+    margin-bottom: 24px !important;
+    align-items: stretch;
+}
+
+html[data-theme="cherteya_new"] .modal-crew-group {
+    background: var(--cn-paper) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 16px !important;
+    padding: 12px 16px 14px !important;
+    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.22) !important;
+}
+
+html[data-theme="cherteya_new"] .modal-crew-group:last-child:not(:first-child) {
+    flex: 1 1 300px;
+}
+
+html[data-theme="cherteya_new"] .modal-crew-group .grid-label {
+    display: inline-block;
+    width: fit-content;
+    background: var(--cn-kraft) !important;
+    color: var(--cn-ink) !important;
+    border: 1.5px solid var(--cn-ink) !important;
+    border-radius: 8px;
+    padding: 2px 10px;
+    margin-bottom: 4px !important;
+}
+
+html[data-theme="cherteya_new"] .crew-card {
+    transition: transform 0.2s ease;
+}
+
+html[data-theme="cherteya_new"] .crew-card:hover {
+    transform: translateY(-3px);
+}
+
+/* 4. Одинаковые аккуратные рамки для названий в карточках плитки */
+html[data-theme="cherteya_new"] .card-title-container {
+    height: 58px !important;
+    padding: 4px 7px !important;
+    margin-bottom: 6px !important;
+    background: var(--cn-paper) !important;
+    border: 1.5px solid var(--cn-ink) !important;
+    border-radius: 10px !important;
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.2) !important;
+    overflow: hidden !important;
+}
+
+html[data-theme="cherteya_new"] .card-title-container + div[style*="border-bottom"] {
+    display: none !important;
+}
+
+/* 5. Плашка «Created by MadMan1408» в стиле плашки стримера */
+html[data-theme="cherteya_new"] .content-wrapper {
+    padding-bottom: 24px !important;
+}
+
+html[data-theme="cherteya_new"] .footer-badge {
+    width: fit-content !important;
+    margin: 26px auto 0 !important;
+    padding: 6px 18px 6px 8px !important;
+    background: var(--cn-paper-bright) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 30px !important;
+    box-shadow: 3px 3px 0 var(--cn-ink) !important;
+    opacity: 1 !important;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease !important;
+}
+
+html[data-theme="cherteya_new"] .footer-badge:hover {
+    background: #E4FBF1 !important;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--cn-ink) !important;
+}
+
+html[data-theme="cherteya_new"] .footer-badge:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--cn-ink) !important;
+}
+
+html[data-theme="cherteya_new"] .footer-badge img {
+    width: 38px !important;
+    height: 38px !important;
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="cherteya_new"] .footer-badge .creator-label {
+    font-size: 9px !important;
+    line-height: 1.1;
+    color: var(--text-muted) !important;
+}
+
+html[data-theme="cherteya_new"] .footer-badge .creator-name {
+    font-size: 15px !important;
+    line-height: 1.15;
+    color: var(--cn-ink) !important;
+}
+
+html[data-theme="cherteya_new"] .footer-badge:hover .creator-name {
+    color: var(--mint-dark) !important;
+}

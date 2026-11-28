@@ -44,18 +44,34 @@
                 <path d="M23.5 41.5 A16 16 0 0 1 35 31.8" fill="none" stroke="#E29A71" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
             </svg>`
         },
-        // 2. Батончик Snickers с сердечком
+        // 2. Батончик Snickers с красной рамкой, синей надписью и коричневым сердечком
         {
             name: 'snickers',
-            sizeMult: 1.15,
-            svg: `<svg viewBox="0 0 88 42" xmlns="http://www.w3.org/2000/svg">
-                <path d="M4 10 L9 14 L4 21 L9 28 L4 32 L12 32 L12 10 Z" fill="#3B2316" stroke="#2B1A12" stroke-width="2.2" stroke-linejoin="round"/>
-                <path d="M84 10 L79 14 L84 21 L79 28 L84 32 L76 32 L76 10 Z" fill="#3B2316" stroke="#2B1A12" stroke-width="2.2" stroke-linejoin="round"/>
-                <rect x="11" y="9" width="66" height="24" rx="4" fill="#3B2316" stroke="#2B1A12" stroke-width="2.5"/>
-                <rect x="15" y="13" width="44" height="16" rx="2" fill="#FFFDF8"/>
-                <rect x="59" y="13" width="14" height="16" rx="2" fill="#D96B27"/>
-                <text x="37" y="24.5" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="8.6" fill="#2B1A12" letter-spacing="0.3">SNICKERS</text>
-                <path d="M66 25 C66 25 61.5 21.8 61.5 18.8 C61.5 17.3 62.7 16.3 64 16.3 C64.9 16.3 65.6 16.9 66 17.7 C66.4 16.9 67.1 16.3 68 16.3 C69.3 16.3 70.5 17.3 70.5 18.8 C70.5 21.8 66 25 66 25 Z" fill="#FAF3E4" stroke="#2B1A12" stroke-width="1.2"/>
+            sizeMult: 1.28,
+            svg: `<svg viewBox="0 0 112 42" xmlns="http://www.w3.org/2000/svg">
+                <!-- Мелкие зубчатые края обёртки слева и справа -->
+                <path d="M5 6 L11 6 L11 36 L5 36 L7 33.5 L5 31 L7 28.5 L5 26 L7 23.5 L5 21 L7 18.5 L5 16 L7 13.5 L5 11 L7 8.5 Z" fill="#1E110B" stroke="#160B07" stroke-width="1.2" stroke-linejoin="round"/>
+                <path d="M107 6 L101 6 L101 36 L107 36 L105 33.5 L107 31 L105 28.5 L107 26 L105 23.5 L107 21 L105 18.5 L107 16 L105 13.5 L107 11 L105 8.5 Z" fill="#1E110B" stroke="#160B07" stroke-width="1.2" stroke-linejoin="round"/>
+                <!-- Основной корпус батончика -->
+                <rect x="9.5" y="5.5" width="93" height="31" rx="3.5" fill="#23130C" stroke="#140A06" stroke-width="2"/>
+                <line x1="12" y1="7.4" x2="100" y2="7.4" stroke="#4D3022" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>
+                <!-- Карамельно-коричневая вставка справа -->
+                <path d="M84.5 9.5 L96.5 9.5 Q99.5 9.5 99.5 13 L99.5 29 Q99.5 32.5 96.5 32.5 L77 32.5 Z" fill="#BC6C25"/>
+                <!-- Белая этикетка с косым срезом и красной обводкой -->
+                <path d="M15.5 9.5 L86.5 9.5 L78.5 32.5 L15.5 32.5 Q12.5 32.5 12.5 29 L12.5 13 Q12.5 9.5 15.5 9.5 Z" fill="#FFFBF4" stroke="#C93B1E" stroke-width="1.8" stroke-linejoin="round"/>
+                <!-- Рукописная синяя надпись SNICKERS -->
+                <g fill="none" stroke="#1F2B6B" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21.8 14.5 C19.2 12.6 15.6 14 16 17.3 C16.4 20.1 21.8 20.3 21.8 24.4 C21.8 28 18 29.2 15.3 27.3"/>
+                    <path d="M25.2 28.2 L25.6 14 L31.2 27.4 L31.6 13.8"/>
+                    <path d="M35.5 14 L35.1 28.2"/>
+                    <path d="M44.6 15.2 C42 12.6 38.6 15.5 38.6 21.2 C38.6 26.8 42.2 28.8 45 26.4"/>
+                    <path d="M48.2 13.8 L47.8 28.2 M53.8 14.2 L48.2 21.2 L54 28"/>
+                    <path d="M62 14.2 L56.8 14.4 L56.6 27.8 L62.4 27.4 M56.7 20.8 L61.2 20.5"/>
+                    <path d="M65.6 28.2 L65.6 14.2 C69.2 13.8 71.2 15.5 70.8 18.4 C70.4 20.8 68.2 21.4 65.6 21.4 L71 28"/>
+                    <path d="M79.2 14.6 C76.6 12.8 73.4 14.2 73.7 17.3 C74.1 20.1 79 20.4 79 24.4 C79 28 75.5 29 73 27.2"/>
+                </g>
+                <!-- Контурное коричневое сердечко справа -->
+                <path d="M90.8 29.2 C87.2 24.4 85.4 19.8 85.6 16.4 C85.8 13.6 88.6 13.4 90.8 16.8 C92.8 13.4 95.8 13.6 95.8 16.6 C95.8 20.2 93.6 24.8 90.8 29.2 Z" fill="none" stroke="#4A1B10" stroke-width="2.1" stroke-linejoin="round"/>
             </svg>`
         },
         // 3. Очки Wayfarer в оливковой оправе со сложенными дужками
@@ -87,19 +103,20 @@
                 <path d="M18 13.2 C28 12.6 39 13.2 45.5 14.6 M58.5 14.6 C65 13.2 76 12.6 86 13.2" fill="none" stroke="#85A24C" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/>
             </svg>`
         },
-        // 4. Карандашик
+        // 4. Белый стилус (Apple Pencil) с тёмно-коричневым контуром
         {
             name: 'pencil',
-            sizeMult: 1.05,
-            svg: `<svg viewBox="0 0 76 30" xmlns="http://www.w3.org/2000/svg">
-                <g transform="rotate(-12 38 15)">
-                    <rect x="6" y="10" width="9" height="10" rx="2.5" fill="#F29CB0" stroke="#2B1A12" stroke-width="2.2"/>
-                    <rect x="14" y="10" width="6" height="10" fill="#CBD5E1" stroke="#2B1A12" stroke-width="2.2"/>
-                    <rect x="20" y="10" width="38" height="10" fill="#FAF3E4" stroke="#2B1A12" stroke-width="2.2"/>
-                    <line x1="20" y1="15" x2="58" y2="15" stroke="#D96B27" stroke-width="1.4" opacity="0.55"/>
-                    <polygon points="58,10 70,15 58,20" fill="#F3CFA0" stroke="#2B1A12" stroke-width="2.2" stroke-linejoin="round"/>
-                    <polygon points="65,12.9 70,15 65,17.1" fill="#2B1A12"/>
-                </g>
+            sizeMult: 1.26,
+            svg: `<svg viewBox="0 0 112 24" xmlns="http://www.w3.org/2000/svg">
+                <!-- Основной корпус стилуса -->
+                <path d="M7 6.5 L88 6.5 C95 6.5 101.5 8.8 106.5 12 C101.5 15.2 95 17.5 88 17.5 L7 17.5 Q5 17.5 5 15.5 L5 8.5 Q5 6.5 7 6.5 Z" fill="#FAF0E4" stroke="#3E1D17" stroke-width="2.7" stroke-linejoin="round"/>
+                <!-- Мягкий блик по верхнему краю и лёгкая тень снизу -->
+                <path d="M8.5 8.6 L86 8.6" stroke="#FFFDF9" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M8.5 15.2 L86 15.2" stroke="#E5CEB8" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+                <!-- Тёмная полоска-кольцо у наконечника -->
+                <line x1="88" y1="6.8" x2="88" y2="17.2" stroke="#3E1D17" stroke-width="2.5"/>
+                <!-- Тёмный кончик -->
+                <path d="M102.2 10.1 L106.5 12 L102.2 13.9 Z" fill="#3E1D17"/>
             </svg>`
         },
         // 5. Мини-блокнотик со стикерами
@@ -120,15 +137,20 @@
                 <line x1="21" y1="39" x2="36" y2="39" stroke="#6E5241" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
             </svg>`
         },
-        // 6. Тёмное глянцевое сердечко с постера
+        // 6. Чёрное глянцевое сердечко с круглым углублением в центре
         {
             name: 'heart',
-            sizeMult: 0.78,
-            svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-                <path d="M32 54 C32 54 10 40.5 10 24.5 C10 15.8 16.6 10 23.8 10 C28.1 10 30.8 12.2 32 15.2 C33.2 12.2 35.9 10 40.2 10 C47.4 10 54 15.8 54 24.5 C54 40.5 32 54 32 54 Z" fill="#352D2C" stroke="#2B1A12" stroke-width="2.8" stroke-linejoin="round"/>
-                <path d="M32 49.5 C32 49.5 49 38.2 49 25 C49 18.6 44.6 14.5 39.8 14.5 C36.8 14.5 34.4 16.1 32 19.2 C38.5 17.5 45.2 21.8 44.5 28.5 C43.8 35.5 36.2 43.2 32 49.5 Z" fill="#231B1A" opacity="0.55"/>
-                <path d="M17.5 25 C17.2 19.5 20.6 15.6 25.2 15.4" fill="none" stroke="#857874" stroke-width="3.2" stroke-linecap="round" opacity="0.72"/>
-                <path d="M19.8 31.2 C21.2 34.4 23.6 37.5 26.8 40.2" fill="none" stroke="#6E625E" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
+            sizeMult: 0.88,
+            svg: `<svg viewBox="0 0 72 68" xmlns="http://www.w3.org/2000/svg">
+                <!-- Основной силуэт чёрного сердца -->
+                <path d="M36 60.5 C26 53.5 9.5 41.5 9.5 24.5 C9.5 13.5 17.8 7.5 26.8 7.5 C31.8 7.5 34.8 10.2 36.2 13.8 C37.8 10.2 41 7.8 46.2 7.8 C55 7.8 62.5 14.2 62.5 25 C62.5 41.8 45.8 53.5 36 60.5 Z" fill="#1F1C1B" stroke="#0F0D0C" stroke-width="2.4" stroke-linejoin="round"/>
+                <!-- Мягкий глянцевый блик по правому краю -->
+                <path d="M49 12.6 C57 15.8 59.2 25.5 54 36.2 C52.2 40 49.4 43.2 46.4 45.8" fill="none" stroke="#5A534F" stroke-width="2.8" stroke-linecap="round" opacity="0.65"/>
+                <!-- Круглое углубление в центре -->
+                <circle cx="36" cy="34.5" r="14.2" fill="#141211" stroke="#2D2826" stroke-width="1.8"/>
+                <!-- Светлый блик по верхне-левой дуге углубления -->
+                <path d="M24.2 40.2 A13.8 13.8 0 0 1 42.2 22.2" fill="none" stroke="#756E6A" stroke-width="2.8" stroke-linecap="round" opacity="0.78"/>
+                <path d="M26.5 29.5 A11.2 11.2 0 0 1 37.5 23.8" fill="none" stroke="#9B938E" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
             </svg>`
         }
     ];

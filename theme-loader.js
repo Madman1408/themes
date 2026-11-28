@@ -84,6 +84,17 @@
                 <line x1="21" y1="32" x2="41" y2="32" stroke="#6E5241" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
                 <line x1="21" y1="39" x2="36" y2="39" stroke="#6E5241" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
             </svg>`
+        },
+        // 6. Тёмное глянцевое сердечко с постера
+        {
+            name: 'heart',
+            sizeMult: 0.78,
+            svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32 54 C32 54 10 40.5 10 24.5 C10 15.8 16.6 10 23.8 10 C28.1 10 30.8 12.2 32 15.2 C33.2 12.2 35.9 10 40.2 10 C47.4 10 54 15.8 54 24.5 C54 40.5 32 54 32 54 Z" fill="#352D2C" stroke="#2B1A12" stroke-width="2.8" stroke-linejoin="round"/>
+                <path d="M32 49.5 C32 49.5 49 38.2 49 25 C49 18.6 44.6 14.5 39.8 14.5 C36.8 14.5 34.4 16.1 32 19.2 C38.5 17.5 45.2 21.8 44.5 28.5 C43.8 35.5 36.2 43.2 32 49.5 Z" fill="#231B1A" opacity="0.55"/>
+                <path d="M17.5 25 C17.2 19.5 20.6 15.6 25.2 15.4" fill="none" stroke="#857874" stroke-width="3.2" stroke-linecap="round" opacity="0.72"/>
+                <path d="M19.8 31.2 C21.2 34.4 23.6 37.5 26.8 40.2" fill="none" stroke="#6E625E" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
+            </svg>`
         }
     ];
 
@@ -122,11 +133,13 @@
         motes.className = 'cnew-motes';
 
         const isMobile = window.innerWidth < 768;
-        const duration = 56;
+		
+        const duration = 66;
         const perSide = FLOATING_STICKERS.length;
 
         if (isMobile) {
-            const mobileLanes = [6, 74, 18, 66, 40];
+            const mobileLanes = [6, 74, 18, 66, 36, 80];
+			
             for (let i = 0; i < perSide; i++) {
                 motes.appendChild(createStickerNode(FLOATING_STICKERS[i], {
                     left: mobileLanes[i],
@@ -139,7 +152,7 @@
                 }));
             }
         } else {
-            const leftLanes = [2.2, 7.2, 3.0, 7.8, 2.5];
+            const leftLanes = [2.2, 7.2, 3.0, 7.8, 2.5, 6.8];
             for (let i = 0; i < perSide; i++) {
                 motes.appendChild(createStickerNode(FLOATING_STICKERS[i], {
                     left: leftLanes[i],
@@ -152,7 +165,7 @@
                 }));
             }
 
-            const rightLanes = [88.2, 92.8, 87.6, 92.4, 88.8];
+            const rightLanes = [88.2, 92.8, 87.6, 92.4, 88.8, 93.0];
             for (let i = 0; i < perSide; i++) {
                 const sticker = FLOATING_STICKERS[(i + 2) % perSide];
                 motes.appendChild(createStickerNode(sticker, {

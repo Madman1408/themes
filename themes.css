@@ -1402,3 +1402,25 @@ html[data-theme="cherteya_new"] .footer-badge .creator-name {
 html[data-theme="cherteya_new"] .footer-badge:hover .creator-name {
     color: var(--mint-dark) !important;
 }
+
+/* Плавное вращение на 360° и волнообразный подъём для парящих стикеров */
+@keyframes cnewStickerRise {
+    0% {
+        transform: translate3d(0, 108vh, 0) rotate(var(--rot-start, 0deg)) scale(0.92);
+        opacity: 0;
+    }
+    8% {
+        opacity: 0.9;
+    }
+    50% {
+        transform: translate3d(var(--drift, 16px), 44vh, 0) rotate(var(--rot-mid, 180deg)) scale(1);
+        opacity: 0.88;
+    }
+    90% {
+        opacity: 0.84;
+    }
+    100% {
+        transform: translate3d(0, -20vh, 0) rotate(var(--rot-end, 360deg)) scale(0.96);
+        opacity: 0;
+    }
+}

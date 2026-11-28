@@ -6,6 +6,7 @@
         // 1. Кружка-лягушка с анимированным дымком
         {
             name: 'mug',
+            sizeMult: 1.02,
             svg: `<svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
                 <path class="cnew-steam cnew-steam-1" d="M25 22 Q21 15 26 9" fill="none" stroke="#FFFDF8" stroke-width="2.6" stroke-linecap="round"/>
                 <path class="cnew-steam cnew-steam-2" d="M36 20 Q40 13 35 6" fill="none" stroke="#FFFDF8" stroke-width="2.6" stroke-linecap="round"/>
@@ -24,6 +25,7 @@
         // 2. Батончик Snickers с сердечком
         {
             name: 'snickers',
+            sizeMult: 1.15,
             svg: `<svg viewBox="0 0 88 42" xmlns="http://www.w3.org/2000/svg">
                 <path d="M4 10 L9 14 L4 21 L9 28 L4 32 L12 32 L12 10 Z" fill="#3B2316" stroke="#2B1A12" stroke-width="2.2" stroke-linejoin="round"/>
                 <path d="M84 10 L79 14 L84 21 L79 28 L84 32 L76 32 L76 10 Z" fill="#3B2316" stroke="#2B1A12" stroke-width="2.2" stroke-linejoin="round"/>
@@ -37,6 +39,7 @@
         // 3. Очки в оливково-коричневой оправе
         {
             name: 'glasses',
+            sizeMult: 1.12,
             svg: `<svg viewBox="0 0 84 42" xmlns="http://www.w3.org/2000/svg">
                 <path d="M35 20 Q42 15 49 20" fill="none" stroke="#2B1A12" stroke-width="3.2" stroke-linecap="round"/>
                 <path d="M4 17 L11 18" stroke="#2B1A12" stroke-width="3.2" stroke-linecap="round"/>
@@ -52,6 +55,7 @@
         // 4. Карандашик
         {
             name: 'pencil',
+            sizeMult: 1.05,
             svg: `<svg viewBox="0 0 76 30" xmlns="http://www.w3.org/2000/svg">
                 <g transform="rotate(-12 38 15)">
                     <rect x="6" y="10" width="9" height="10" rx="2.5" fill="#F29CB0" stroke="#2B1A12" stroke-width="2.2"/>
@@ -66,6 +70,7 @@
         // 5. Мини-блокнотик со стикерами
         {
             name: 'notebook',
+            sizeMult: 0.96,
             svg: `<svg viewBox="0 0 68 68" xmlns="http://www.w3.org/2000/svg">
                 <rect x="10" y="9" width="46" height="50" rx="7" fill="#D96B27" stroke="#2B1A12" stroke-width="2.6"/>
                 <rect x="15" y="14" width="36" height="40" rx="3.5" fill="#FAF3E4" stroke="#2B1A12" stroke-width="2"/>
@@ -81,6 +86,22 @@
             </svg>`
         }
     ];
+
+    function createStickerNode(sticker, opts) {
+        const wrap = document.createElement('div');
+        wrap.className = `cnew-float-item cnew-item-${sticker.name}`;
+        wrap.innerHTML = sticker.svg;
+
+        wrap.style.left = opts.left + 'vw';
+        wrap.style.width = Math.round(opts.baseSize * (sticker.sizeMult || 1)) + 'px';
+        wrap.style.animationDuration = opts.duration + 's';
+        wrap.style.animationDelay = opts.delay.toFixed(2) + 's';
+        wrap.style.setProperty('--drift', opts.drift + 'px');
+        wrap.style.setProperty('--rot-start', opts.rotStart + 'deg');
+        wrap.style.setProperty('--rot-mid', (opts.rotStart + opts.spinDir * 180) + 'deg');
+        wrap.style.setProperty('--rot-end', (opts.rotStart + opts.spinDir * 360) + 'deg');
+        return wrap;
+    }
 
     function mountCherteyaNewAmbient() {
         if (!document.body || document.getElementById('theme-ambient-layer')) return;
@@ -101,45 +122,56 @@
         motes.className = 'cnew-motes';
 
         const isMobile = window.innerWidth < 768;
+        const duration = 28; // единая скорость = предметы никогда не догоняют друг друга
+        const perSide = FLOATING_STICKERS.length; // ровно 5 предметов на сторону
 
-        // Плавающие рисованные предметы с постера (чаще по бокам стола, чтобы отлично было видно вокруг скетчбука)
-        const itemCount = isMobile ? 8 : 16;
-        for (let i = 0; i < itemCount; i++) {
-            const sticker = FLOATING_STICKERS[i % FLOATING_STICKERS.length];
-            const wrap = document.createElement('div');
-            wrap.className = `cnew-float-item cnew-item-${sticker.name}`;
-            wrap.innerHTML = sticker.svg;
-
-            // Распределяем по боковым полям стола + немного по центру
-            let left;
-            if (!isMobile && i % 5 !== 4) {
-                const isLeftSide = i % 2 === 0;
-                left = isLeftSide ? (Math.random() * 14 + 1.5) : (Math.random() * 14 + 83.5);
-            } else {
-                left = Math.random() * 90 + 4;
+        if (isMobile) {
+            const mobileLanes = [6, 74, 18, 66, 40];
+            for (let i = 0; i < perSide; i++) {
+                motes.appendChild(createStickerNode(FLOATING_STICKERS[i], {
+                    left: mobileLanes[i],
+                    baseSize: 56,
+                    duration,
+                    delay: -(i / perSide) * duration,
+                    drift: (i % 2 === 0 ? 14 : -14),
+                    rotStart: (i * 45) % 360,
+                    spinDir: i % 2 === 0 ? 1 : -1
+                }));
+            }
+        } else {
+            // Левая сторона: чередуем две колонки (2.2vw и 7.2vw), равномерный интервал по высоте
+            const leftLanes = [2.2, 7.2, 3.0, 7.8, 2.5];
+            for (let i = 0; i < perSide; i++) {
+                motes.appendChild(createStickerNode(FLOATING_STICKERS[i], {
+                    left: leftLanes[i],
+                    baseSize: 78,
+                    duration,
+                    delay: -(i / perSide) * duration,
+                    drift: (i % 2 === 0 ? 16 : -16),
+                    rotStart: (i * 55) % 360,
+                    spinDir: i % 2 === 0 ? 1 : -1
+                }));
             }
 
-            const size = isMobile ? (38 + Math.random() * 14) : (48 + Math.random() * 22);
-            const duration = 18 + Math.random() * 14;
-            const delay = -Math.random() * duration;
-            const drift = (Math.random() - 0.5) * 65;
-            const rotStart = (Math.random() - 0.5) * 24;
-            const rotEnd = rotStart + (Math.random() > 0.5 ? 24 : -24);
-
-            wrap.style.left = left.toFixed(1) + 'vw';
-            wrap.style.width = size.toFixed(0) + 'px';
-            wrap.style.animationDuration = duration.toFixed(1) + 's';
-            wrap.style.animationDelay = delay.toFixed(1) + 's';
-            wrap.style.setProperty('--drift', drift.toFixed(0) + 'px');
-            wrap.style.setProperty('--rot-start', rotStart.toFixed(0) + 'deg');
-            wrap.style.setProperty('--rot-end', rotEnd.toFixed(0) + 'deg');
-
-            motes.appendChild(wrap);
+            // Правая сторона: сдвинута по фазе и порядку, чтобы не было зеркальных пар
+            const rightLanes = [88.2, 92.8, 87.6, 92.4, 88.8];
+            for (let i = 0; i < perSide; i++) {
+                const sticker = FLOATING_STICKERS[(i + 2) % perSide];
+                motes.appendChild(createStickerNode(sticker, {
+                    left: rightLanes[i],
+                    baseSize: 78,
+                    duration,
+                    delay: -((i + 0.5) / perSide) * duration,
+                    drift: (i % 2 === 0 ? -16 : 16),
+                    rotStart: (i * 70 + 25) % 360,
+                    spinDir: i % 2 === 0 ? -1 : 1
+                }));
+            }
         }
 
-        // Лёгкие золотистые и мятные искорки для глубины
+        // Немного мелких золотистых и мятных искорок
         const symbols = ['✦', '•', '✧', '⋆'];
-        const sparkCount = isMobile ? 8 : 14;
+        const sparkCount = isMobile ? 6 : 10;
         for (let i = 0; i < sparkCount; i++) {
             const el = document.createElement('span');
             const variant = i % 3 === 0 ? ' is-mint' : (i % 3 === 1 ? ' is-warm' : '');
@@ -147,10 +179,10 @@
             el.textContent = symbols[i % symbols.length];
 
             el.style.left = (Math.random() * 96 + 2).toFixed(1) + 'vw';
-            el.style.fontSize = (Math.random() * 9 + 8).toFixed(0) + 'px';
-            el.style.animationDuration = (Math.random() * 14 + 15).toFixed(1) + 's';
-            el.style.animationDelay = (-Math.random() * 24).toFixed(1) + 's';
-            el.style.setProperty('--drift', ((Math.random() - 0.5) * 80).toFixed(0) + 'px');
+            el.style.fontSize = (Math.random() * 8 + 9).toFixed(0) + 'px';
+            el.style.animationDuration = (Math.random() * 14 + 16).toFixed(1) + 's';
+            el.style.animationDelay = (-Math.random() * 26).toFixed(1) + 's';
+            el.style.setProperty('--drift', ((Math.random() - 0.5) * 60).toFixed(0) + 'px');
 
             motes.appendChild(el);
         }

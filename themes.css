@@ -53,7 +53,10 @@ html[data-theme="cherteya_new"] {
     --shader-c4: 0.98, 0.85, 0.40;
 }
 
-/* --- Ключевые анимации --- */
+/* ==========================================================================
+   1. КЛЮЧЕВЫЕ АНИМАЦИИ
+   ========================================================================== */
+
 @keyframes cnewSunDrift {
     0%   { transform: translate3d(-4%, -2%, 0) rotate(-18deg) scale(1); opacity: 0.45; }
     50%  { transform: translate3d(4%, 2%, 0) rotate(-16deg) scale(1.05); opacity: 0.68; }
@@ -70,6 +73,19 @@ html[data-theme="cherteya_new"] {
     14%  { opacity: 0.82; }
     84%  { opacity: 0.72; }
     100% { transform: translate3d(var(--drift, 24px), -10vh, 0) rotate(220deg) scale(1.12); opacity: 0; }
+}
+
+@keyframes cnewStickerRise {
+    0%   { transform: translate3d(0, 108vh, 0) rotate(var(--rot-start, 0deg)) scale(0.92); opacity: 0; }
+    8%   { opacity: 0.9; }
+    50%  { transform: translate3d(var(--drift, 16px), 44vh, 0) rotate(var(--rot-mid, 180deg)) scale(1); opacity: 0.88; }
+    90%  { opacity: 0.84; }
+    100% { transform: translate3d(0, -20vh, 0) rotate(var(--rot-end, 360deg)) scale(0.96); opacity: 0; }
+}
+
+@keyframes cnewSteamPulse {
+    0%, 100% { opacity: 0.25; transform: translateY(3px) scaleY(0.85); }
+    50%      { opacity: 0.95; transform: translateY(-2px) scaleY(1.1); }
 }
 
 @keyframes cnewCardPop {
@@ -98,8 +114,17 @@ html[data-theme="cherteya_new"] {
     75%      { transform: rotate(7deg); }
 }
 
-/* --- Фон деревянного стола и живое освещение --- */
-html[data-theme="cherteya_new"] #starsCanvas {
+@keyframes cnewMenuPop {
+    from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ==========================================================================
+   2. ФОН ДЕРЕВЯННОГО СТОЛА, ЛУЧИ И ПАРЯЩИЕ ПРЕДМЕТЫ
+   ========================================================================== */
+
+html[data-theme="cherteya_new"] #starsCanvas,
+html[data-theme="cherteya_new"] body::before {
     display: none !important;
 }
 
@@ -118,10 +143,6 @@ html[data-theme="cherteya_new"] body {
         linear-gradient(155deg, #8F5C36 0%, #6D4325 52%, #4D2D18 100%) !important;
     background-attachment: fixed !important;
     color: var(--cn-ink);
-}
-
-html[data-theme="cherteya_new"] body::before {
-    display: none !important;
 }
 
 #theme-ambient-layer {
@@ -188,6 +209,33 @@ html[data-theme="cherteya_new"] body::before {
     text-shadow: 0 0 10px rgba(245, 158, 11, 0.65);
 }
 
+.cnew-float-item {
+    position: absolute;
+    top: 0;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+    filter:
+        drop-shadow(0 0 1.5px rgba(255, 253, 248, 0.85))
+        drop-shadow(3px 5px 6px rgba(26, 13, 6, 0.42));
+    animation: cnewStickerRise linear infinite;
+    will-change: transform, opacity;
+}
+.cnew-float-item svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+.cnew-float-item .cnew-steam {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: cnewSteamPulse 2.4s ease-in-out infinite;
+}
+.cnew-float-item .cnew-steam-2 {
+    animation-delay: -1.1s;
+}
+
 html[data-theme="cherteya_new"] .main-wrapper {
     position: relative;
     z-index: 2;
@@ -204,7 +252,10 @@ html[data-theme="cherteya_new"] .modal-girl-img {
     animation: cnewStickerBob 6.5s ease-in-out infinite;
 }
 
-/* --- Главный скетчбук (Оранжевая кожаная обложка + Кремовая клетка) --- */
+/* ==========================================================================
+   3. ГЛАВНЫЙ СКЕТЧБУК И ШАПКА
+   ========================================================================== */
+
 html[data-theme="cherteya_new"] .container {
     background: linear-gradient(145deg, #E2782E 0%, #C85B1B 55%, #A94712 100%) !important;
     backdrop-filter: none !important;
@@ -232,9 +283,9 @@ html[data-theme="cherteya_new"] .content-wrapper {
     border: 2.5px solid var(--cn-ink) !important;
     border-radius: 17px !important;
     box-shadow: inset 0 0 38px rgba(139, 90, 43, 0.12) !important;
+    padding-bottom: 24px !important;
 }
 
-/* --- Шапка скетчбука --- */
 html[data-theme="cherteya_new"] .header {
     background: linear-gradient(180deg, rgba(254, 240, 138, 0.3) 0%, rgba(250, 243, 228, 0) 100%) !important;
     border-bottom: 2.5px dashed rgba(43, 26, 18, 0.28) !important;
@@ -248,8 +299,9 @@ html[data-theme="cherteya_new"] .header::after {
     box-shadow: 2px 2px 0 var(--cn-ink) !important;
     text-shadow: none !important;
     font-weight: 900;
-    padding: 0 14px;
-    bottom: -16px;
+    font-size: 16px !important;
+    padding: 1px 12px !important;
+    bottom: -14px !important;
 }
 
 html[data-theme="cherteya_new"] .header-top h1 {
@@ -268,7 +320,7 @@ html[data-theme="cherteya_new"] .header-top h1::after {
     animation-delay: -1.7s;
 }
 
-/* --- Кнопки в шапке --- */
+/* --- Кнопки шапки --- */
 html[data-theme="cherteya_new"] .back-btn {
     background: var(--cn-paper-bright) !important;
     color: var(--cn-ink) !important;
@@ -339,7 +391,7 @@ html[data-theme="cherteya_new"] .creator-badge:hover .creator-name {
     text-shadow: none !important;
 }
 
-/* --- Поиск, фильтры и кнопки управления --- */
+/* --- Поиск, фильтры, кнопки управления и счётчики --- */
 html[data-theme="cherteya_new"] .search-box,
 html[data-theme="cherteya_new"] .sort-select {
     background-color: var(--cn-paper-bright) !important;
@@ -365,6 +417,121 @@ html[data-theme="cherteya_new"] .sort-select {
 html[data-theme="cherteya_new"] .sort-select option {
     background: var(--cn-paper-bright) !important;
     color: var(--cn-ink) !important;
+}
+
+/* Кастомные скруглённые выпадающие фильтры */
+.cnew-native-hidden {
+    display: none !important;
+}
+.cnew-select {
+    position: relative;
+    display: inline-block;
+    font-family: var(--font-text);
+}
+.cnew-select.is-open {
+    z-index: 250;
+}
+.cnew-select-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    height: 40px;
+    min-width: 145px;
+    max-width: 240px;
+    padding: 0 14px 0 16px;
+    background: var(--cn-paper-bright);
+    color: var(--cn-ink);
+    border: 2px solid var(--cn-ink);
+    border-radius: 14px;
+    font-family: var(--font-text);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.25);
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.cnew-select-trigger:hover {
+    background: #FFFFFF;
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 rgba(43, 26, 18, 0.32);
+}
+.cnew-select.is-open .cnew-select-trigger {
+    background: #FFFFFF;
+    border-color: var(--mint-main);
+    box-shadow: 3px 3px 0 var(--cn-ink);
+}
+.cnew-select-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.cnew-select-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--cn-ink);
+    transition: transform 0.22s ease;
+}
+.cnew-select.is-open .cnew-select-arrow {
+    transform: rotate(180deg);
+}
+.cnew-select-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 7px);
+    left: 0;
+    min-width: max(100%, 220px);
+    max-width: 300px;
+    max-height: 290px;
+    overflow-y: auto;
+    padding: 6px;
+    background: #FAF3E4;
+    border: 2px solid var(--cn-ink);
+    border-radius: 16px;
+    box-shadow: 5px 6px 0 rgba(43, 26, 18, 0.42), 0 12px 26px rgba(43, 26, 18, 0.22);
+    z-index: 260;
+}
+.cnew-select.is-open .cnew-select-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    animation: cnewMenuPop 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.cnew-select-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 12px;
+    background: transparent;
+    border: 1.5px solid transparent;
+    border-radius: 11px;
+    color: var(--cn-ink);
+    font-family: var(--font-text);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.cnew-select-option:hover {
+    background: #FEF08A;
+    border-color: rgba(43, 26, 18, 0.35);
+    transform: translateX(2px);
+}
+.cnew-select-option.is-selected {
+    background: #D1FAE5;
+    border-color: var(--cn-ink);
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.22);
+}
+.cnew-select-option.is-selected::after {
+    content: '✓';
+    font-weight: 900;
+    color: var(--mint-dark);
+    flex-shrink: 0;
 }
 
 html[data-theme="cherteya_new"] .random-btn {
@@ -402,7 +569,6 @@ html[data-theme="cherteya_new"] .view-toggle-btn:active {
     box-shadow: 1px 1px 0 var(--cn-ink) !important;
 }
 
-/* --- Панель счётчиков (контрастные стикеры-таблетки) --- */
 html[data-theme="cherteya_new"] .stat-pill {
     background: var(--cn-ink) !important;
     color: #F6ECD9 !important;
@@ -418,18 +584,27 @@ html[data-theme="cherteya_new"] .stat-pill:hover {
 html[data-theme="cherteya_new"] .stat-pill strong {
     color: var(--cn-mint-bright);
 }
+html[data-theme="cherteya_new"] .stat-pill strong[style*="--cute-pink"] {
+    color: #FF9EB5 !important;
+}
 html[data-theme="cherteya_new"] .stat-pill.top-pill {
     background: linear-gradient(135deg, #3A2516 0%, #2B1A12 100%) !important;
     border-color: #FACC15 !important;
 }
 
-/* --- Режим Плитки: Карточки-Полароиды с фирменным волнистым скотчем --- */
+/* ==========================================================================
+   4. РЕЖИМ ПЛИТКИ (КАРТОЧКИ-ПОЛАРОИДЫ СО СКОТЧЕМ)
+   ========================================================================== */
+
 html[data-theme="cherteya_new"] .movies-grid {
     gap: 24px 16px;
-    padding: 28px 20px 22px;
+    padding: 36px 20px 24px !important;
+    align-items: stretch;
 }
 
 html[data-theme="cherteya_new"] .card-view-item {
+    min-width: 0 !important;
+    width: 100% !important;
     background: var(--cn-paper-bright) !important;
     border: 2.5px solid var(--cn-ink) !important;
     border-radius: 16px !important;
@@ -441,16 +616,15 @@ html[data-theme="cherteya_new"] .card-view-item {
     animation: cnewCardPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-/* Полоска волнистого мятного скотча сверху каждой карточки */
 html[data-theme="cherteya_new"] .card-view-item::before {
     content: '' !important;
     position: absolute !important;
-    top: -11px !important;
+    top: -10px !important;
     left: 50% !important;
     right: auto !important;
     bottom: auto !important;
-    width: 70px !important;
-    height: 20px !important;
+    width: 58px !important;
+    height: 17px !important;
     transform: translateX(-50%) rotate(-2.5deg);
     background-color: var(--cn-mint-bright) !important;
     background-image: var(--cn-wavy-tape) !important;
@@ -479,6 +653,7 @@ html[data-theme="cherteya_new"] .card-view-item:hover::before {
 }
 
 html[data-theme="cherteya_new"] .card-top {
+    flex-shrink: 0 !important;
     border-radius: 13px 13px 0 0 !important;
     border-bottom: 2.5px solid var(--cn-ink) !important;
     background: var(--cn-ink) !important;
@@ -491,7 +666,6 @@ html[data-theme="cherteya_new"] .card-view-item:hover .card-poster {
     transform: scale(1.06);
 }
 
-/* Глянцевый блик по постеру при наведении */
 html[data-theme="cherteya_new"] .card-top::after {
     content: '';
     position: absolute;
@@ -504,6 +678,10 @@ html[data-theme="cherteya_new"] .card-top::after {
 }
 html[data-theme="cherteya_new"] .card-view-item:hover .card-top::after {
     transform: translateX(130%);
+}
+
+html[data-theme="cherteya_new"] .card-overlay {
+    padding: 7px 7px 10px !important;
 }
 
 html[data-theme="cherteya_new"] .card-type-badge {
@@ -522,14 +700,33 @@ html[data-theme="cherteya_new"] .card-mini-badge {
 }
 
 html[data-theme="cherteya_new"] .card-content {
+    min-width: 0 !important;
     background: var(--cn-paper-bright);
     border-radius: 0 0 13px 13px;
+}
+html[data-theme="cherteya_new"] .card-content > div[style*="border-bottom"] {
+    border-bottom-color: rgba(43, 26, 18, 0.22) !important;
+}
+
+html[data-theme="cherteya_new"] .card-title-container {
+    height: 58px !important;
+    padding: 4px 7px !important;
+    margin-bottom: 6px !important;
+    background: var(--cn-paper) !important;
+    border: 1.5px solid var(--cn-ink) !important;
+    border-radius: 10px !important;
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.2) !important;
+    overflow: hidden !important;
+}
+html[data-theme="cherteya_new"] .card-title-container + div[style*="border-bottom"] {
+    display: none !important;
 }
 html[data-theme="cherteya_new"] .card-title-text {
     color: var(--cn-ink) !important;
     text-shadow: none !important;
     font-weight: 700 !important;
 }
+
 html[data-theme="cherteya_new"] .card-date-meta {
     color: var(--cn-ink) !important;
 }
@@ -559,7 +756,22 @@ html[data-theme="cherteya_new"] .card-play-btn {
     background: rgba(43, 26, 18, 0.92) !important;
     box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45) !important;
 }
-/* --- Режим Списка (Таблица на листах скетчбука) --- */
+
+/* Разделитель «Просмотрено / Брошено» */
+html[data-theme="cherteya_new"] .movies-grid > div[style*="grid-column"] div[style*="border-top"],
+html[data-theme="cherteya_new"] .movies-grid > div[style*="grid-column"] div[style*="border-bottom"] {
+    border-color: rgba(43, 26, 18, 0.3) !important;
+}
+html[data-theme="cherteya_new"] .movies-grid > div[style*="grid-column"] span,
+html[data-theme="cherteya_new"] td[colspan="6"] span {
+    color: var(--cn-ink) !important;
+    text-shadow: 2px 2px 0 var(--cn-yellow) !important;
+}
+
+/* ==========================================================================
+   5. РЕЖИМ СПИСКА (ТАБЛИЦА) И ОБЩИЕ БЕЙДЖИ
+   ========================================================================== */
+
 html[data-theme="cherteya_new"] th {
     background: rgba(241, 227, 198, 0.96) !important;
     color: var(--cn-ink) !important;
@@ -589,6 +801,9 @@ html[data-theme="cherteya_new"] tr.movie-row:has(.poster-wrapper:hover) .poster-
     border-color: var(--cn-ink) !important;
 }
 
+html[data-theme="cherteya_new"] .movie-info {
+    padding: 0 6px 6px 10px !important;
+}
 html[data-theme="cherteya_new"] .movie-title {
     color: var(--cn-ink) !important;
     text-shadow: none !important;
@@ -608,21 +823,28 @@ html[data-theme="cherteya_new"] .copy-btn:hover {
     color: var(--cn-ink) !important;
 }
 
+/* Бейджи типа, рейтингов и ID */
 html[data-theme="cherteya_new"] .content-type-badge {
     background: var(--cn-leather) !important;
     color: #FFFDF8 !important;
     border: 1.5px solid var(--cn-ink) !important;
     box-shadow: 2px 2px 0 var(--cn-ink) !important;
 }
-html[data-theme="cherteya_new"] .outline-badge,
-html[data-theme="cherteya_new"] .tmdb-badge {
-    background: var(--cn-paper-bright) !important;
+html[data-theme="cherteya_new"] .outline-badge:not(.tg-modal-badge):not(.play-modal-badge) {
+    background: #F2E2C4 !important;
     color: var(--cn-ink) !important;
     border: 1.5px solid var(--cn-ink) !important;
-    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.2);
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.35) !important;
 }
 html[data-theme="cherteya_new"] .tmdb-badge {
-    background: #D1FAE5 !important;
+    background: #99F6D0 !important;
+    color: var(--cn-ink) !important;
+    border: 1.5px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.38) !important;
+}
+html[data-theme="cherteya_new"] .kp-link-badge {
+    background: #FED7AA !important;
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.38) !important;
 }
 html[data-theme="cherteya_new"] .kp-link-badge:hover {
     background: #FF6B00 !important;
@@ -641,48 +863,116 @@ html[data-theme="cherteya_new"] .movie-tagline {
 html[data-theme="cherteya_new"] .movie-studios-list {
     color: var(--cn-leather-dark) !important;
 }
+
+/* Вкладки и плашки Описания / Отзыва в таблице */
+html[data-theme="cherteya_new"] .list-tabs-container {
+    padding-left: 0 !important;
+    margin-top: 8px !important;
+    margin-bottom: -8px !important;
+    gap: 6px !important;
+    position: relative;
+    z-index: 3;
+}
+html[data-theme="cherteya_new"] .list-tab-btn {
+    background: var(--cn-kraft) !important;
+    color: var(--text-muted) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-bottom: none !important;
+    border-radius: 10px 10px 0 0 !important;
+    padding: 4px 12px !important;
+    font-size: 11px !important;
+    box-shadow: none !important;
+    transition: background 0.2s ease, color 0.2s ease !important;
+}
+html[data-theme="cherteya_new"] .list-tab-btn:hover {
+    color: var(--cn-ink) !important;
+    background: var(--cn-paper-bright) !important;
+}
+html[data-theme="cherteya_new"] .list-tab-btn.active {
+    color: var(--cn-ink) !important;
+    box-shadow: none !important;
+}
+html[data-theme="cherteya_new"] .list-tab-btn.active[onclick*="overview"] {
+    background: #D1FAE5 !important;
+}
+html[data-theme="cherteya_new"] .list-tab-btn.active[onclick*="review"] {
+    background: var(--cn-yellow) !important;
+}
+
+html[data-theme="cherteya_new"] .movie-overview-wrapper {
+    margin-top: 0 !important;
+    padding: 10px 14px !important;
+    max-height: 76px;
+    background: #F6EBD4 !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 0 12px 12px 12px !important;
+    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.24) !important;
+}
 html[data-theme="cherteya_new"] .movie-overview-text {
     color: #4D3629 !important;
+    line-height: 1.5 !important;
 }
 html[data-theme="cherteya_new"] tr.movie-row:has(.poster-wrapper:hover) .movie-overview-text,
 html[data-theme="cherteya_new"] .movie-overview-wrapper.expanded .movie-overview-text {
     color: var(--cn-ink) !important;
 }
 
-/* Вкладки Отзыв / Описание + жёлтый стикер рукописного отзыва */
-html[data-theme="cherteya_new"] .list-tab-btn {
-    background: var(--cn-kraft) !important;
-    color: var(--cn-ink) !important;
-    border: 1.5px solid var(--cn-ink) !important;
-}
-html[data-theme="cherteya_new"] .list-tab-btn.active {
+html[data-theme="cherteya_new"] .movie-review-wrapper {
+    margin-top: 0 !important;
+    padding: 10px 14px !important;
+    max-height: 82px;
     background: var(--cn-yellow) !important;
-    color: var(--cn-ink) !important;
-    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-left: 5px solid var(--cn-leather) !important;
+    border-radius: 0 12px 12px 6px !important;
+    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.26) !important;
 }
-html[data-theme="cherteya_new"] .movie-review-text {
-    background: var(--cn-yellow) !important;
+html[data-theme="cherteya_new"] .movie-review-text,
+html[data-theme="cherteya_new"] tr.movie-row:has(.poster-wrapper:hover) .movie-review-text,
+html[data-theme="cherteya_new"] .movie-review-wrapper.expanded .movie-review-text {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
     color: var(--cn-ink) !important;
-    border: 1.5px solid var(--cn-ink) !important;
-    border-left: 4px solid var(--cn-leather) !important;
-    border-radius: 4px 10px 10px 4px !important;
     font-family: var(--font-hand) !important;
     font-size: 20px !important;
     line-height: 1.28 !important;
     font-style: normal !important;
-    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.22);
+}
+html[data-theme="cherteya_new"] tr.movie-row:has(.poster-wrapper:hover) .movie-overview-wrapper,
+html[data-theme="cherteya_new"] tr.movie-row:has(.poster-wrapper:hover) .movie-review-wrapper {
+    max-height: 320px;
 }
 
-html[data-theme="cherteya_new"] .req-avatar {
+/* Плашка режиссёра и актёров в таблице */
+html[data-theme="cherteya_new"] .crew-section:empty {
+    display: none !important;
+}
+html[data-theme="cherteya_new"] .crew-section {
+    display: inline-flex !important;
+    width: fit-content;
+    max-width: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px !important;
+    margin-top: 10px !important;
+    padding: 7px 12px !important;
+    line-height: 0;
+    background: #F6EBD4 !important;
     border: 2px solid var(--cn-ink) !important;
-    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+    border-radius: 14px !important;
+    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.24) !important;
 }
-html[data-theme="cherteya_new"] .req-name {
-    color: var(--cn-ink) !important;
+html[data-theme="cherteya_new"] .crew-section > div[style*="width: 1px"] {
+    background: rgba(43, 26, 18, 0.3) !important;
+    margin: 0 2px !important;
 }
-html[data-theme="cherteya_new"] .requester-badge:hover .req-name {
-    color: var(--cn-leather) !important;
-    text-shadow: none !important;
+html[data-theme="cherteya_new"] .crew-section .cast-group,
+html[data-theme="cherteya_new"] .crew-section .avatar-container {
+    display: flex !important;
+    align-items: center !important;
 }
 html[data-theme="cherteya_new"] .avatar {
     border: 2px solid var(--cn-ink) !important;
@@ -691,8 +981,58 @@ html[data-theme="cherteya_new"] .avatar {
 html[data-theme="cherteya_new"] .director-avatar {
     border: 2.5px solid var(--cn-leather) !important;
 }
+html[data-theme="cherteya_new"] .crew-section .avatar {
+    display: block !important;
+    margin: 0 !important;
+}
+html[data-theme="cherteya_new"] .crew-section .avatar:hover {
+    transform: translateY(-2px) scale(1.06);
+}
 
-/* Плашки дат, времени, статусов и оценок (тёмный эспрессо — цветные оценки светятся чётко) */
+/* Плашка заказчика в таблице (аватарка сверху, ник снизу) */
+html[data-theme="cherteya_new"] .req-avatar {
+    border: 2px solid var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .req-name {
+    color: var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .requester-badge {
+    min-width: 100px;
+    max-width: 100%;
+    padding: 9px 12px 7px !important;
+    gap: 6px !important;
+    background: var(--cn-paper-bright) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 16px !important;
+    box-shadow: 3px 3px 0 var(--cn-ink) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+html[data-theme="cherteya_new"] .requester-badge:hover {
+    background: #E4FBF1 !important;
+    transform: translate(-2px, -2px) !important;
+    box-shadow: 5px 5px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .requester-badge:active {
+    transform: translate(1px, 1px) !important;
+    box-shadow: 1px 1px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .requester-badge .req-avatar,
+html[data-theme="cherteya_new"] .requester-badge:hover .req-avatar {
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: none !important;
+}
+html[data-theme="cherteya_new"] .requester-badge .req-name {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.15;
+}
+html[data-theme="cherteya_new"] .requester-badge:hover .req-name {
+    color: var(--mint-dark) !important;
+    text-shadow: none !important;
+}
+
+/* Плашки дат, времени, статусов, оценок и ссылок */
 html[data-theme="cherteya_new"] .badge-status {
     border: 2px solid var(--cn-ink) !important;
     box-shadow: 2px 2px 0 var(--cn-ink) !important;
@@ -725,7 +1065,6 @@ html[data-theme="cherteya_new"] .legendary-badge {
     box-shadow: 3px 3px 0 var(--cn-ink), 0 0 16px rgba(250, 204, 21, 0.45) !important;
 }
 
-/* Кнопки ссылок (ТГ / YouTube / Boosty) на контрастном эспрессо */
 html[data-theme="cherteya_new"] .tg-link-btn,
 html[data-theme="cherteya_new"] .play-link-btn,
 html[data-theme="cherteya_new"] .tg-modal-badge,
@@ -767,7 +1106,10 @@ html[data-theme="cherteya_new"] .watch-online-btn {
     box-shadow: 2px 2px 0 var(--cn-ink) !important;
 }
 
-/* --- Модальное окно фильма (Разворот скетчбука) --- */
+/* ==========================================================================
+   6. МОДАЛЬНОЕ ОКНО ФИЛЬМА И «МОИ ТОПЫ»
+   ========================================================================== */
+
 html[data-theme="cherteya_new"] .modal-overlay {
     background: rgba(34, 19, 10, 0.78) !important;
     backdrop-filter: blur(6px);
@@ -826,6 +1168,16 @@ html[data-theme="cherteya_new"] .modal-info-main {
     box-shadow: 5px 5px 0 rgba(43, 26, 18, 0.22) !important;
 }
 
+html[data-theme="cherteya_new"] .modal-title-wrapper {
+    overflow: visible !important;
+    padding-bottom: 4px;
+    padding-right: 4px;
+}
+html[data-theme="cherteya_new"] .modal-title-wrapper .copy-btn {
+    top: 0 !important;
+    opacity: 1 !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+}
 html[data-theme="cherteya_new"] .modal-title {
     color: var(--cn-ink) !important;
     text-shadow: 2px 2px 0 var(--cn-yellow) !important;
@@ -838,7 +1190,17 @@ html[data-theme="cherteya_new"] .modal-meta-wrapper {
     border-bottom: 2px dashed rgba(43, 26, 18, 0.22) !important;
 }
 
-/* Отзыв стримера в модалке — жёлтый стикер с рукописным текстом */
+html[data-theme="cherteya_new"] #modalBadges > div > div:first-child > .outline-badge:first-child {
+    background: var(--cn-leather) !important;
+    color: #FFFDF8 !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] #modalGenres .outline-badge {
+    background: #FEF3C7 !important;
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.32) !important;
+}
+
+/* Отзыв стримера в модалке */
 html[data-theme="cherteya_new"] #modalReviewBlock > div:first-child {
     color: var(--cn-leather-dark) !important;
 }
@@ -855,10 +1217,63 @@ html[data-theme="cherteya_new"] .modal-review-text {
     box-shadow: 4px 4px 0 rgba(43, 26, 18, 0.25) !important;
 }
 
+/* Описание в модалке */
+html[data-theme="cherteya_new"] #modalOverviewLabel {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    background: #D1FAE5 !important;
+    color: var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-bottom: none !important;
+    border-radius: 10px 10px 0 0 !important;
+    padding: 4px 12px !important;
+    margin-bottom: 0 !important;
+    position: relative;
+    z-index: 2;
+}
 html[data-theme="cherteya_new"] .modal-overview {
     color: var(--cn-ink) !important;
+    background: var(--cn-paper) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 0 14px 14px 14px !important;
+    padding: 14px 18px !important;
+    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.22) !important;
+    margin-bottom: 24px !important;
 }
 
+/* Творец и Состав в модалке */
+html[data-theme="cherteya_new"] .modal-crew-section {
+    gap: 16px !important;
+    margin-bottom: 24px !important;
+    align-items: stretch;
+}
+html[data-theme="cherteya_new"] .modal-crew-group {
+    background: var(--cn-paper) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 16px !important;
+    padding: 12px 16px 14px !important;
+    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.22) !important;
+}
+html[data-theme="cherteya_new"] .modal-crew-group:last-child:not(:first-child) {
+    flex: 1 1 300px;
+}
+html[data-theme="cherteya_new"] .modal-crew-group .grid-label {
+    display: inline-block;
+    width: fit-content;
+    background: var(--cn-kraft) !important;
+    color: var(--cn-ink) !important;
+    border: 1.5px solid var(--cn-ink) !important;
+    border-radius: 8px;
+    padding: 2px 10px;
+    margin-bottom: 4px !important;
+}
+html[data-theme="cherteya_new"] .crew-card {
+    transition: transform 0.2s ease;
+}
+html[data-theme="cherteya_new"] .crew-card:hover {
+    transform: translateY(-3px);
+}
 html[data-theme="cherteya_new"] .crew-card img {
     border: 2px solid var(--cn-ink) !important;
     box-shadow: 2px 2px 0 var(--cn-ink) !important;
@@ -870,6 +1285,7 @@ html[data-theme="cherteya_new"] .crew-card span {
     color: var(--cn-ink) !important;
 }
 
+/* Таблица деталей и заказчик в модалке */
 html[data-theme="cherteya_new"] .modal-grid {
     background: var(--cn-kraft) !important;
     border: 2px solid var(--cn-ink) !important;
@@ -889,11 +1305,35 @@ html[data-theme="cherteya_new"] .modal-grid-box:not(.top-rank-badge):not(.legend
     border: 1.5px solid var(--cn-ink);
     box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.28) !important;
 }
+
+html[data-theme="cherteya_new"] .modal-requester-link {
+    width: fit-content;
+    padding: 5px 15px 5px 6px !important;
+    gap: 8px !important;
+    background: var(--cn-paper-bright) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 30px !important;
+    box-shadow: 3px 3px 0 var(--cn-ink) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+html[data-theme="cherteya_new"] .modal-requester-link:hover {
+    background: #E4FBF1 !important;
+    transform: translate(-2px, -2px) !important;
+    box-shadow: 5px 5px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .modal-requester-link:active {
+    transform: translate(1px, 1px) !important;
+    box-shadow: 1px 1px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .modal-requester-link .req-avatar {
+    margin-right: 0 !important;
+    box-shadow: none !important;
+}
 html[data-theme="cherteya_new"] .modal-requester-link span.name-text {
     color: var(--cn-ink) !important;
 }
 html[data-theme="cherteya_new"] .modal-requester-link:hover span.name-text {
-    color: var(--cn-leather) !important;
+    color: var(--mint-dark) !important;
     text-shadow: none !important;
 }
 
@@ -910,7 +1350,7 @@ html[data-theme="cherteya_new"] .trailer-container {
     box-shadow: 6px 6px 0 var(--cn-ink) !important;
 }
 
-/* --- Модальное окно «Мои Топы» --- */
+/* Модальное окно «Мои Топы» */
 html[data-theme="cherteya_new"] .tops-modal-content {
     background: linear-gradient(145deg, #FACC15 0%, #D96B27 100%) !important;
     border: 3px solid var(--cn-ink) !important;
@@ -935,7 +1375,6 @@ html[data-theme="cherteya_new"] .tops-modal-title {
 html[data-theme="cherteya_new"] .tops-modal-subtitle {
     color: var(--text-muted) !important;
 }
-
 html[data-theme="cherteya_new"] .top-item-row {
     background: var(--cn-paper-bright) !important;
     border: 2px solid var(--cn-ink) !important;
@@ -995,7 +1434,10 @@ html[data-theme="cherteya_new"] .top-item-score {
     box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.25);
 }
 
-/* --- Лайтбокс, Окно частей, Подвал, Тосты, Скроллбар --- */
+/* ==========================================================================
+   7. ЛАЙТБОКС, ОКНО ЧАСТЕЙ, ПОДВАЛ, ТОСТЫ И СКРОЛЛБАР
+   ========================================================================== */
+
 html[data-theme="cherteya_new"] .lightbox-overlay {
     background: rgba(34, 19, 10, 0.88) !important;
 }
@@ -1039,21 +1481,45 @@ html[data-theme="cherteya_new"] .part-item-btn:hover span {
     color: var(--cn-ink) !important;
 }
 
+/* Плашка «Created by MadMan1408» в стиле плашки стримера */
 html[data-theme="cherteya_new"] .footer-badge {
+    width: fit-content !important;
+    margin: 26px auto 0 !important;
+    padding: 6px 18px 6px 8px !important;
+    background: var(--cn-paper-bright) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 30px !important;
+    box-shadow: 3px 3px 0 var(--cn-ink) !important;
     opacity: 1 !important;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease !important;
+}
+html[data-theme="cherteya_new"] .footer-badge:hover {
+    background: #E4FBF1 !important;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .footer-badge:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--cn-ink) !important;
 }
 html[data-theme="cherteya_new"] .footer-badge img {
+    width: 38px !important;
+    height: 38px !important;
     border: 2px solid var(--cn-ink) !important;
-    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+    box-shadow: none !important;
 }
 html[data-theme="cherteya_new"] .footer-badge .creator-label {
+    font-size: 9px !important;
+    line-height: 1.1;
     color: var(--text-muted) !important;
 }
 html[data-theme="cherteya_new"] .footer-badge .creator-name {
+    font-size: 15px !important;
+    line-height: 1.15;
     color: var(--cn-ink) !important;
 }
 html[data-theme="cherteya_new"] .footer-badge:hover .creator-name {
-    color: var(--cn-leather) !important;
+    color: var(--mint-dark) !important;
 }
 
 html[data-theme="cherteya_new"] .site-toast {
@@ -1078,7 +1544,10 @@ html[data-theme="cherteya_new"] ::-webkit-scrollbar-thumb:hover {
     background: var(--cn-leather-dark);
 }
 
-/* Мобильная адаптация скетчбука */
+/* ==========================================================================
+   8. МОБИЛЬНАЯ АДАПТАЦИЯ (всегда в самом конце файла)
+   ========================================================================== */
+
 @media (max-width: 768px) {
     html[data-theme="cherteya_new"] .container {
         padding: 6px !important;
@@ -1087,679 +1556,15 @@ html[data-theme="cherteya_new"] ::-webkit-scrollbar-thumb:hover {
     }
     html[data-theme="cherteya_new"] .movies-grid {
         gap: 18px 10px;
-        padding: 20px 10px 14px;
+        padding: 24px 10px 14px !important;
     }
     html[data-theme="cherteya_new"] .card-view-item::before {
-        width: 54px !important;
-        height: 16px !important;
-        top: -9px !important;
+        width: 50px !important;
+        height: 15px !important;
+        top: -8px !important;
     }
-}
-/* ==========================================================================
-   ФИКСЫ СЕТКИ, ОТСТУПОВ И КОНТРАСТА (cherteya_new)
-   ========================================================================== */
-
-/* 1. Жёстко выравниваем ширину всех карточек и высоту постеров в плитке */
-html[data-theme="cherteya_new"] .movies-grid {
-    padding: 36px 20px 24px !important;
-    align-items: stretch;
-}
-
-html[data-theme="cherteya_new"] .card-view-item {
-    min-width: 0 !important;
-    width: 100% !important;
-}
-
-html[data-theme="cherteya_new"] .card-top {
-    flex-shrink: 0 !important;
-}
-
-html[data-theme="cherteya_new"] .card-content {
-    min-width: 0 !important;
-}
-
-/* 2. Аккуратный скотч и отступ для бейджей «ФИЛЬМ» / «В ОЧЕРЕДИ» */
-html[data-theme="cherteya_new"] .card-view-item::before {
-    width: 58px !important;
-    height: 17px !important;
-    top: -10px !important;
-}
-
-html[data-theme="cherteya_new"] .card-overlay {
-    padding: 13px 8px 10px !important;
-}
-
-/* 3. Бирка ✦ на линии шапки чуть аккуратнее, чтобы не касалась карточек */
-html[data-theme="cherteya_new"] .header::after {
-    font-size: 16px !important;
-    padding: 1px 12px !important;
-    bottom: -14px !important;
-}
-
-/* 4. Тёплые разделители внутри карточек и контраст в счётчиках */
-html[data-theme="cherteya_new"] .card-content > div[style*="border-bottom"] {
-    border-bottom-color: rgba(43, 26, 18, 0.22) !important;
-}
-
-html[data-theme="cherteya_new"] .stat-pill strong[style*="--cute-pink"] {
-    color: #FF9EB5 !important;
-}
-
-/* 5. Читаемый разделитель «Просмотрено / Брошено» на светлой бумаге */
-html[data-theme="cherteya_new"] .movies-grid > div[style*="grid-column"] div[style*="border-top"],
-html[data-theme="cherteya_new"] .movies-grid > div[style*="grid-column"] div[style*="border-bottom"] {
-    border-color: rgba(43, 26, 18, 0.3) !important;
-}
-
-html[data-theme="cherteya_new"] .movies-grid > div[style*="grid-column"] span,
-html[data-theme="cherteya_new"] td[colspan="6"] span {
-    color: var(--cn-ink) !important;
-    text-shadow: 2px 2px 0 var(--cn-yellow) !important;
-}
-
-/* ==========================================================================
-   ПРАВКИ МОДАЛКИ И ВЕРХНИХ БЕЙДЖЕЙ КАРТОЧЕК (cherteya_new)
-   ========================================================================== */
-
-/* 1. Убираем обрезку кнопки копирования в заголовке модалки */
-html[data-theme="cherteya_new"] .modal-title-wrapper {
-    overflow: visible !important;
-    padding-bottom: 4px;
-    padding-right: 4px;
-}
-
-html[data-theme="cherteya_new"] .modal-title-wrapper .copy-btn {
-    top: 0 !important;
-    opacity: 1 !important;
-    box-shadow: 2px 2px 0 var(--cn-ink) !important;
-}
-
-/* 2. Контрастные стикерные метки в модалке (чтобы не сливались с белым фоном) */
-html[data-theme="cherteya_new"] .outline-badge {
-    background: #F2E2C4 !important;
-    color: var(--cn-ink) !important;
-    border: 1.5px solid var(--cn-ink) !important;
-    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.35) !important;
-}
-
-html[data-theme="cherteya_new"] #modalBadges > div > div:first-child > .outline-badge:first-child {
-    background: var(--cn-leather) !important;
-    color: #FFFDF8 !important;
-    box-shadow: 2px 2px 0 var(--cn-ink) !important;
-}
-
-html[data-theme="cherteya_new"] .tmdb-badge {
-    background: #99F6D0 !important;
-    color: var(--cn-ink) !important;
-    border: 1.5px solid var(--cn-ink) !important;
-    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.38) !important;
-}
-
-html[data-theme="cherteya_new"] .kp-link-badge {
-    background: #FED7AA !important;
-    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.38) !important;
-}
-
-html[data-theme="cherteya_new"] #modalGenres .outline-badge {
-    background: #FEF3C7 !important;
-    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.32) !important;
-}
-
-/* 3. Поднимаем тип контента и статус выше к верхним углам карточки */
-html[data-theme="cherteya_new"] .card-overlay {
-    padding: 7px 7px 10px !important;
-}
-
-/* ==========================================================================
-   ДОРАБОТКИ: РАМКИ МОДАЛКИ, РАМКИ НАЗВАНИЙ, FOOTER-ПЛАШКА И СТИКЕРЫ ФОНА
-   ========================================================================== */
-
-/* 1. Анимация парящих предметов с постера (кружка с дымком, snickers, очки, карандаш, блокнот) */
-@keyframes cnewStickerRise {
-    0% {
-        transform: translate3d(0, 108vh, 0) rotate(var(--rot-start, -10deg)) scale(0.85);
-        opacity: 0;
-    }
-    10% {
-        opacity: 0.86;
-    }
-    86% {
-        opacity: 0.8;
-    }
-    100% {
-        transform: translate3d(var(--drift, 20px), -18vh, 0) rotate(var(--rot-end, 14deg)) scale(1.04);
-        opacity: 0;
-    }
-}
-
-@keyframes cnewSteamPulse {
-    0%, 100% {
-        opacity: 0.25;
-        transform: translateY(3px) scaleY(0.85);
-    }
-    50% {
-        opacity: 0.95;
-        transform: translateY(-2px) scaleY(1.1);
-    }
-}
-
-.cnew-float-item {
-    position: absolute;
-    top: 0;
-    height: auto;
-    pointer-events: none;
-    user-select: none;
-    filter:
-        drop-shadow(0 0 1.5px rgba(255, 253, 248, 0.85))
-        drop-shadow(3px 5px 6px rgba(26, 13, 6, 0.42));
-    animation: cnewStickerRise linear infinite;
-    will-change: transform, opacity;
-}
-
-.cnew-float-item svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    overflow: visible;
-}
-
-.cnew-float-item .cnew-steam {
-    transform-box: fill-box;
-    transform-origin: center bottom;
-    animation: cnewSteamPulse 2.4s ease-in-out infinite;
-}
-
-.cnew-float-item .cnew-steam-2 {
-    animation-delay: -1.1s;
-}
-
-/* 2. Рамка для Описания в модальном окне (ярлычок + карточка) */
-html[data-theme="cherteya_new"] #modalOverviewLabel {
-    display: inline-flex !important;
-    align-items: center;
-    gap: 6px;
-    background: #D1FAE5 !important;
-    color: var(--cn-ink) !important;
-    border: 2px solid var(--cn-ink) !important;
-    border-bottom: none !important;
-    border-radius: 10px 10px 0 0 !important;
-    padding: 4px 12px !important;
-    margin-bottom: 0 !important;
-    position: relative;
-    z-index: 2;
-}
-
-html[data-theme="cherteya_new"] .modal-overview {
-    background: var(--cn-paper) !important;
-    border: 2px solid var(--cn-ink) !important;
-    border-radius: 0 14px 14px 14px !important;
-    padding: 14px 18px !important;
-    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.22) !important;
-    margin-bottom: 24px !important;
-}
-
-/* 3. Рамки для Творца и Актёров (Лица) в модальном окне */
-html[data-theme="cherteya_new"] .modal-crew-section {
-    gap: 16px !important;
-    margin-bottom: 24px !important;
-    align-items: stretch;
-}
-
-html[data-theme="cherteya_new"] .modal-crew-group {
-    background: var(--cn-paper) !important;
-    border: 2px solid var(--cn-ink) !important;
-    border-radius: 16px !important;
-    padding: 12px 16px 14px !important;
-    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.22) !important;
-}
-
-html[data-theme="cherteya_new"] .modal-crew-group:last-child:not(:first-child) {
-    flex: 1 1 300px;
-}
-
-html[data-theme="cherteya_new"] .modal-crew-group .grid-label {
-    display: inline-block;
-    width: fit-content;
-    background: var(--cn-kraft) !important;
-    color: var(--cn-ink) !important;
-    border: 1.5px solid var(--cn-ink) !important;
-    border-radius: 8px;
-    padding: 2px 10px;
-    margin-bottom: 4px !important;
-}
-
-html[data-theme="cherteya_new"] .crew-card {
-    transition: transform 0.2s ease;
-}
-
-html[data-theme="cherteya_new"] .crew-card:hover {
-    transform: translateY(-3px);
-}
-
-/* 4. Одинаковые аккуратные рамки для названий в карточках плитки */
-html[data-theme="cherteya_new"] .card-title-container {
-    height: 58px !important;
-    padding: 4px 7px !important;
-    margin-bottom: 6px !important;
-    background: var(--cn-paper) !important;
-    border: 1.5px solid var(--cn-ink) !important;
-    border-radius: 10px !important;
-    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.2) !important;
-    overflow: hidden !important;
-}
-
-html[data-theme="cherteya_new"] .card-title-container + div[style*="border-bottom"] {
-    display: none !important;
-}
-
-/* 5. Плашка «Created by MadMan1408» в стиле плашки стримера */
-html[data-theme="cherteya_new"] .content-wrapper {
-    padding-bottom: 24px !important;
-}
-
-html[data-theme="cherteya_new"] .footer-badge {
-    width: fit-content !important;
-    margin: 26px auto 0 !important;
-    padding: 6px 18px 6px 8px !important;
-    background: var(--cn-paper-bright) !important;
-    border: 2px solid var(--cn-ink) !important;
-    border-radius: 30px !important;
-    box-shadow: 3px 3px 0 var(--cn-ink) !important;
-    opacity: 1 !important;
-    transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease !important;
-}
-
-html[data-theme="cherteya_new"] .footer-badge:hover {
-    background: #E4FBF1 !important;
-    transform: translate(-2px, -2px);
-    box-shadow: 5px 5px 0 var(--cn-ink) !important;
-}
-
-html[data-theme="cherteya_new"] .footer-badge:active {
-    transform: translate(1px, 1px);
-    box-shadow: 1px 1px 0 var(--cn-ink) !important;
-}
-
-html[data-theme="cherteya_new"] .footer-badge img {
-    width: 38px !important;
-    height: 38px !important;
-    border: 2px solid var(--cn-ink) !important;
-    box-shadow: none !important;
-}
-
-html[data-theme="cherteya_new"] .footer-badge .creator-label {
-    font-size: 9px !important;
-    line-height: 1.1;
-    color: var(--text-muted) !important;
-}
-
-html[data-theme="cherteya_new"] .footer-badge .creator-name {
-    font-size: 15px !important;
-    line-height: 1.15;
-    color: var(--cn-ink) !important;
-}
-
-html[data-theme="cherteya_new"] .footer-badge:hover .creator-name {
-    color: var(--mint-dark) !important;
-}
-
-/* Плавное вращение на 360° и волнообразный подъём для парящих стикеров */
-@keyframes cnewStickerRise {
-    0% {
-        transform: translate3d(0, 108vh, 0) rotate(var(--rot-start, 0deg)) scale(0.92);
-        opacity: 0;
-    }
-    8% {
-        opacity: 0.9;
-    }
-    50% {
-        transform: translate3d(var(--drift, 16px), 44vh, 0) rotate(var(--rot-mid, 180deg)) scale(1);
-        opacity: 0.88;
-    }
-    90% {
-        opacity: 0.84;
-    }
-    100% {
-        transform: translate3d(0, -20vh, 0) rotate(var(--rot-end, 360deg)) scale(0.96);
-        opacity: 0;
-    }
-}
-
-/* Рамка-таблетка для заказчика в модальном окне */
-html[data-theme="cherteya_new"] .modal-requester-link {
-    width: fit-content;
-    padding: 5px 15px 5px 6px !important;
-    gap: 8px !important;
-    background: var(--cn-paper-bright) !important;
-    border: 2px solid var(--cn-ink) !important;
-    border-radius: 30px !important;
-    box-shadow: 3px 3px 0 var(--cn-ink) !important;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
-}
-
-html[data-theme="cherteya_new"] .modal-requester-link:hover {
-    background: #E4FBF1 !important;
-    transform: translate(-2px, -2px) !important;
-    box-shadow: 5px 5px 0 var(--cn-ink) !important;
-}
-
-html[data-theme="cherteya_new"] .modal-requester-link:active {
-    transform: translate(1px, 1px) !important;
-    box-shadow: 1px 1px 0 var(--cn-ink) !important;
-}
-
-html[data-theme="cherteya_new"] .modal-requester-link .req-avatar {
-    margin-right: 0 !important;
-    box-shadow: none !important;
-}
-
-html[data-theme="cherteya_new"] .modal-requester-link:hover span.name-text {
-    color: var(--mint-dark) !important;
-}
-
-/* ==========================================================================
-   ПЛАШКИ ДЛЯ ОПИСАНИЯ, ОТЗЫВОВ И АКТЁРОВ В РЕЖИМЕ «СПИСКОМ» (cherteya_new)
-   ========================================================================== */
-
-/* Запас справа и снизу, чтобы тени рамок не подрезались */
-html[data-theme="cherteya_new"] .movie-info {
-    padding: 0 6px 6px 10px !important;
-}
-
-/* Вкладки «✨ Отзыв» / «📖 Описание» как ярлычки сверху плашки */
-html[data-theme="cherteya_new"] .list-tabs-container {
-    gap: 6px !important;
-    margin-top: 10px !important;
-    margin-bottom: 0 !important;
-    padding-left: 10px !important;
-    position: relative;
-    z-index: 2;
-}
-
-html[data-theme="cherteya_new"] .list-tab-btn {
-    background: var(--cn-kraft) !important;
-    color: var(--text-muted) !important;
-    border: 2px solid var(--cn-ink) !important;
-    border-bottom: none !important;
-    border-radius: 10px 10px 0 0 !important;
-    padding: 4px 12px !important;
-    font-size: 11px !important;
-    box-shadow: none !important;
-    transition: background 0.2s ease, color 0.2s ease !important;
-}
-
-html[data-theme="cherteya_new"] .list-tab-btn:hover {
-    color: var(--cn-ink) !important;
-    background: var(--cn-paper-bright) !important;
-}
-
-html[data-theme="cherteya_new"] .list-tab-btn.active {
-    color: var(--cn-ink) !important;
-    box-shadow: none !important;
-}
-
-html[data-theme="cherteya_new"] .list-tab-btn.active[onclick*="overview"] {
-    background: #D1FAE5 !important;
-}
-
-html[data-theme="cherteya_new"] .list-tab-btn.active[onclick*="review"] {
-    background: var(--cn-yellow) !important;
-}
-
-/* Плашка для Описания */
-html[data-theme="cherteya_new"] .movie-overview-wrapper {
-    margin-top: 0 !important;
-    padding: 10px 14px !important;
-    max-height: 76px;
-    background: var(--cn-paper-bright) !important;
-    border: 2px solid var(--cn-ink) !important;
-    border-radius: 12px !important;
-    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.24) !important;
-}
-
-html[data-theme="cherteya_new"] .movie-overview-text {
-    line-height: 1.5 !important;
-}
-
-/* Плашка-стикер для Отзыва */
-html[data-theme="cherteya_new"] .movie-review-wrapper {
-    margin-top: 0 !important;
-    padding: 10px 14px !important;
-    max-height: 82px;
-    background: var(--cn-yellow) !important;
-    border: 2px solid var(--cn-ink) !important;
-    border-left: 5px solid var(--cn-leather) !important;
-    border-radius: 6px 12px 12px 6px !important;
-    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.26) !important;
-}
-
-html[data-theme="cherteya_new"] .movie-review-text,
-html[data-theme="cherteya_new"] tr.movie-row:has(.poster-wrapper:hover) .movie-review-text,
-html[data-theme="cherteya_new"] .movie-review-wrapper.expanded .movie-review-text {
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    padding: 0 !important;
-    box-shadow: none !important;
-    color: var(--cn-ink) !important;
-}
-
-html[data-theme="cherteya_new"] tr.movie-row:has(.poster-wrapper:hover) .movie-overview-wrapper,
-html[data-theme="cherteya_new"] tr.movie-row:has(.poster-wrapper:hover) .movie-review-wrapper {
-    max-height: 320px;
-}
-
-/* Плашка для Режиссёра и Актёров */
-html[data-theme="cherteya_new"] .crew-section:empty {
-    display: none !important;
-}
-
-html[data-theme="cherteya_new"] .crew-section {
-    display: inline-flex !important;
-    width: fit-content;
-    max-width: 100%;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px !important;
-    margin-top: 10px !important;
-    padding: 6px 12px !important;
-    background: var(--cn-paper-bright) !important;
-    border: 2px solid var(--cn-ink) !important;
-    border-radius: 14px !important;
-    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.24) !important;
-}
-
-html[data-theme="cherteya_new"] .crew-section > div[style*="width: 1px"] {
-    background: rgba(43, 26, 18, 0.3) !important;
-    margin: 0 2px !important;
-}
-
-html[data-theme="cherteya_new"] .crew-section .avatar:hover {
-    transform: translateY(-2px) scale(1.06);
-}
-
-/* ==========================================================================
-   ФИКСЫ РЕЖИМА «СПИСКОМ» И КАСТОМНЫЕ ВЫПАДАЮЩИЕ ФИЛЬТРЫ (cherteya_new)
-   ========================================================================== */
-
-/* 1. Ярлычок «📖 ОПИСАНИЕ» / «✨ ОТЗЫВ» вплотную к левому верхнему углу плашки */
-html[data-theme="cherteya_new"] .list-tabs-container {
-    padding-left: 0 !important;
-    margin-top: 8px !important;
-    margin-bottom: -8px !important; /* компенсирует gap: 8px у .movie-info */
-    gap: 6px !important;
-    position: relative;
-    z-index: 3;
-}
-
-/* 2. Тёплый кремовый цвет плашек в списке (как в модальном окне) */
-html[data-theme="cherteya_new"] .movie-overview-wrapper {
-    background: #F6EBD4 !important;
-    border-radius: 0 12px 12px 12px !important;
-}
-
-html[data-theme="cherteya_new"] .movie-review-wrapper {
-    border-radius: 0 12px 12px 6px !important;
-}
-
-/* 3. Ровное вертикальное центрирование актёров и тёплый цвет их плашки */
-html[data-theme="cherteya_new"] .crew-section {
-    background: #F6EBD4 !important;
-    padding: 7px 12px !important;
-    line-height: 0;
-}
-
-html[data-theme="cherteya_new"] .crew-section .cast-group,
-html[data-theme="cherteya_new"] .crew-section .avatar-container {
-    display: flex !important;
-    align-items: center !important;
-}
-
-html[data-theme="cherteya_new"] .crew-section .avatar {
-    display: block !important;
-    margin: 0 !important;
-}
-
-/* 4. Скруглённые стикерные выпадающие списки фильтров */
-.cnew-native-hidden {
-    display: none !important;
-}
-
-.cnew-select {
-    position: relative;
-    display: inline-block;
-    font-family: var(--font-text);
-}
-
-.cnew-select.is-open {
-    z-index: 250;
-}
-
-.cnew-select-trigger {
-    display: inline-flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    height: 40px;
-    min-width: 145px;
-    max-width: 240px;
-    padding: 0 14px 0 16px;
-    background: var(--cn-paper-bright);
-    color: var(--cn-ink);
-    border: 2px solid var(--cn-ink);
-    border-radius: 14px;
-    font-family: var(--font-text);
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.25);
-    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.cnew-select-trigger:hover {
-    background: #FFFFFF;
-    transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0 rgba(43, 26, 18, 0.32);
-}
-
-.cnew-select.is-open .cnew-select-trigger {
-    background: #FFFFFF;
-    border-color: var(--mint-main);
-    box-shadow: 3px 3px 0 var(--cn-ink);
-}
-
-.cnew-select-label {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.cnew-select-arrow {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    color: var(--cn-ink);
-    transition: transform 0.22s ease;
-}
-
-.cnew-select.is-open .cnew-select-arrow {
-    transform: rotate(180deg);
-}
-
-@keyframes cnewMenuPop {
-    from { opacity: 0; transform: translateY(-6px) scale(0.97); }
-    to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.cnew-select-menu {
-    display: none;
-    position: absolute;
-    top: calc(100% + 7px);
-    left: 0;
-    min-width: max(100%, 220px);
-    max-width: 300px;
-    max-height: 290px;
-    overflow-y: auto;
-    padding: 6px;
-    background: #FAF3E4;
-    border: 2px solid var(--cn-ink);
-    border-radius: 16px;
-    box-shadow: 5px 6px 0 rgba(43, 26, 18, 0.42), 0 12px 26px rgba(43, 26, 18, 0.22);
-    z-index: 260;
-}
-
-.cnew-select.is-open .cnew-select-menu {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    animation: cnewMenuPop 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.cnew-select-option {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    width: 100%;
-    padding: 8px 12px;
-    background: transparent;
-    border: 1.5px solid transparent;
-    border-radius: 11px;
-    color: var(--cn-ink);
-    font-family: var(--font-text);
-    font-size: 14px;
-    font-weight: 700;
-    text-align: left;
-    cursor: pointer;
-    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-}
-
-.cnew-select-option:hover {
-    background: #FEF08A;
-    border-color: rgba(43, 26, 18, 0.35);
-    transform: translateX(2px);
-}
-
-.cnew-select-option.is-selected {
-    background: #D1FAE5;
-    border-color: var(--cn-ink);
-    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.22);
-}
-
-.cnew-select-option.is-selected::after {
-    content: '✓';
-    font-weight: 900;
-    color: var(--mint-dark);
-    flex-shrink: 0;
-}
-
-@media (max-width: 768px) {
     .cnew-select,
-    .cnew-select-trigger {
-        width: 100%;
-        max-width: 100%;
-    }
+    .cnew-select-trigger,
     .cnew-select-menu {
         width: 100%;
         max-width: 100%;

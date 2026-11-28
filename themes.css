@@ -750,12 +750,7 @@ html[data-theme="cherteya_new"] .card-user-avatar {
     border-color: var(--cn-mint-bright) !important;
 }
 
-html[data-theme="cherteya_new"] .card-copy-btn,
-html[data-theme="cherteya_new"] .card-tg-btn,
-html[data-theme="cherteya_new"] .card-play-btn {
-    background: rgba(43, 26, 18, 0.92) !important;
-    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45) !important;
-}
+
 
 /* Разделитель «Просмотрено / Брошено» */
 html[data-theme="cherteya_new"] .movies-grid > div[style*="grid-column"] div[style*="border-top"],
@@ -1065,42 +1060,6 @@ html[data-theme="cherteya_new"] .legendary-badge {
     box-shadow: 3px 3px 0 var(--cn-ink), 0 0 16px rgba(250, 204, 21, 0.45) !important;
 }
 
-html[data-theme="cherteya_new"] .tg-link-btn,
-html[data-theme="cherteya_new"] .play-link-btn,
-html[data-theme="cherteya_new"] .tg-modal-badge,
-html[data-theme="cherteya_new"] .play-modal-badge {
-    background: var(--cn-ink) !important;
-    border-width: 1.5px !important;
-    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.35) !important;
-}
-html[data-theme="cherteya_new"] .tg-link-btn:hover,
-html[data-theme="cherteya_new"] .play-link-btn:hover,
-html[data-theme="cherteya_new"] .tg-modal-badge:hover,
-html[data-theme="cherteya_new"] .play-modal-badge:hover {
-    color: var(--cn-ink) !important;
-    transform: translate(-1px, -2px);
-    box-shadow: 3px 4px 0 var(--cn-ink) !important;
-}
-html[data-theme="cherteya_new"] .tg-link-btn.tg-post:hover,
-html[data-theme="cherteya_new"] .play-link-btn.tg-rec:hover,
-html[data-theme="cherteya_new"] .play-link-btn.tg-post:hover,
-html[data-theme="cherteya_new"] .tg-modal-badge:not(.review-link):hover,
-html[data-theme="cherteya_new"] .play-modal-badge.tg-rec:hover,
-html[data-theme="cherteya_new"] .play-modal-badge.tg-post:hover {
-    background: #38BDF8 !important;
-}
-html[data-theme="cherteya_new"] .tg-link-btn.review-link:hover,
-html[data-theme="cherteya_new"] .tg-modal-badge.review-link:hover {
-    background: var(--cn-yellow) !important;
-}
-html[data-theme="cherteya_new"] .play-link-btn.boosty:hover,
-html[data-theme="cherteya_new"] .play-modal-badge.boosty:hover {
-    background: #F58220 !important;
-}
-html[data-theme="cherteya_new"] .play-link-btn.yt:hover,
-html[data-theme="cherteya_new"] .play-modal-badge.yt:hover {
-    background: #FF4A4A !important;
-}
 html[data-theme="cherteya_new"] .watch-online-btn {
     border: 2px solid var(--cn-ink) !important;
     box-shadow: 2px 2px 0 var(--cn-ink) !important;
@@ -1467,19 +1426,7 @@ html[data-theme="cherteya_new"] .parts-modal-content {
 html[data-theme="cherteya_new"] #partsModalTitle {
     color: var(--cn-ink) !important;
 }
-html[data-theme="cherteya_new"] .part-item-btn {
-    background: var(--cn-ink) !important;
-    color: #FAF3E4 !important;
-    border: 2px solid var(--cn-ink) !important;
-    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.3) !important;
-}
-html[data-theme="cherteya_new"] .part-item-btn:hover {
-    background: var(--cn-mint-bright) !important;
-    color: var(--cn-ink) !important;
-}
-html[data-theme="cherteya_new"] .part-item-btn:hover span {
-    color: var(--cn-ink) !important;
-}
+
 
 /* Плашка «Created by MadMan1408» в стиле плашки стримера */
 html[data-theme="cherteya_new"] .footer-badge {
@@ -1544,9 +1491,229 @@ html[data-theme="cherteya_new"] ::-webkit-scrollbar-thumb:hover {
     background: var(--cn-leather-dark);
 }
 
+
+
+/* ==========================================================================
+   СТИКЕРНЫЕ ИКОНКИ КАРТОЧЕК, КНОПКИ СПИСКА, МОДАЛКИ И ОКНА ЧАСТЕЙ (cherteya_new)
+   ========================================================================== */
+
+/* 1. Иконки на постере в режиме «Плиткой» (копировать, ТГ, записи, БАН-студия) */
+html[data-theme="cherteya_new"] .card-copy-btn,
+html[data-theme="cherteya_new"] .card-tg-btn,
+html[data-theme="cherteya_new"] .card-play-btn,
+html[data-theme="cherteya_new"] .card-banned-btn {
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 10px !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease !important;
+}
+
+html[data-theme="cherteya_new"] .card-copy-btn:hover,
+html[data-theme="cherteya_new"] .card-tg-btn:hover,
+html[data-theme="cherteya_new"] .card-play-btn:hover {
+    transform: translate(-1px, -2px) scale(1.06) !important;
+    box-shadow: 3px 4px 0 var(--cn-ink) !important;
+}
+
+/* Копировать название */
+html[data-theme="cherteya_new"] .card-copy-btn {
+    background: #D1FAE5 !important;
+    color: var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .card-copy-btn svg {
+    stroke: var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .card-copy-btn:hover {
+    background: var(--cn-mint-bright) !important;
+}
+
+/* Красная точка запрещённой студии на постере */
+html[data-theme="cherteya_new"] .card-banned-btn {
+    background: #FFE4E6 !important;
+}
+html[data-theme="cherteya_new"] .card-banned-btn .banned-dot {
+    border: 1.5px solid var(--cn-ink) !important;
+    box-shadow: none !important;
+}
+
+/* Нижние мини-бейджи на постере (не трогаем золотой ТОП и легендарную 1000!) */
+html[data-theme="cherteya_new"] .card-mini-badge:not(.top-rank-badge):not(.legendary-badge) {
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 9px !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* 2. Общая база стикерных кнопок ссылок (Список + Модальное окно) */
+html[data-theme="cherteya_new"] .tg-link-btn,
+html[data-theme="cherteya_new"] .play-link-btn,
+html[data-theme="cherteya_new"] .tg-modal-badge,
+html[data-theme="cherteya_new"] .play-modal-badge {
+    color: var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+    text-shadow: none !important;
+    font-weight: 800 !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease !important;
+}
+
+html[data-theme="cherteya_new"] .tg-link-btn:hover,
+html[data-theme="cherteya_new"] .play-link-btn:hover,
+html[data-theme="cherteya_new"] .tg-modal-badge:hover,
+html[data-theme="cherteya_new"] .play-modal-badge:hover {
+    color: var(--cn-ink) !important;
+    transform: translate(-1px, -2px) !important;
+    box-shadow: 4px 4px 0 var(--cn-ink) !important;
+}
+
+html[data-theme="cherteya_new"] .tg-link-btn:active,
+html[data-theme="cherteya_new"] .play-link-btn:active,
+html[data-theme="cherteya_new"] .tg-modal-badge:active,
+html[data-theme="cherteya_new"] .play-modal-badge:active {
+    transform: translate(1px, 1px) !important;
+    box-shadow: 1px 1px 0 var(--cn-ink) !important;
+}
+
+/* ТГ Пост — нежно-голубой стикер (плитка, список, модалка) */
+html[data-theme="cherteya_new"] .card-tg-btn:not(.review-link),
+html[data-theme="cherteya_new"] .card-play-btn.tg-post,
+html[data-theme="cherteya_new"] .tg-link-btn.tg-post,
+html[data-theme="cherteya_new"] .play-link-btn.tg-post,
+html[data-theme="cherteya_new"] .tg-modal-badge:not(.review-link),
+html[data-theme="cherteya_new"] .play-modal-badge.tg-post {
+    background: #E0F2FE !important;
+}
+html[data-theme="cherteya_new"] .card-tg-btn:not(.review-link) svg,
+html[data-theme="cherteya_new"] .card-play-btn.tg-post svg,
+html[data-theme="cherteya_new"] .tg-link-btn.tg-post svg,
+html[data-theme="cherteya_new"] .play-link-btn.tg-post svg,
+html[data-theme="cherteya_new"] .tg-modal-badge:not(.review-link) svg,
+html[data-theme="cherteya_new"] .play-modal-badge.tg-post svg {
+    fill: none !important;
+    stroke: #0369A1 !important;
+}
+html[data-theme="cherteya_new"] .card-tg-btn:not(.review-link):hover,
+html[data-theme="cherteya_new"] .card-play-btn.tg-post:hover,
+html[data-theme="cherteya_new"] .tg-link-btn.tg-post:hover,
+html[data-theme="cherteya_new"] .play-link-btn.tg-post:hover,
+html[data-theme="cherteya_new"] .tg-modal-badge:not(.review-link):hover,
+html[data-theme="cherteya_new"] .play-modal-badge.tg-post:hover {
+    background: #7DD3FC !important;
+}
+
+/* ТГ Отзыв — жёлтый стикер (плитка, список, модалка) */
+html[data-theme="cherteya_new"] .card-tg-btn.review-link,
+html[data-theme="cherteya_new"] .tg-link-btn.review-link,
+html[data-theme="cherteya_new"] .tg-modal-badge.review-link {
+    background: var(--cn-yellow) !important;
+}
+html[data-theme="cherteya_new"] .card-tg-btn.review-link svg,
+html[data-theme="cherteya_new"] .tg-link-btn.review-link svg,
+html[data-theme="cherteya_new"] .tg-modal-badge.review-link svg {
+    fill: none !important;
+    stroke: #B45309 !important;
+}
+html[data-theme="cherteya_new"] .card-tg-btn.review-link:hover,
+html[data-theme="cherteya_new"] .tg-link-btn.review-link:hover,
+html[data-theme="cherteya_new"] .tg-modal-badge.review-link:hover {
+    background: #FDE047 !important;
+}
+
+/* ТГ Запись — насыщенно-голубой стикер (в плитке класс .tg, в списке/модалке .tg-rec) */
+html[data-theme="cherteya_new"] .card-play-btn.tg,
+html[data-theme="cherteya_new"] .card-play-btn.tg-rec,
+html[data-theme="cherteya_new"] .play-link-btn.tg-rec,
+html[data-theme="cherteya_new"] .play-modal-badge.tg-rec {
+    background: #BAE6FD !important;
+}
+html[data-theme="cherteya_new"] .card-play-btn.tg svg,
+html[data-theme="cherteya_new"] .card-play-btn.tg-rec svg,
+html[data-theme="cherteya_new"] .play-link-btn.tg-rec svg,
+html[data-theme="cherteya_new"] .play-modal-badge.tg-rec svg {
+    fill: #0284C7 !important;
+    stroke: #0284C7 !important;
+}
+html[data-theme="cherteya_new"] .card-play-btn.tg:hover,
+html[data-theme="cherteya_new"] .card-play-btn.tg-rec:hover,
+html[data-theme="cherteya_new"] .play-link-btn.tg-rec:hover,
+html[data-theme="cherteya_new"] .play-modal-badge.tg-rec:hover {
+    background: #38BDF8 !important;
+}
+
+/* Boosty — тёплый персиково-оранжевый стикер */
+html[data-theme="cherteya_new"] .card-play-btn.boosty,
+html[data-theme="cherteya_new"] .play-link-btn.boosty,
+html[data-theme="cherteya_new"] .play-modal-badge.boosty {
+    background: #FED7AA !important;
+}
+html[data-theme="cherteya_new"] .card-play-btn.boosty svg,
+html[data-theme="cherteya_new"] .play-link-btn.boosty svg,
+html[data-theme="cherteya_new"] .play-modal-badge.boosty svg {
+    fill: #EA580C !important;
+    stroke: #EA580C !important;
+}
+html[data-theme="cherteya_new"] .card-play-btn.boosty:hover,
+html[data-theme="cherteya_new"] .play-link-btn.boosty:hover,
+html[data-theme="cherteya_new"] .play-modal-badge.boosty:hover {
+    background: #FDBA74 !important;
+}
+
+/* YouTube — мягкий кораллово-красный стикер */
+html[data-theme="cherteya_new"] .card-play-btn.yt,
+html[data-theme="cherteya_new"] .play-link-btn.yt,
+html[data-theme="cherteya_new"] .play-modal-badge.yt {
+    background: #FECDD3 !important;
+}
+html[data-theme="cherteya_new"] .card-play-btn.yt svg,
+html[data-theme="cherteya_new"] .play-link-btn.yt svg,
+html[data-theme="cherteya_new"] .play-modal-badge.yt svg {
+    fill: #E11D48 !important;
+    stroke: #E11D48 !important;
+}
+html[data-theme="cherteya_new"] .card-play-btn.yt:hover,
+html[data-theme="cherteya_new"] .play-link-btn.yt:hover,
+html[data-theme="cherteya_new"] .play-modal-badge.yt:hover {
+    background: #FDA4AF !important;
+}
+
+/* 3. Кнопки выбора частей в модальном окне «Часть 1 / Часть 2» */
+html[data-theme="cherteya_new"] .part-item-btn {
+    background: var(--cn-paper-bright) !important;
+    color: var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: 3px 3px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .part-item-btn span {
+    color: var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .part-item-btn:hover {
+    background: #D1FAE5 !important;
+    color: var(--cn-ink) !important;
+    transform: translate(-1px, -2px);
+    box-shadow: 4px 5px 0 var(--cn-ink) !important;
+}
+
+
 /* ==========================================================================
    8. МОБИЛЬНАЯ АДАПТАЦИЯ (всегда в самом конце файла)
    ========================================================================== */
+
+/* Прокрутка списка частей в модальном окне при большом количестве записей */
+html[data-theme="cherteya_new"] .parts-modal-content {
+    max-height: 85vh !important;
+    display: flex;
+    flex-direction: column;
+}
+html[data-theme="cherteya_new"] #partsContainer,
+html[data-theme="cherteya_new"] .parts-list,
+html[data-theme="cherteya_new"] #partsModalList {
+    max-height: 60vh !important;
+    overflow-y: auto;
+    padding-right: 4px;
+}
 
 @media (max-width: 768px) {
     html[data-theme="cherteya_new"] .container {

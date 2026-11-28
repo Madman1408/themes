@@ -1577,3 +1577,191 @@ html[data-theme="cherteya_new"] .crew-section > div[style*="width: 1px"] {
 html[data-theme="cherteya_new"] .crew-section .avatar:hover {
     transform: translateY(-2px) scale(1.06);
 }
+
+/* ==========================================================================
+   ФИКСЫ РЕЖИМА «СПИСКОМ» И КАСТОМНЫЕ ВЫПАДАЮЩИЕ ФИЛЬТРЫ (cherteya_new)
+   ========================================================================== */
+
+/* 1. Ярлычок «📖 ОПИСАНИЕ» / «✨ ОТЗЫВ» вплотную к левому верхнему углу плашки */
+html[data-theme="cherteya_new"] .list-tabs-container {
+    padding-left: 0 !important;
+    margin-top: 8px !important;
+    margin-bottom: -8px !important; /* компенсирует gap: 8px у .movie-info */
+    gap: 6px !important;
+    position: relative;
+    z-index: 3;
+}
+
+/* 2. Тёплый кремовый цвет плашек в списке (как в модальном окне) */
+html[data-theme="cherteya_new"] .movie-overview-wrapper {
+    background: #F6EBD4 !important;
+    border-radius: 0 12px 12px 12px !important;
+}
+
+html[data-theme="cherteya_new"] .movie-review-wrapper {
+    border-radius: 0 12px 12px 6px !important;
+}
+
+/* 3. Ровное вертикальное центрирование актёров и тёплый цвет их плашки */
+html[data-theme="cherteya_new"] .crew-section {
+    background: #F6EBD4 !important;
+    padding: 7px 12px !important;
+    line-height: 0;
+}
+
+html[data-theme="cherteya_new"] .crew-section .cast-group,
+html[data-theme="cherteya_new"] .crew-section .avatar-container {
+    display: flex !important;
+    align-items: center !important;
+}
+
+html[data-theme="cherteya_new"] .crew-section .avatar {
+    display: block !important;
+    margin: 0 !important;
+}
+
+/* 4. Скруглённые стикерные выпадающие списки фильтров */
+.cnew-native-hidden {
+    display: none !important;
+}
+
+.cnew-select {
+    position: relative;
+    display: inline-block;
+    font-family: var(--font-text);
+}
+
+.cnew-select.is-open {
+    z-index: 250;
+}
+
+.cnew-select-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    height: 40px;
+    min-width: 145px;
+    max-width: 240px;
+    padding: 0 14px 0 16px;
+    background: var(--cn-paper-bright);
+    color: var(--cn-ink);
+    border: 2px solid var(--cn-ink);
+    border-radius: 14px;
+    font-family: var(--font-text);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.25);
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.cnew-select-trigger:hover {
+    background: #FFFFFF;
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 rgba(43, 26, 18, 0.32);
+}
+
+.cnew-select.is-open .cnew-select-trigger {
+    background: #FFFFFF;
+    border-color: var(--mint-main);
+    box-shadow: 3px 3px 0 var(--cn-ink);
+}
+
+.cnew-select-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cnew-select-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--cn-ink);
+    transition: transform 0.22s ease;
+}
+
+.cnew-select.is-open .cnew-select-arrow {
+    transform: rotate(180deg);
+}
+
+@keyframes cnewMenuPop {
+    from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.cnew-select-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 7px);
+    left: 0;
+    min-width: max(100%, 220px);
+    max-width: 300px;
+    max-height: 290px;
+    overflow-y: auto;
+    padding: 6px;
+    background: #FAF3E4;
+    border: 2px solid var(--cn-ink);
+    border-radius: 16px;
+    box-shadow: 5px 6px 0 rgba(43, 26, 18, 0.42), 0 12px 26px rgba(43, 26, 18, 0.22);
+    z-index: 260;
+}
+
+.cnew-select.is-open .cnew-select-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    animation: cnewMenuPop 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cnew-select-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 12px;
+    background: transparent;
+    border: 1.5px solid transparent;
+    border-radius: 11px;
+    color: var(--cn-ink);
+    font-family: var(--font-text);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.cnew-select-option:hover {
+    background: #FEF08A;
+    border-color: rgba(43, 26, 18, 0.35);
+    transform: translateX(2px);
+}
+
+.cnew-select-option.is-selected {
+    background: #D1FAE5;
+    border-color: var(--cn-ink);
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.22);
+}
+
+.cnew-select-option.is-selected::after {
+    content: '✓';
+    font-weight: 900;
+    color: var(--mint-dark);
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .cnew-select,
+    .cnew-select-trigger {
+        width: 100%;
+        max-width: 100%;
+    }
+    .cnew-select-menu {
+        width: 100%;
+        max-width: 100%;
+    }
+}

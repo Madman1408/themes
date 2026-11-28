@@ -122,8 +122,8 @@
         motes.className = 'cnew-motes';
 
         const isMobile = window.innerWidth < 768;
-        const duration = 56; // в 2 раза медленнее, единая скорость без наложений
-        const perSide = FLOATING_STICKERS.length; // ровно 5 предметов на сторону
+        const duration = 56;
+        const perSide = FLOATING_STICKERS.length;
 
         if (isMobile) {
             const mobileLanes = [6, 74, 18, 66, 40];
@@ -139,7 +139,6 @@
                 }));
             }
         } else {
-            // Левая сторона: чередуем две колонки (2.2vw и 7.2vw), равномерный интервал по высоте
             const leftLanes = [2.2, 7.2, 3.0, 7.8, 2.5];
             for (let i = 0; i < perSide; i++) {
                 motes.appendChild(createStickerNode(FLOATING_STICKERS[i], {
@@ -153,7 +152,6 @@
                 }));
             }
 
-            // Правая сторона: сдвинута по фазе и порядку, чтобы не было зеркальных пар
             const rightLanes = [88.2, 92.8, 87.6, 92.4, 88.8];
             for (let i = 0; i < perSide; i++) {
                 const sticker = FLOATING_STICKERS[(i + 2) % perSide];
@@ -169,7 +167,6 @@
             }
         }
 
-        // Немного мелких золотистых и мятных искорок
         const symbols = ['✦', '•', '✧', '⋆'];
         const sparkCount = isMobile ? 6 : 10;
         for (let i = 0; i < sparkCount; i++) {
@@ -196,12 +193,150 @@
         if (existing) existing.remove();
     }
 
+    // --- Кастомные скруглённые выпадающие списки фильтров (только для cherteya_new) ---
+    let customSelectInstances = [];
+    let selectGlobalListenersBound = false;
+
+    function closeAllCustomSelects(exceptWrap) {
+        customSelectInstances.forEach(inst => {
+            if (inst.wrap !== exceptWrap) inst.wrap.classList.remove('is-open');
+        });
+    }
+
+    function bindSelectGlobalListeners() {
+        if (selectGlobalListenersBound) return;
+        selectGlobalListenersBound = true;
+        document.addEventListener('click', () => closeAllCustomSelects(null));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeAllCustomSelects(null);
+        });
+    }
+
+    function mountCustomSelects() {
+        if (!document.body) return;
+        bindSelectGlobalListeners();
+
+        const nativeDesc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+        document.querySelectorAll('select.sort-select').forEach(sel => {
+            if (sel.dataset.cnewUpgraded === '1') return;
+            sel.dataset.cnewUpgraded = '1';
+            sel.classList.add('cnew-native-hidden');
+
+            const wrap = document.createElement('div');
+            wrap.className = 'cnew-select';
+
+            const trigger = document.createElement('button');
+            trigger.type = 'button';
+            trigger.className = 'cnew-select-trigger';
+
+            const labelSpan = document.createElement('span');
+            labelSpan.className = 'cnew-select-label';
+
+            const arrowSpan = document.createElement('span');
+            arrowSpan.className = 'cnew-select-arrow';
+            arrowSpan.innerHTML = `<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/></svg>`;
+
+            trigger.appendChild(labelSpan);
+            trigger.appendChild(arrowSpan);
+
+            const menu = document.createElement('div');
+            menu.className = 'cnew-select-menu';
+
+            wrap.appendChild(trigger);
+            wrap.appendChild(menu);
+            sel.insertAdjacentElement('afterend', wrap);
+
+            const syncSelected = () => {
+                const selectedOpt = sel.options[sel.selectedIndex];
+                labelSpan.textContent = selectedOpt ? selectedOpt.textContent : '';
+                const currentVal = nativeDesc.get.call(sel);
+                menu.querySelectorAll('.cnew-select-option').forEach(btn => {
+                    btn.classList.toggle('is-selected', btn.dataset.value === currentVal);
+                });
+            };
+
+            const rebuildOptions = () => {
+                menu.innerHTML = '';
+                Array.from(sel.options).forEach(opt => {
+                    const item = document.createElement('button');
+                    item.type = 'button';
+                    item.className = 'cnew-select-option';
+                    item.dataset.value = opt.value;
+                    item.textContent = opt.textContent;
+                    item.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        nativeDesc.set.call(sel, opt.value);
+                        syncSelected();
+                        wrap.classList.remove('is-open');
+                        sel.dispatchEvent(new Event('change', { bubbles: true }));
+                    });
+                    menu.appendChild(item);
+                });
+                syncSelected();
+            };
+
+            trigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const willOpen = !wrap.classList.contains('is-open');
+                closeAllCustomSelects(willOpen ? wrap : null);
+                wrap.classList.toggle('is-open', willOpen);
+            });
+
+            // Синхронизируем, даже если скрипт на странице меняет select.value напрямую
+            Object.defineProperty(sel, 'value', {
+                configurable: true,
+                get() { return nativeDesc.get.call(this); },
+                set(v) {
+                    nativeDesc.set.call(this, v);
+                    syncSelected();
+                }
+            });
+
+            const onNativeChange = () => syncSelected();
+            sel.addEventListener('change', onNativeChange);
+
+            const observer = new MutationObserver(() => rebuildOptions());
+            observer.observe(sel, { childList: true, subtree: true, characterData: true });
+
+            rebuildOptions();
+            customSelectInstances.push({ sel, wrap, observer, onNativeChange });
+        });
+    }
+
+    function unmountCustomSelects() {
+        customSelectInstances.forEach(inst => {
+            inst.observer.disconnect();
+            inst.sel.removeEventListener('change', inst.onNativeChange);
+            delete inst.sel.value;
+            delete inst.sel.dataset.cnewUpgraded;
+            inst.sel.classList.remove('cnew-native-hidden');
+            inst.wrap.remove();
+        });
+        customSelectInstances = [];
+    }
+
+    function mountCherteyaNewExtras() {
+        mountCherteyaNewAmbient();
+        mountCustomSelects();
+    }
+
+    function unmountCherteyaNewExtras() {
+        unmountAmbient();
+        unmountCustomSelects();
+    }
+
     function syncAmbient(themeName) {
         if (themeName === 'cherteya_new') {
-            if (document.body) mountCherteyaNewAmbient();
-            else document.addEventListener('DOMContentLoaded', mountCherteyaNewAmbient, { once: true });
+            if (document.body) {
+                mountCherteyaNewExtras();
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', mountCustomSelects, { once: true });
+                }
+            } else {
+                document.addEventListener('DOMContentLoaded', mountCherteyaNewExtras, { once: true });
+            }
         } else {
-            unmountAmbient();
+            unmountCherteyaNewExtras();
         }
     }
 

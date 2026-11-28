@@ -1156,3 +1156,56 @@ html[data-theme="cherteya_new"] td[colspan="6"] span {
     color: var(--cn-ink) !important;
     text-shadow: 2px 2px 0 var(--cn-yellow) !important;
 }
+
+/* ==========================================================================
+   ПРАВКИ МОДАЛКИ И ВЕРХНИХ БЕЙДЖЕЙ КАРТОЧЕК (cherteya_new)
+   ========================================================================== */
+
+/* 1. Убираем обрезку кнопки копирования в заголовке модалки */
+html[data-theme="cherteya_new"] .modal-title-wrapper {
+    overflow: visible !important;
+    padding-bottom: 4px;
+    padding-right: 4px;
+}
+
+html[data-theme="cherteya_new"] .modal-title-wrapper .copy-btn {
+    top: 0 !important;
+    opacity: 1 !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+}
+
+/* 2. Контрастные стикерные метки в модалке (чтобы не сливались с белым фоном) */
+html[data-theme="cherteya_new"] .outline-badge {
+    background: #F2E2C4 !important;
+    color: var(--cn-ink) !important;
+    border: 1.5px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.35) !important;
+}
+
+html[data-theme="cherteya_new"] #modalBadges > div > div:first-child > .outline-badge:first-child {
+    background: var(--cn-leather) !important;
+    color: #FFFDF8 !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+}
+
+html[data-theme="cherteya_new"] .tmdb-badge {
+    background: #99F6D0 !important;
+    color: var(--cn-ink) !important;
+    border: 1.5px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.38) !important;
+}
+
+html[data-theme="cherteya_new"] .kp-link-badge {
+    background: #FED7AA !important;
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.38) !important;
+}
+
+html[data-theme="cherteya_new"] #modalGenres .outline-badge {
+    background: #FEF3C7 !important;
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.32) !important;
+}
+
+/* 3. Поднимаем тип контента и статус выше к верхним углам карточки */
+html[data-theme="cherteya_new"] .card-overlay {
+    padding: 7px 7px 10px !important;
+}

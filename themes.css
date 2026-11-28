@@ -1,0 +1,659 @@
+/* ==========================================================================
+   РЕЕСТР ТЕМ (Автоматически читается Док-Панелью OBS)
+   @theme: cherteya_old | 🍃 cherteya OLD
+   @theme: cherteya_new | 📒 cherteya NEW
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400&family=Caveat:wght@600;700&display=swap');
+
+/* ==========================================================================
+   ТЕМА: cherteya NEW — Уютный Скетчбук & Стикербук
+   ========================================================================== */
+
+html[data-theme="cherteya_new"] {
+    --bg-deep: #2B1A12;
+    --bg-sunset: #D96B27;
+    --bg-velvet: #FAF3E4;
+
+    --mint-light: #167A52;
+    --mint-main: #18A870;
+    --mint-dark: #116B48;
+
+    --warm-star: #FDE047;
+    --cute-pink: #E85D4A;
+
+    --text-main: #2B1A12;
+    --text-muted: #6E5241;
+
+    --font-title: 'Balsamiq Sans', 'Comfortaa', cursive;
+    --font-text: 'Nunito', sans-serif;
+    --font-hand: 'Caveat', cursive;
+
+    --cn-ink: #2B1A12;
+    --cn-paper: #FAF3E4;
+    --cn-paper-bright: #FFFDF8;
+    --cn-kraft: #F1E3C6;
+    --cn-leather: #D96B27;
+    --cn-leather-dark: #B34F15;
+    --cn-mint-bright: #34D899;
+    --cn-yellow: #FEF08A;
+    --cn-purple: #5B558A;
+}
+
+/* --- Анимации --- */
+@keyframes cnewSunDrift {
+    0%   { transform: translate3d(-4%, -2%, 0) rotate(-18deg) scale(1); opacity: 0.42; }
+    50%  { transform: translate3d(4%, 2%, 0) rotate(-16deg) scale(1.04); opacity: 0.62; }
+    100% { transform: translate3d(-4%, -2%, 0) rotate(-18deg) scale(1); opacity: 0.42; }
+}
+
+@keyframes cnewMoteFloat {
+    0%   { transform: translate3d(0, 105vh, 0) rotate(0deg) scale(0.7); opacity: 0; }
+    12%  { opacity: 0.78; }
+    85%  { opacity: 0.68; }
+    100% { transform: translate3d(var(--drift, 20px), -10vh, 0) rotate(220deg) scale(1.1); opacity: 0; }
+}
+
+@keyframes cnewCardPop {
+    0%   { opacity: 0; transform: translateY(18px) scale(0.96); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cnewStickerBob {
+    0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+    50%      { transform: translateY(-10px) rotate(1.5deg); }
+}
+
+@keyframes cnewLeafWiggle {
+    0%, 100% { transform: rotate(-7deg) scale(1); }
+    50%      { transform: rotate(9deg) scale(1.12); }
+}
+
+@keyframes cnewShimmer {
+    0%   { transform: translateX(-140%) skewX(-24deg); }
+    100% { transform: translateX(260%) skewX(-24deg); }
+}
+
+@keyframes cnewDiceWiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25%      { transform: rotate(-6deg); }
+    75%      { transform: rotate(6deg); }
+}
+
+/* --- Фоновый слой солнечного стола --- */
+html[data-theme="cherteya_new"] #starsCanvas {
+    display: none !important;
+}
+
+html[data-theme="cherteya_new"] body {
+    background-color: #6E4427 !important;
+    background-image:
+        radial-gradient(ellipse at 18% 12%, rgba(255, 224, 150, 0.34) 0%, transparent 52%),
+        radial-gradient(ellipse at 86% 85%, rgba(52, 216, 153, 0.16) 0%, transparent 48%),
+        repeating-linear-gradient(
+            90deg,
+            rgba(43, 26, 18, 0.06) 0px,
+            rgba(43, 26, 18, 0.06) 3px,
+            transparent 3px,
+            transparent 38px
+        ),
+        linear-gradient(155deg, #8A5833 0%, #6B4124 52%, #4D2D18 100%) !important;
+    background-attachment: fixed !important;
+    color: var(--cn-ink);
+}
+
+html[data-theme="cherteya_new"] body::before {
+    display: none !important;
+}
+
+#theme-ambient-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.cnew-sunrays {
+    position: absolute;
+    inset: -35%;
+    background: repeating-linear-gradient(
+        112deg,
+        transparent 0%,
+        transparent 11%,
+        rgba(255, 241, 194, 0.11) 14%,
+        rgba(255, 241, 194, 0.18) 19%,
+        rgba(255, 241, 194, 0.08) 23%,
+        transparent 27%
+    );
+    filter: blur(18px);
+    animation: cnewSunDrift 18s ease-in-out infinite;
+    will-change: transform, opacity;
+}
+
+.cnew-motes {
+    position: absolute;
+    inset: 0;
+}
+
+.cnew-mote {
+    position: absolute;
+    top: 0;
+    color: rgba(255, 244, 210, 0.72);
+    text-shadow: 0 0 8px rgba(254, 240, 138, 0.65);
+    animation: cnewMoteFloat linear infinite;
+    will-change: transform, opacity;
+    user-select: none;
+}
+.cnew-mote.is-mint {
+    color: rgba(52, 216, 153, 0.75);
+    text-shadow: 0 0 10px rgba(52, 216, 153, 0.6);
+}
+.cnew-mote.is-warm {
+    color: rgba(253, 224, 71, 0.8);
+    text-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
+}
+
+html[data-theme="cherteya_new"] .main-wrapper {
+    position: relative;
+    z-index: 2;
+}
+
+/* Боковые арты — эффект белой стикер-вырубки и плавного покачивания */
+html[data-theme="cherteya_new"] .girl-img,
+html[data-theme="cherteya_new"] .modal-girl-img {
+    filter:
+        drop-shadow(0 0 2px #FFFDF8)
+        drop-shadow(0 0 2px #FFFDF8)
+        drop-shadow(6px 12px 18px rgba(43, 26, 18, 0.45));
+    animation: cnewStickerBob 6.5s ease-in-out infinite;
+}
+
+/* --- Главный скетчбук (Оранжевая обложка + Кремовая бумага в клетку) --- */
+html[data-theme="cherteya_new"] .container {
+    background: linear-gradient(145deg, #E2782E 0%, #C85B1B 55%, #A94712 100%) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 3.5px solid var(--cn-ink) !important;
+    border-radius: 26px !important;
+    padding: 10px !important;
+    box-shadow:
+        10px 12px 0 rgba(43, 26, 18, 0.52),
+        0 24px 55px rgba(26, 13, 6, 0.55) !important;
+}
+
+html[data-theme="cherteya_new"] .container::before {
+    top: 4px; left: 4px; right: 4px; bottom: 4px;
+    border: 2px dashed rgba(255, 240, 210, 0.55) !important;
+    border-radius: 20px !important;
+}
+
+html[data-theme="cherteya_new"] .content-wrapper {
+    background-color: var(--cn-paper) !important;
+    background-image:
+        linear-gradient(rgba(166, 127, 94, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(166, 127, 94, 0.14) 1px, transparent 1px) !important;
+    background-size: 26px 26px !important;
+    border: 2.5px solid var(--cn-ink) !important;
+    border-radius: 17px !important;
+    box-shadow: inset 0 0 35px rgba(139, 90, 43, 0.12) !important;
+}
+
+/* --- Шапка скетчбука --- */
+html[data-theme="cherteya_new"] .header {
+    background: linear-gradient(180deg, rgba(254, 240, 138, 0.28) 0%, rgba(250, 243, 228, 0) 100%) !important;
+    border-bottom: 2.5px dashed rgba(43, 26, 18, 0.28) !important;
+}
+
+html[data-theme="cherteya_new"] .header::after {
+    content: '✦';
+    background: var(--cn-mint-bright) !important;
+    color: var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+    text-shadow: none !important;
+    font-weight: 900;
+    padding: 0 14px;
+    bottom: -16px;
+}
+
+html[data-theme="cherteya_new"] .header-top h1 {
+    color: var(--cn-ink) !important;
+    font-weight: 700 !important;
+    text-shadow: 3px 3px 0 var(--cn-yellow) !important;
+    letter-spacing: 0.5px;
+}
+
+html[data-theme="cherteya_new"] .header-top h1::before,
+html[data-theme="cherteya_new"] .header-top h1::after {
+    filter: drop-shadow(2px 2px 0 var(--cn-ink)) !important;
+    animation: cnewLeafWiggle 3.4s ease-in-out infinite;
+}
+html[data-theme="cherteya_new"] .header-top h1::after {
+    animation-delay: -1.7s;
+}
+
+/* --- Кнопки шапки (Стикерный стиль) --- */
+html[data-theme="cherteya_new"] .back-btn {
+    background: var(--cn-paper-bright) !important;
+    color: var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 16px !important;
+    box-shadow: 3px 3px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .back-btn:hover {
+    background: var(--cn-mint-bright) !important;
+    color: var(--cn-ink) !important;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .back-btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--cn-ink) !important;
+}
+
+html[data-theme="cherteya_new"] .my-tops-btn {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #FEF08A 0%, #FACC15 100%) !important;
+    color: var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 16px !important;
+    box-shadow: 3px 3px 0 var(--cn-ink) !important;
+    text-shadow: none !important;
+}
+html[data-theme="cherteya_new"] .my-tops-btn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 45%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+    animation: cnewShimmer 3.8s ease-in-out infinite;
+    pointer-events: none;
+}
+html[data-theme="cherteya_new"] .my-tops-btn:hover {
+    transform: translate(-2px, -2px) rotate(-1deg) !important;
+    box-shadow: 5px 5px 0 var(--cn-ink) !important;
+    background: linear-gradient(135deg, #FDE047 0%, #F59E0B 100%) !important;
+}
+html[data-theme="cherteya_new"] .my-tops-btn .tops-count-pill {
+    background: var(--cn-ink) !important;
+    color: #FEF08A !important;
+    border: none !important;
+}
+
+html[data-theme="cherteya_new"] .creator-badge {
+    background: var(--cn-paper-bright) !important;
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: 3px 3px 0 var(--cn-ink) !important;
+    opacity: 1 !important;
+}
+html[data-theme="cherteya_new"] .creator-badge:hover {
+    background: #E4FBF1 !important;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .creator-badge img {
+    border: 2px solid var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .creator-name {
+    color: var(--cn-ink) !important;
+    text-shadow: none !important;
+}
+html[data-theme="cherteya_new"] .creator-badge:hover .creator-name {
+    color: var(--mint-dark) !important;
+    text-shadow: none !important;
+}
+
+/* --- Поиск, фильтры, кнопки --- */
+html[data-theme="cherteya_new"] .search-box,
+html[data-theme="cherteya_new"] .sort-select {
+    background-color: var(--cn-paper-bright) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 14px !important;
+    color: var(--cn-ink) !important;
+    font-weight: 700;
+    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.25) !important;
+}
+html[data-theme="cherteya_new"] .search-box::placeholder {
+    color: #9A7D6A !important;
+}
+html[data-theme="cherteya_new"] .search-box:focus,
+html[data-theme="cherteya_new"] .sort-select:focus {
+    background-color: #FFFFFF !important;
+    border-color: var(--mint-main) !important;
+    color: var(--cn-ink) !important;
+    box-shadow: 3px 3px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .sort-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%232B1A12' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E") !important;
+}
+html[data-theme="cherteya_new"] .sort-select option {
+    background: var(--cn-paper-bright) !important;
+    color: var(--cn-ink) !important;
+}
+
+html[data-theme="cherteya_new"] .random-btn {
+    background: linear-gradient(135deg, #FEF08A 0%, #FDBA74 100%) !important;
+    color: var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 14px !important;
+    box-shadow: 3px 3px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .random-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--cn-ink) !important;
+    animation: cnewDiceWiggle 0.4s ease;
+}
+
+html[data-theme="cherteya_new"] .view-toggle-btn {
+    background: var(--cn-mint-bright) !important;
+    color: var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 14px !important;
+    box-shadow: 3px 3px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .view-toggle-btn:hover {
+    background: #5EEAD4 !important;
+    color: var(--cn-ink) !important;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--cn-ink) !important;
+}
+
+/* --- Панель статистики (Контрастные стикеры-таблетки) --- */
+html[data-theme="cherteya_new"] .stat-pill {
+    background: var(--cn-ink) !important;
+    color: #F6ECD9 !important;
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: 0 0 0 2px var(--cn-paper-bright), 3px 3px 0 2px rgba(43, 26, 18, 0.3) !important;
+    padding: 5px 13px !important;
+    transition: transform 0.2s ease;
+}
+html[data-theme="cherteya_new"] .stat-pill:hover {
+    transform: translateY(-2px);
+}
+html[data-theme="cherteya_new"] .stat-pill strong {
+    color: var(--cn-mint-bright);
+}
+html[data-theme="cherteya_new"] .stat-pill.top-pill {
+    background: linear-gradient(135deg, #3A2516 0%, #2B1A12 100%) !important;
+    border-color: #FACC15 !important;
+}
+
+/* --- Режим Плитки: Карточки-Полароиды с мятным волнистым скотчем --- */
+html[data-theme="cherteya_new"] .movies-grid {
+    gap: 22px 16px;
+    padding: 26px 20px 22px;
+}
+
+html[data-theme="cherteya_new"] .card-view-item {
+    background: var(--cn-paper-bright) !important;
+    border: 2.5px solid var(--cn-ink) !important;
+    border-radius: 16px !important;
+    box-shadow: 5px 5px 0 var(--cn-ink) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    overflow: visible !important;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease !important;
+    animation: cnewCardPop 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Полоска мятного скотча с арбузным узором сверху каждой карточки */
+html[data-theme="cherteya_new"] .card-view-item::before {
+    content: '' !important;
+    position: absolute !important;
+    top: -10px !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 66px !important;
+    height: 19px !important;
+    transform: translateX(-50%) rotate(-2.5deg);
+    background:
+        repeating-linear-gradient(
+            -45deg,
+            #34D899 0px,
+            #34D899 7px,
+            #1B8F63 7px,
+            #1B8F63 11px
+        ) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 4px !important;
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.35) !important;
+    z-index: 25 !important;
+    transition: transform 0.28s ease !important;
+}
+html[data-theme="cherteya_new"] .card-view-item:nth-child(even)::before {
+    transform: translateX(-50%) rotate(2.5deg);
+}
+
+html[data-theme="cherteya_new"] .card-view-item:hover {
+    transform: translateY(-9px) rotate(-1.1deg) !important;
+    border-color: var(--cn-ink) !important;
+    box-shadow: 9px 11px 0 var(--cn-ink) !important;
+    z-index: 15;
+}
+html[data-theme="cherteya_new"] .card-view-item:nth-child(even):hover {
+    transform: translateY(-9px) rotate(1.1deg) !important;
+}
+html[data-theme="cherteya_new"] .card-view-item:hover::before {
+    transform: translateX(-50%) rotate(0deg) scale(1.06);
+}
+
+html[data-theme="cherteya_new"] .card-top {
+    border-radius: 13px 13px 0 0 !important;
+    border-bottom: 2.5px solid var(--cn-ink) !important;
+    background: var(--cn-ink) !important;
+    overflow: hidden !important;
+}
+html[data-theme="cherteya_new"] .card-poster {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-theme="cherteya_new"] .card-view-item:hover .card-poster {
+    transform: scale(1.06);
+}
+
+/* Глянцевый блик по постеру при наведении */
+html[data-theme="cherteya_new"] .card-top::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 28%, rgba(255, 253, 240, 0.34) 48%, transparent 66%);
+    transform: translateX(-130%);
+    transition: transform 0.65s ease;
+    pointer-events: none;
+    z-index: 5;
+}
+html[data-theme="cherteya_new"] .card-view-item:hover .card-top::after {
+    transform: translateX(130%);
+}
+
+html[data-theme="cherteya_new"] .card-type-badge {
+    background: var(--cn-paper-bright) !important;
+    color: var(--cn-ink) !important;
+    border: 1.5px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .card-status {
+    border: 1.5px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .card-mini-badge {
+    background: rgba(43, 26, 18, 0.92) !important;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5) !important;
+}
+
+html[data-theme="cherteya_new"] .card-content {
+    background: var(--cn-paper-bright);
+    border-radius: 0 0 13px 13px;
+}
+html[data-theme="cherteya_new"] .card-title-text {
+    color: var(--cn-ink) !important;
+    text-shadow: none !important;
+    font-weight: 700 !important;
+}
+html[data-theme="cherteya_new"] .card-date-meta {
+    color: var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .grid-time-badge {
+    background: #D1FAE5 !important;
+    color: var(--cn-ink) !important;
+    border: 1.5px solid var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .card-queue-box {
+    background: var(--cn-ink) !important;
+    border: 1.5px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.25) !important;
+}
+html[data-theme="cherteya_new"] .card-queue-label {
+    color: #FDBA74 !important;
+}
+html[data-theme="cherteya_new"] .card-queue-name {
+    color: #FAF3E4 !important;
+}
+html[data-theme="cherteya_new"] .card-user-avatar {
+    border-color: var(--cn-mint-bright) !important;
+}
+
+/* Кнопки действий в углу карточки */
+html[data-theme="cherteya_new"] .card-copy-btn,
+html[data-theme="cherteya_new"] .card-tg-btn,
+html[data-theme="cherteya_new"] .card-play-btn {
+    background: rgba(43, 26, 18, 0.92) !important;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45) !important;
+}
+
+/* --- Режим Списка (Таблица в скетчбуке) --- */
+html[data-theme="cherteya_new"] th {
+    background: rgba(241, 227, 198, 0.96) !important;
+    color: var(--cn-ink) !important;
+    border-bottom: 2.5px solid var(--cn-ink) !important;
+    backdrop-filter: blur(6px);
+}
+html[data-theme="cherteya_new"] td {
+    border-bottom: 1.5px dashed rgba(43, 26, 18, 0.22) !important;
+}
+html[data-theme="cherteya_new"] tr.movie-row:hover {
+    background-color: rgba(254, 240, 138, 0.26) !important;
+}
+html[data-theme="cherteya_new"] td:nth-child(2)::before {
+    background: radial-gradient(ellipse at 25% 50%, rgba(52, 216, 153, 0.12) 0%, transparent 70%) !important;
+}
+
+html[data-theme="cherteya_new"] .poster-wrapper {
+    padding: 4px;
+    background: var(--cn-paper-bright) !important;
+    border: 2.5px solid var(--cn-ink) !important;
+    border-radius: 14px !important;
+    box-shadow: 5px 5px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] tr.movie-row:has(.poster-wrapper:hover) .poster-wrapper {
+    transform: translate(-2px, -3px) rotate(-1.5deg);
+    box-shadow: 7px 8px 0 var(--cn-ink) !important;
+    border-color: var(--cn-ink) !important;
+}
+
+html[data-theme="cherteya_new"] .movie-title {
+    color: var(--cn-ink) !important;
+    text-shadow: none !important;
+}
+html[data-theme="cherteya_new"] .movie-year {
+    color: var(--text-muted) !important;
+    opacity: 1 !important;
+}
+html[data-theme="cherteya_new"] .copy-btn {
+    background: var(--cn-paper-bright) !important;
+    color: var(--cn-ink) !important;
+    border: 1.5px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .copy-btn:hover {
+    background: var(--cn-mint-bright) !important;
+    color: var(--cn-ink) !important;
+}
+
+html[data-theme="cherteya_new"] .content-type-badge {
+    background: var(--cn-leather) !important;
+    color: #FFFDF8 !important;
+    border: 1.5px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .outline-badge,
+html[data-theme="cherteya_new"] .tmdb-badge {
+    background: var(--cn-paper-bright) !important;
+    color: var(--cn-ink) !important;
+    border: 1.5px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.2);
+}
+html[data-theme="cherteya_new"] .tmdb-badge {
+    background: #D1FAE5 !important;
+}
+html[data-theme="cherteya_new"] .kp-link-badge:hover {
+    background: #FF6B00 !important;
+    color: #FFFDF8 !important;
+    border-color: var(--cn-ink) !important;
+    box-shadow: 3px 3px 0 var(--cn-ink) !important;
+}
+
+html[data-theme="cherteya_new"] .movie-genres {
+    color: var(--mint-dark) !important;
+}
+html[data-theme="cherteya_new"] .movie-tagline {
+    color: var(--text-muted) !important;
+    border-left: 3px solid var(--cn-leather) !important;
+}
+html[data-theme="cherteya_new"] .movie-studios-list {
+    color: var(--cn-leather-dark) !important;
+}
+html[data-theme="cherteya_new"] .movie-overview-text {
+    color: #4D3629 !important;
+}
+html[data-theme="cherteya_new"] tr.movie-row:has(.poster-wrapper:hover) .movie-overview-text,
+html[data-theme="cherteya_new"] .movie-overview-wrapper.expanded .movie-overview-text {
+    color: var(--cn-ink) !important;
+}
+
+/* Вкладки Отзыв / Описание как ярлычки папок + жёлтый стикер отзыва */
+html[data-theme="cherteya_new"] .list-tab-btn {
+    background: var(--cn-kraft) !important;
+    color: var(--cn-ink) !important;
+    border: 1.5px solid var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .list-tab-btn.active {
+    background: var(--cn-yellow) !important;
+    color: var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .movie-review-text {
+    background: var(--cn-yellow) !important;
+    color: var(--cn-ink) !important;
+    border: 1.5px solid var(--cn-ink) !important;
+    border-left: 4px solid var(--cn-leather) !important;
+    border-radius: 4px 10px 10px 4px !important;
+    font-family: var(--font-hand) !important;
+    font-size: 19px !important;
+    line-height: 1.3 !important;
+    font-style: normal !important;
+    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.25);
+}
+
+html[data-theme="cherteya_new"] .req-avatar {
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .req-name {
+    color: var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .requester-badge:hover .req-name {
+    color: var(--cn-leather) !important;
+    text-shadow: none !important;
+}
+html[data-theme="cherteya_new"] .avatar {
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.35) !important;
+}
+html[data-theme="cherteya_new"] .director-avatar {
+    border: 2.5px solid var(--cn-leather) !important;
+}
+
+/* Плашки дат, времени и статусов в таблице (контрастный эспрессо) */
+html

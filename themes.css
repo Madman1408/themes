@@ -1424,3 +1424,35 @@ html[data-theme="cherteya_new"] .footer-badge:hover .creator-name {
         opacity: 0;
     }
 }
+
+/* Рамка-таблетка для заказчика в модальном окне */
+html[data-theme="cherteya_new"] .modal-requester-link {
+    width: fit-content;
+    padding: 5px 15px 5px 6px !important;
+    gap: 8px !important;
+    background: var(--cn-paper-bright) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 30px !important;
+    box-shadow: 3px 3px 0 var(--cn-ink) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+
+html[data-theme="cherteya_new"] .modal-requester-link:hover {
+    background: #E4FBF1 !important;
+    transform: translate(-2px, -2px) !important;
+    box-shadow: 5px 5px 0 var(--cn-ink) !important;
+}
+
+html[data-theme="cherteya_new"] .modal-requester-link:active {
+    transform: translate(1px, 1px) !important;
+    box-shadow: 1px 1px 0 var(--cn-ink) !important;
+}
+
+html[data-theme="cherteya_new"] .modal-requester-link .req-avatar {
+    margin-right: 0 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="cherteya_new"] .modal-requester-link:hover span.name-text {
+    color: var(--mint-dark) !important;
+}

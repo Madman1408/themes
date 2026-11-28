@@ -122,7 +122,7 @@
         motes.className = 'cnew-motes';
 
         const isMobile = window.innerWidth < 768;
-        const duration = 28; // единая скорость = предметы никогда не догоняют друг друга
+        const duration = 56; // в 2 раза медленнее, единая скорость без наложений
         const perSide = FLOATING_STICKERS.length; // ровно 5 предметов на сторону
 
         if (isMobile) {

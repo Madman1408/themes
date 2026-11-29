@@ -1697,11 +1697,7 @@ html[data-theme="cherteya_new"] .part-item-btn:hover {
 }
 
 
-/* ==========================================================================
-   8. МОБИЛЬНАЯ АДАПТАЦИЯ (всегда в самом конце файла)
-   ========================================================================== */
-   
-   /* ==========================================================================
+ /* ==========================================================================
    ИГРОВАЯ (games/index.html) — WishLIST, Steam, Цены, Скидки, Метки (cherteya_new)
    ========================================================================== */
 
@@ -1814,6 +1810,248 @@ html[data-theme="cherteya_new"] .legendary-table-badge {
     color: #FEF08A !important;
     box-shadow: 3px 3px 0 var(--cn-ink), 0 0 16px rgba(250, 204, 21, 0.45) !important;
 }
+
+
+
+/* ==========================================================================
+   БЕЛЫЙ ТЕКСТ У «СМОТРЕЛИ / ПРОЙДЕНО», СТИКЕРНЫЕ МЕТКИ И ШТАМПЫ ОЦЕНОК
+   ========================================================================== */
+
+/* 1. Статусы «СМОТРЕЛИ» и «ПРОЙДЕНО» — чистый белый текст на изумрудном фоне */
+html[data-theme="cherteya_new"] .card-status:not([style*="background"]),
+html[data-theme="cherteya_new"] .badge-status:not([style*="background"]) {
+    background: linear-gradient(135deg, #22C58B 0%, #149663 100%) !important;
+    color: #FFFDF8 !important;
+    text-shadow: 0 1px 0 rgba(43, 26, 18, 0.55) !important;
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+}
+
+/* 2. Светлые бумажные плашки дат, времени и деталей (вместо чёрных блоков) */
+html[data-theme="cherteya_new"] .date-badge:not(.top-rank-badge):not(.legendary-badge):not(.legendary-table-badge):not(.our-rating-badge),
+html[data-theme="cherteya_new"] .time-box,
+html[data-theme="cherteya_new"] .modal-grid-box:not(.top-rank-badge):not(.legendary-badge):not(.our-rating-badge) {
+    background: var(--cn-paper-bright) !important;
+    color: var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+    text-shadow: none !important;
+    font-weight: 800 !important;
+}
+html[data-theme="cherteya_new"] .time-box svg {
+    stroke: var(--mint-dark) !important;
+}
+
+/* 3. Стикеры-метки на карточках с белой вырубкой (отлично видно на тёмных постерах) */
+html[data-theme="cherteya_new"] .card-mini-badge:not(.top-rank-badge):not(.legendary-badge):not(.our-rating-badge) {
+    background: var(--cn-paper-bright) !important;
+    color: var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 10px !important;
+    box-shadow: 2px 2px 0 var(--cn-ink), 0 0 0 1.5px rgba(255, 253, 248, 0.85) !important;
+    text-shadow: none !important;
+    font-weight: 800 !important;
+}
+html[data-theme="cherteya_new"] .card-mini-badge.top-rank-badge {
+    box-shadow: 2px 2px 0 var(--cn-ink), 0 0 0 1.5px rgba(255, 253, 248, 0.85) !important;
+}
+
+/* Индивидуальные цвета стикерных меток (Плитка + Список + Модалка) */
+/* Аукцион */
+html[data-theme="cherteya_new"] .tag-auction,
+html[data-theme="cherteya_new"] .card-mini-badge.auction {
+    background: var(--cn-yellow) !important;
+    color: var(--cn-ink) !important;
+}
+
+/* Слёзы */
+html[data-theme="cherteya_new"] .tag-cried,
+html[data-theme="cherteya_new"] .card-mini-badge.cried {
+    background: #DBEAFE !important;
+    color: var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .tag-cried svg,
+html[data-theme="cherteya_new"] .card-mini-badge.cried svg {
+    fill: #0284C7 !important;
+    stroke: #0369A1 !important;
+}
+
+/* Сгорела (Игры) */
+html[data-theme="cherteya_new"] .tag-burned,
+html[data-theme="cherteya_new"] .card-mini-badge.burned {
+    background: #FFE4E6 !important;
+    color: #991B1B !important;
+}
+html[data-theme="cherteya_new"] .tag-burned svg,
+html[data-theme="cherteya_new"] .card-mini-badge.burned svg {
+    fill: #FB923C !important;
+    stroke: #C2410C !important;
+}
+
+/* Тем. неделя */
+html[data-theme="cherteya_new"] .tag-theme {
+    background: #E9D5FF !important;
+    color: var(--cn-ink) !important;
+}
+
+/* MARVEL */
+html[data-theme="cherteya_new"] .tag-marvel {
+    background: #EF4444 !important;
+    color: #FFFDF8 !important;
+    text-shadow: 0 1px 0 rgba(43, 26, 18, 0.5) !important;
+}
+
+/* БАН */
+html[data-theme="cherteya_new"] .tag-banned {
+    background: #FECDD3 !important;
+    color: #991B1B !important;
+}
+
+/* Сезон / Серии */
+html[data-theme="cherteya_new"] .tag-season {
+    background: #D1FAE5 !important;
+    color: var(--cn-ink) !important;
+}
+
+/* Сложность (Игры) */
+html[data-theme="cherteya_new"] .tag-diff-easy,
+html[data-theme="cherteya_new"] .card-mini-badge.diff-easy {
+    background: #D1FAE5 !important;
+    color: var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .tag-diff-easy svg,
+html[data-theme="cherteya_new"] .card-mini-badge.diff-easy svg {
+    color: #15803D !important;
+}
+
+html[data-theme="cherteya_new"] .tag-diff-med,
+html[data-theme="cherteya_new"] .card-mini-badge.diff-med {
+    background: var(--cn-yellow) !important;
+    color: var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .tag-diff-med svg,
+html[data-theme="cherteya_new"] .card-mini-badge.diff-med svg {
+    color: #D97706 !important;
+}
+
+html[data-theme="cherteya_new"] .tag-diff-hard,
+html[data-theme="cherteya_new"] .card-mini-badge.diff-hard {
+    background: #FECDD3 !important;
+    color: var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .tag-diff-hard svg,
+html[data-theme="cherteya_new"] .card-mini-badge.diff-hard svg {
+    color: #DC2626 !important;
+}
+
+/* 4. ШТАМП-СТИКЕР ОЦЕНКИ (только цифра + звезда, без текста «Оценка:») */
+html[data-theme="cherteya_new"] .our-rating-badge .rating-label {
+    display: none !important;
+}
+
+html[data-theme="cherteya_new"] .our-rating-badge {
+    position: relative;
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-family: var(--font-title) !important;
+    color: var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 12px !important;
+    box-shadow: 3px 3px 0 var(--cn-ink) !important;
+    text-shadow: none !important;
+    transform: rotate(-3deg);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+html[data-theme="cherteya_new"] .our-rating-badge .rating-val {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-title) !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+}
+
+html[data-theme="cherteya_new"] .our-rating-badge .rating-val::before {
+    content: '★';
+    font-size: 0.85em;
+    color: var(--cn-ink);
+}
+
+/* В таблице и модалке — крупный штамп с внутренней пунктирной строчкой */
+html[data-theme="cherteya_new"] .date-badge.our-rating-badge,
+html[data-theme="cherteya_new"] .modal-grid-box.our-rating-badge {
+    padding: 7px 15px !important;
+    min-width: 68px;
+}
+html[data-theme="cherteya_new"] .date-badge.our-rating-badge::after,
+html[data-theme="cherteya_new"] .modal-grid-box.our-rating-badge::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1.5px dashed rgba(43, 26, 18, 0.32);
+    border-radius: 8px;
+    pointer-events: none;
+}
+html[data-theme="cherteya_new"] .date-badge.our-rating-badge .rating-val,
+html[data-theme="cherteya_new"] .modal-grid-box.our-rating-badge .rating-val {
+    font-size: 20px !important;
+}
+
+/* На карточке в плитке — компактный сочный штамп с белой вырубкой */
+html[data-theme="cherteya_new"] .card-mini-badge.our-rating-badge {
+    padding: 4px 10px !important;
+    box-shadow: 2px 2px 0 var(--cn-ink), 0 0 0 1.5px rgba(255, 253, 248, 0.9) !important;
+    transform: rotate(-2.5deg);
+}
+html[data-theme="cherteya_new"] .card-mini-badge.our-rating-badge .rating-val {
+    font-size: 13.5px !important;
+}
+
+/* Цвета штампа в зависимости от балла */
+html[data-theme="cherteya_new"] .our-rating-badge[data-tier="great"] {
+    background: linear-gradient(135deg, #6EE7B7 0%, #34D899 100%) !important;
+}
+html[data-theme="cherteya_new"] .our-rating-badge[data-tier="good"] {
+    background: linear-gradient(135deg, #D9F99D 0%, #A3E635 100%) !important;
+}
+html[data-theme="cherteya_new"] .our-rating-badge[data-tier="mid"] {
+    background: linear-gradient(135deg, #FEF08A 0%, #FBBF24 100%) !important;
+}
+html[data-theme="cherteya_new"] .our-rating-badge[data-tier="low"] {
+    background: linear-gradient(135deg, #FECDD3 0%, #FB7185 100%) !important;
+}
+
+/* Легендарная 1000 — золотая коллекционная печать */
+html[data-theme="cherteya_new"] .our-rating-badge[data-tier="legend"] {
+    background: linear-gradient(135deg, #3A2516 0%, #2B1A12 100%) !important;
+    color: #FEF08A !important;
+    border: 2px solid #FACC15 !important;
+    box-shadow: 3px 3px 0 var(--cn-ink), 0 0 14px rgba(250, 204, 21, 0.55) !important;
+}
+html[data-theme="cherteya_new"] .our-rating-badge[data-tier="legend"]::after {
+    border-color: rgba(250, 204, 21, 0.45) !important;
+}
+html[data-theme="cherteya_new"] .our-rating-badge[data-tier="legend"] .rating-val::before {
+    content: '🏆';
+    font-size: 0.9em;
+}
+
+
+
+
+
+/* ==========================================================================
+   8. МОБИЛЬНАЯ АДАПТАЦИЯ (всегда в самом конце файла)
+   ========================================================================== */
+   
+   
+   
+   
+   
+  
 
 /* Прокрутка списка частей в модальном окне при большом количестве записей */
 html[data-theme="cherteya_new"] .parts-modal-content {

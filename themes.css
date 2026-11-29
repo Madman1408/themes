@@ -699,10 +699,7 @@ html[data-theme="cherteya_new"] .card-status {
     border: 1.5px solid var(--cn-ink) !important;
     box-shadow: 2px 2px 0 var(--cn-ink) !important;
 }
-html[data-theme="cherteya_new"] .card-mini-badge {
-    background: rgba(43, 26, 18, 0.92) !important;
-    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45) !important;
-}
+
 
 html[data-theme="cherteya_new"] .card-content {
     min-width: 0 !important;
@@ -1037,13 +1034,7 @@ html[data-theme="cherteya_new"] .badge-status {
     border: 2px solid var(--cn-ink) !important;
     box-shadow: 2px 2px 0 var(--cn-ink) !important;
 }
-html[data-theme="cherteya_new"] .date-badge:not(.top-rank-badge):not(.legendary-badge),
-html[data-theme="cherteya_new"] .time-box {
-    background: var(--cn-ink) !important;
-    color: #FAF3E4;
-    border: 1.5px solid var(--cn-ink);
-    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.28) !important;
-}
+
 html[data-theme="cherteya_new"] .time-box svg {
     stroke: var(--cn-mint-bright) !important;
 }
@@ -1263,12 +1254,7 @@ html[data-theme="cherteya_new"] .border-right-dashed {
 html[data-theme="cherteya_new"] .grid-label {
     color: var(--text-muted) !important;
 }
-html[data-theme="cherteya_new"] .modal-grid-box:not(.top-rank-badge):not(.legendary-badge) {
-    background: var(--cn-ink) !important;
-    color: #FAF3E4;
-    border: 1.5px solid var(--cn-ink);
-    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.28) !important;
-}
+
 
 html[data-theme="cherteya_new"] .modal-requester-link {
     width: fit-content;
@@ -1543,14 +1529,6 @@ html[data-theme="cherteya_new"] .card-banned-btn .banned-dot {
     box-shadow: none !important;
 }
 
-/* Нижние мини-бейджи на постере (не трогаем золотой ТОП и легендарную 1000!) */
-html[data-theme="cherteya_new"] .card-mini-badge:not(.top-rank-badge):not(.legendary-badge) {
-    border: 2px solid var(--cn-ink) !important;
-    border-radius: 9px !important;
-    box-shadow: 2px 2px 0 var(--cn-ink) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-}
 
 /* 2. Общая база стикерных кнопок ссылок (Список + Модальное окно) */
 html[data-theme="cherteya_new"] .tg-link-btn,
@@ -1837,10 +1815,12 @@ html[data-theme="cherteya_new"] .badge-status:not([style*="background"]) {
     border: 2px solid var(--cn-ink) !important;
 }
 
-/* 2. Светлые бумажные плашки дат, времени и деталей (вместо чёрных блоков) */
-html[data-theme="cherteya_new"] .date-badge:not(.top-rank-badge):not(.legendary-badge):not(.legendary-table-badge):not(.our-rating-badge),
-html[data-theme="cherteya_new"] .time-box,
-html[data-theme="cherteya_new"] .modal-grid-box:not(.top-rank-badge):not(.legendary-badge):not(.our-rating-badge) {
+/* 2. Светлые бумажные плашки дат, времени и деталей (низкий приоритет через :where) */
+html[data-theme="cherteya_new"] :where(
+    .date-badge:not(.top-rank-badge):not(.legendary-badge):not(.legendary-table-badge):not(.our-rating-badge),
+    .time-box,
+    .modal-grid-box:not(.top-rank-badge):not(.legendary-badge):not(.our-rating-badge)
+) {
     background: var(--cn-paper-bright) !important;
     color: var(--cn-ink) !important;
     border: 2px solid var(--cn-ink) !important;
@@ -1852,8 +1832,10 @@ html[data-theme="cherteya_new"] .time-box svg {
     stroke: var(--mint-dark) !important;
 }
 
-/* 3. Стикеры-метки на карточках с белой вырубкой (отлично видно на тёмных постерах) */
-html[data-theme="cherteya_new"] .card-mini-badge:not(.top-rank-badge):not(.legendary-badge):not(.our-rating-badge) {
+/* 3. Стикеры-метки на карточках с белой вырубкой (низкий приоритет через :where) */
+html[data-theme="cherteya_new"] :where(
+    .card-mini-badge:not(.top-rank-badge):not(.legendary-badge):not(.our-rating-badge)
+) {
     background: var(--cn-paper-bright) !important;
     color: var(--cn-ink) !important;
     border: 2px solid var(--cn-ink) !important;

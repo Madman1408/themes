@@ -1035,14 +1035,7 @@ html[data-theme="cherteya_new"] .badge-status {
     box-shadow: 2px 2px 0 var(--cn-ink) !important;
 }
 
-html[data-theme="cherteya_new"] .time-box svg {
-    stroke: var(--cn-mint-bright) !important;
-}
-html[data-theme="cherteya_new"] .date-badge svg,
-html[data-theme="cherteya_new"] .modal-grid-box svg {
-    fill: #93C5FD;
-    stroke: #93C5FD;
-}
+
 html[data-theme="cherteya_new"] .top-rank-badge {
     background: linear-gradient(135deg, #FEF08A 0%, #F59E0B 100%) !important;
     color: var(--cn-ink) !important;

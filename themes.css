@@ -2046,7 +2046,15 @@ html[data-theme="cherteya_new"] .card-price-box.has-donate {
     border-bottom-color: rgba(43, 26, 18, 0.24) !important;
 }
 
-/* Блок «Команда обновления» в модалке Вишлиста */
+/* Плашка «Нет цены» на всю область цен без блёклой прозрачности */
+html[data-theme="cherteya_new"] .price-badge.price-badge-empty {
+    opacity: 1 !important;
+    background: #F6EBD4 !important;
+    color: var(--text-muted) !important;
+    font-size: 13px !important;
+}
+
+/* Блок «Команда обновления цен» в модалке Вишлиста (как в Играх) */
 html[data-theme="cherteya_new"] .modal-cmd-box {
     background: var(--cn-paper-bright) !important;
     border: 2px dashed var(--cn-ink) !important;

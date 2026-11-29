@@ -2024,7 +2024,108 @@ html[data-theme="cherteya_new"] .our-rating-badge[data-tier="legend"] .rating-va
     font-size: 0.9em;
 }
 
+/* ==========================================================================
+   ВИШЛИСТ (wishlist/index.html) — Донаты, Цены на карточке, Команда (cherteya_new)
+   ========================================================================== */
 
+/* Счётчик скидок в шапке Вишлиста */
+html[data-theme="cherteya_new"] .stat-pill.discount-stat {
+    border-color: var(--cn-mint-bright) !important;
+}
+
+/* Бейдж скидки на карточке с белой вырубкой */
+html[data-theme="cherteya_new"] .card-discount-badge {
+    box-shadow: 2px 2px 0 var(--cn-ink), 0 0 0 1.5px rgba(255, 253, 248, 0.85) !important;
+}
+
+/* Разделители блока цен на карточке Вишлиста */
+html[data-theme="cherteya_new"] .card-price-box {
+    border-top-color: rgba(43, 26, 18, 0.24) !important;
+}
+html[data-theme="cherteya_new"] .card-price-box.has-donate {
+    border-bottom-color: rgba(43, 26, 18, 0.24) !important;
+}
+
+/* Блок «Команда обновления» в модалке Вишлиста */
+html[data-theme="cherteya_new"] .modal-cmd-box {
+    background: var(--cn-paper-bright) !important;
+    border: 2px dashed var(--cn-ink) !important;
+    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.22) !important;
+}
+
+/* Кнопки доната (Плитка + Таблица + Модалка) */
+html[data-theme="cherteya_new"] .list-don-btn,
+html[data-theme="cherteya_new"] .don-btn {
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+    font-weight: 800 !important;
+    text-shadow: none !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease !important;
+}
+html[data-theme="cherteya_new"] .list-don-btn:hover,
+html[data-theme="cherteya_new"] .don-btn:hover {
+    transform: translate(-1px, -2px) !important;
+    box-shadow: 4px 4px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .list-don-btn:active,
+html[data-theme="cherteya_new"] .don-btn:active {
+    transform: translate(1px, 1px) !important;
+    box-shadow: 1px 1px 0 var(--cn-ink) !important;
+}
+
+/* Слот 1 (DonationAlerts — тёплый персиково-оранжевый стикер) */
+html[data-theme="cherteya_new"] .list-don-btn.don-slot-1,
+html[data-theme="cherteya_new"] .don-btn.don-slot-1 {
+    background: #FED7AA !important;
+    color: var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .list-don-btn.don-slot-1 svg,
+html[data-theme="cherteya_new"] .don-btn.don-slot-1 svg {
+    fill: #EA580C !important;
+}
+html[data-theme="cherteya_new"] .list-don-btn.don-slot-1:hover,
+html[data-theme="cherteya_new"] .don-btn.don-slot-1:hover {
+    background: #FDBA74 !important;
+    color: var(--cn-ink) !important;
+}
+
+/* Слот 2 (DonatePay — свежий зелёный стикер) */
+html[data-theme="cherteya_new"] .list-don-btn.don-slot-2,
+html[data-theme="cherteya_new"] .don-btn.don-slot-2 {
+    background: #BBF7D0 !important;
+    color: var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .list-don-btn.don-slot-2 svg,
+html[data-theme="cherteya_new"] .don-btn.don-slot-2 svg {
+    fill: #15803D !important;
+}
+html[data-theme="cherteya_new"] .list-don-btn.don-slot-2:hover,
+html[data-theme="cherteya_new"] .don-btn.don-slot-2:hover {
+    background: #4ADE80 !important;
+    color: var(--cn-ink) !important;
+}
+
+/* Слот 3 (Monobank — фирменный тёмно-кофейный стикер с кремовой графикой) */
+html[data-theme="cherteya_new"] .list-don-btn.don-slot-3,
+html[data-theme="cherteya_new"] .don-btn.don-slot-3 {
+    background: var(--cn-ink) !important;
+    color: #FFFDF8 !important;
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.35) !important;
+}
+html[data-theme="cherteya_new"] .list-don-btn.don-slot-3 svg,
+html[data-theme="cherteya_new"] .don-btn.don-slot-3 svg {
+    stroke: #FFFDF8 !important;
+}
+html[data-theme="cherteya_new"] .list-don-btn.don-slot-3:hover,
+html[data-theme="cherteya_new"] .don-btn.don-slot-3:hover {
+    background: var(--cn-yellow) !important;
+    color: var(--cn-ink) !important;
+    box-shadow: 4px 4px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .list-don-btn.don-slot-3:hover svg,
+html[data-theme="cherteya_new"] .don-btn.don-slot-3:hover svg {
+    stroke: var(--cn-ink) !important;
+}
 
 
 

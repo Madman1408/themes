@@ -1700,6 +1700,120 @@ html[data-theme="cherteya_new"] .part-item-btn:hover {
 /* ==========================================================================
    8. МОБИЛЬНАЯ АДАПТАЦИЯ (всегда в самом конце файла)
    ========================================================================== */
+   
+   /* ==========================================================================
+   ИГРОВАЯ (games/index.html) — WishLIST, Steam, Цены, Скидки, Метки (cherteya_new)
+   ========================================================================== */
+
+/* Кнопка WishLIST в шапке */
+html[data-theme="cherteya_new"] .wishlist-link-btn {
+    background: #FECDD3 !important;
+    color: var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 14px !important;
+    box-shadow: 3px 3px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .wishlist-link-btn svg {
+    stroke: #E11D48 !important;
+}
+html[data-theme="cherteya_new"] .wishlist-link-btn:hover {
+    background: #FDA4AF !important;
+    color: var(--cn-ink) !important;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .wishlist-link-btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--cn-ink) !important;
+}
+
+/* Кнопки Steam (в таблице, на карточке и в модалке) */
+html[data-theme="cherteya_new"] .steam-link-btn,
+html[data-theme="cherteya_new"] .grid-steam-link,
+html[data-theme="cherteya_new"] .steam-modal-badge {
+    background: #D1FAE5 !important;
+    color: var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+    font-weight: 800 !important;
+}
+html[data-theme="cherteya_new"] .steam-link-btn:hover,
+html[data-theme="cherteya_new"] .grid-steam-link:hover,
+html[data-theme="cherteya_new"] .steam-modal-badge:hover {
+    background: var(--cn-mint-bright) !important;
+    color: var(--cn-ink) !important;
+    transform: translate(-1px, -2px) !important;
+    box-shadow: 4px 4px 0 var(--cn-ink) !important;
+}
+
+/* Бейдж Metacritic */
+html[data-theme="cherteya_new"] .metacritic-badge {
+    background: var(--cn-yellow) !important;
+    color: var(--cn-ink) !important;
+    border: 1.5px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.35) !important;
+}
+html[data-theme="cherteya_new"] a.metacritic-badge:hover {
+    background: #FACC15 !important;
+    color: var(--cn-ink) !important;
+    box-shadow: 3px 3px 0 var(--cn-ink) !important;
+}
+
+/* Скидки (-50%) */
+html[data-theme="cherteya_new"] .discount-pill,
+html[data-theme="cherteya_new"] .card-discount-badge {
+    background: var(--cn-mint-bright) !important;
+    color: var(--cn-ink) !important;
+    border: 1.5px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+}
+
+/* Плашки цен в таблице и модальном окне */
+html[data-theme="cherteya_new"] .price-badge {
+    background: var(--cn-paper-bright) !important;
+    color: var(--cn-ink) !important;
+    border: 1.5px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.3) !important;
+}
+html[data-theme="cherteya_new"] .card-view-item:hover .price-badge,
+html[data-theme="cherteya_new"] .price-badge:hover {
+    background: #FEF3C7 !important;
+    color: var(--cn-ink) !important;
+    border-color: var(--cn-ink) !important;
+    box-shadow: 3px 3px 0 var(--cn-ink) !important;
+}
+
+/* Блок «Команда обновления цен» в модалке Игр */
+html[data-theme="cherteya_new"] #modalPriceCol div[style*="border: 1px dashed"] {
+    background: var(--cn-paper-bright) !important;
+    border: 2px dashed var(--cn-ink) !important;
+    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.22) !important;
+}
+html[data-theme="cherteya_new"] #modalUpdateCmd {
+    color: var(--mint-dark) !important;
+}
+html[data-theme="cherteya_new"] #modalPriceCol span[style*="--warm-star"] {
+    color: var(--cn-leather-dark) !important;
+}
+
+/* Кнопка воспроизведения на превью видео-трейлеров в модалке */
+html[data-theme="cherteya_new"] .video-thumb::after {
+    background: var(--cn-yellow) !important;
+    color: var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .video-thumb:hover::after {
+    background: var(--cn-mint-bright) !important;
+}
+
+/* Легендарная оценка 1000 в таблице игр */
+html[data-theme="cherteya_new"] .legendary-table-badge {
+    background: linear-gradient(135deg, #3A2516 0%, #2B1A12 100%) !important;
+    border: 2px solid #FACC15 !important;
+    color: #FEF08A !important;
+    box-shadow: 3px 3px 0 var(--cn-ink), 0 0 16px rgba(250, 204, 21, 0.45) !important;
+}
 
 /* Прокрутка списка частей в модальном окне при большом количестве записей */
 html[data-theme="cherteya_new"] .parts-modal-content {

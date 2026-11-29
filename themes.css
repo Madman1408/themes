@@ -683,12 +683,17 @@ html[data-theme="cherteya_new"] .card-view-item:hover .card-top::after {
 html[data-theme="cherteya_new"] .card-overlay {
     padding: 7px 7px 10px !important;
 }
+html[data-theme="cherteya_new"] .card-badges-top {
+    overflow: visible !important;
+    padding: 0 3px 4px 0 !important;
+}
 
 html[data-theme="cherteya_new"] .card-type-badge {
-    background: var(--cn-paper-bright) !important;
-    color: var(--cn-ink) !important;
+    background: var(--cn-leather) !important;
+    color: #FFFDF8 !important;
     border: 1.5px solid var(--cn-ink) !important;
     box-shadow: 2px 2px 0 var(--cn-ink) !important;
+    text-shadow: none !important;
 }
 html[data-theme="cherteya_new"] .card-status {
     border: 1.5px solid var(--cn-ink) !important;
@@ -1817,14 +1822,19 @@ html[data-theme="cherteya_new"] .legendary-table-badge {
    БЕЛЫЙ ТЕКСТ У «СМОТРЕЛИ / ПРОЙДЕНО», СТИКЕРНЫЕ МЕТКИ И ШТАМПЫ ОЦЕНОК
    ========================================================================== */
 
-/* 1. Статусы «СМОТРЕЛИ» и «ПРОЙДЕНО» — чистый белый текст на изумрудном фоне */
+/* 1. Статусы «СМОТРЕЛИ» и «ПРОЙДЕНО» — глубокий хвойный стикер с чётким кремово-белым текстом */
 html[data-theme="cherteya_new"] .card-status:not([style*="background"]),
 html[data-theme="cherteya_new"] .badge-status:not([style*="background"]) {
-    background: linear-gradient(135deg, #22C58B 0%, #149663 100%) !important;
+    background: linear-gradient(135deg, #1B7348 0%, #114E30 100%) !important;
     color: #FFFDF8 !important;
-    text-shadow: 0 1px 0 rgba(43, 26, 18, 0.55) !important;
-    border: 2px solid var(--cn-ink) !important;
+    text-shadow: none !important;
     box-shadow: 2px 2px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .card-status:not([style*="background"]) {
+    border: 1.5px solid var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .badge-status:not([style*="background"]) {
+    border: 2px solid var(--cn-ink) !important;
 }
 
 /* 2. Светлые бумажные плашки дат, времени и деталей (вместо чёрных блоков) */

@@ -2072,12 +2072,19 @@ html[data-theme="cherteya_new"] .card-price-box.has-donate {
     border-bottom-color: rgba(43, 26, 18, 0.24) !important;
 }
 
-/* Плашка «Нет цены» на всю область цен без блёклой прозрачности */
-html[data-theme="cherteya_new"] .price-badge.price-badge-empty {
+/* Аккуратная штриховая плашка «Нет цены» (Вишлист + Игры, список и плитка) */
+html[data-theme="cherteya_new"] .price-badge.price-badge-empty,
+html[data-theme="cherteya_new"] td .price-badge[style*="opacity: 0.6"] {
     opacity: 1 !important;
     background: #F6EBD4 !important;
-    color: var(--text-muted) !important;
-    font-size: 13px !important;
+    color: #6E5241 !important;
+    border: 1.5px dashed rgba(43, 26, 18, 0.58) !important;
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.16) !important;
+    font-size: 12.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.3px !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
 }
 
 /* Блок «Команда обновления цен» в модалке Вишлиста (как в Играх) */
@@ -2822,66 +2829,66 @@ html[data-theme="cherteya_new"] .steam-link-btn svg {
     flex-shrink: 0 !important;
 }
 
-/* Плашка «Обновлено: / дата» в колонке цен (Игры — отдельная плашка над ценами) */
-html[data-theme="cherteya_new"] td:has(.price-badge) > div > div:first-child:not(:has(.price-badge)) {
+
+/* Убираем лишнюю рамку с обёртки цен в Вишлисте, чтобы цены лежали на бумаге как в Играх */
+html[data-theme="cherteya_new"] td:has(.price-badge) > div > div:first-child:has(.price-badge) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Единая жёлтая плашка «ОБНОВЛЕНО: / дата» для Игр и Вишлиста */
+html[data-theme="cherteya_new"] td:has(.price-badge) > div > div:first-child:not(:has(.price-badge)),
+html[data-theme="cherteya_new"] td:has(.price-badge) > div > div:first-child:has(.price-badge) > :first-child:not(.price-badge):not(.discount-pill) {
     display: inline-flex !important;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
     gap: 2px !important;
     width: fit-content !important;
-    min-width: 104px;
-    padding: 5px 10px !important;
-    margin-bottom: 10px !important;
+    min-width: 106px !important;
+    padding: 5px 12px !important;
+    margin: 0 auto 10px auto !important;
     background: #FEF3C7 !important;
     color: #5C4033 !important;
     border: 2px solid var(--cn-ink) !important;
     border-radius: 11px !important;
     box-shadow: 2px 2px 0 var(--cn-ink) !important;
     line-height: 1.2 !important;
+    text-align: center !important;
 }
-html[data-theme="cherteya_new"] td:has(.price-badge) > div > div:first-child:not(:has(.price-badge)) br {
+html[data-theme="cherteya_new"] td:has(.price-badge) > div > div:first-child:not(:has(.price-badge)) br,
+html[data-theme="cherteya_new"] td:has(.price-badge) > div > div:first-child:has(.price-badge) > :first-child br {
     display: none !important;
 }
-html[data-theme="cherteya_new"] td:has(.price-badge) > div > div:first-child:not(:has(.price-badge)) span {
+html[data-theme="cherteya_new"] td:has(.price-badge) > div > div:first-child:not(:has(.price-badge)) span,
+html[data-theme="cherteya_new"] td:has(.price-badge) > div > div:first-child:has(.price-badge) > :first-child span:not(.price-badge) {
     display: block !important;
     color: var(--mint-dark) !important;
     font-size: 12px !important;
     font-weight: 900 !important;
 }
 
-/* Карточка цен в Вишлисте: «ОБНОВЛЕНО:» сверху, дата снизу, отступ до цен */
-html[data-theme="cherteya_new"] td:has(.price-badge) > div > div:first-child:has(.price-badge) {
-    display: inline-flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    width: fit-content !important;
-    min-width: 124px;
-    padding: 8px 12px 10px !important;
-    margin-bottom: 0 !important;
-    background: #FEF3C7 !important;
-    color: #5C4033 !important;
-    border: 2px solid var(--cn-ink) !important;
-    border-radius: 13px !important;
-    box-shadow: 3px 3px 0 var(--cn-ink) !important;
-}
-html[data-theme="cherteya_new"] td:has(.price-badge) > div > div:first-child:has(.price-badge) > :first-child {
+/* Ровные белые плашки цен в таблице (одинаковые в Играх и Вишлисте, без обрезки текста) */
+html[data-theme="cherteya_new"] td .price-badge {
     display: flex !important;
-    flex-direction: column !important;
     align-items: center !important;
-    gap: 2px !important;
-    margin-bottom: 10px !important;
-    line-height: 1.2 !important;
-    text-align: center !important;
-}
-html[data-theme="cherteya_new"] td:has(.price-badge) > div > div:first-child:has(.price-badge) > :first-child br {
-    display: none !important;
-}
-html[data-theme="cherteya_new"] td:has(.price-badge) > div > div:first-child:has(.price-badge) > :first-child span:not(.price-badge) {
-    display: block !important;
-    color: var(--mint-dark) !important;
-    font-size: 12px !important;
-    font-weight: 900 !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 96px !important;
+    max-width: 122px !important;
+    margin: 0 auto 5px auto !important;
+    padding: 6px 10px !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
 }
 
 /* Плашка «Цены (обновлено ...)» в модальном окне Игр и Вишлиста */

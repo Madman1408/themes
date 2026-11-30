@@ -2,20 +2,50 @@
     const STORAGE_KEY = 'streamer_site_theme';
     const DEFAULT_THEME = 'cherteya_old';
 
-	// Автоматический сброс кэша themes.css на всех страницах
+	// Мгновенная защита от вспышки старых фонов (background.webp / background1.webp) до загрузки themes.css
+    (function injectAntiFlash() {
+        if (document.getElementById('cnew-antiflash')) return;
+        const style = document.createElement('style');
+        style.id = 'cnew-antiflash';
+        style.textContent = `
+            html[data-theme="cherteya_new"] {
+                background-color: #16362C !important;
+            }
+            html[data-theme="cherteya_new"] body {
+                background-color: #1F4B3C !important;
+                background-image: linear-gradient(155deg, #275C4A 0%, #16362C 100%) !important;
+            }
+            html[data-theme="cherteya_new"] .content-wrapper,
+            html[data-theme="cherteya_new"] .modal-inner {
+                background-color: #FAF3E4 !important;
+                background-image: none !important;
+            }
+        `;
+        const host = document.head || document.documentElement;
+        host.insertBefore(style, host.firstChild);
+    })();
+
+    // Бесшовный сброс кэша themes.css (старый CSS не сбрасывается, пока новый не загрузится)
     function bustThemeCssCache() {
         if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
         document.querySelectorAll('link[rel="stylesheet"][href*="themes.css"]').forEach(link => {
             if (link.dataset.cacheBusted === '1') return;
             link.dataset.cacheBusted = '1';
             const base = (link.getAttribute('href') || '').split('?')[0];
-            link.setAttribute('href', base + '?t=' + Date.now());
+            const fresh = document.createElement('link');
+            fresh.rel = 'stylesheet';
+            fresh.href = base + '?t=' + Date.now();
+            fresh.dataset.cacheBusted = '1';
+            fresh.onload = () => link.remove();
+            fresh.onerror = () => fresh.remove();
+            link.insertAdjacentElement('afterend', fresh);
         });
     }
     bustThemeCssCache();
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', bustThemeCssCache, { once: true });
     }
+
 
     const FLOATING_STICKERS = [
         // 1. Белая кружка на зелёной подставке-лягушке с анимированным дымком

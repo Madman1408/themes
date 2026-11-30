@@ -128,19 +128,20 @@ html[data-theme="cherteya_new"] body::before {
     display: none !important;
 }
 
+html[data-theme="cherteya_new"] {
+    background-color: #16362C;
+}
+
 html[data-theme="cherteya_new"] body {
-    background-color: #6E4427 !important;
+    background-color: #1F4B3C !important;
     background-image:
-        radial-gradient(ellipse at 16% 10%, rgba(255, 226, 154, 0.36) 0%, transparent 50%),
-        radial-gradient(ellipse at 86% 84%, rgba(52, 216, 153, 0.16) 0%, transparent 46%),
-        repeating-linear-gradient(
-            90deg,
-            rgba(43, 26, 18, 0.055) 0px,
-            rgba(43, 26, 18, 0.055) 3px,
-            transparent 3px,
-            transparent 40px
-        ),
-        linear-gradient(155deg, #8F5C36 0%, #6D4325 52%, #4D2D18 100%) !important;
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'%3E%3Cg opacity='0.16'%3E%3Cg transform='translate(58 44) rotate(-9) scale(0.95)' fill='none'%3E%3Cpath d='M2 7Q10 1 18 7T34 7M2 14Q10 8 18 14T34 14' stroke='%236EE7B7' stroke-width='2.4' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(312 86) rotate(8)' fill='none'%3E%3Cpath d='M5 10c0-4 4-5 11-5s11 1 11 5v9c0 4-4 5-11 5h-4l-5 5 1.5-5C6 23.5 5 21.5 5 19z' stroke='%23FAF3E4' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='11.5' cy='14.5' r='1.4' fill='%23FEF08A'/%3E%3Ccircle cx='16' cy='14.5' r='1.4' fill='%23FEF08A'/%3E%3Ccircle cx='20.5' cy='14.5' r='1.4' fill='%23FEF08A'/%3E%3C/g%3E%3Cg transform='translate(174 218) rotate(-11) scale(0.94)' fill='none'%3E%3Cpath d='M16 26S6 19.5 6 12.8C6 9.4 8.6 7 11.7 7c2 0 3.4 1.1 4.3 2.5.9-1.4 2.3-2.5 4.3-2.5 3.1 0 5.7 2.4 5.7 5.8C26 19.5 16 26 16 26z' fill='%23FF8FA3'/%3E%3Cpath d='M8.5 8.5L5.5 3.5l6 2.8M23.5 8.5l3-5-6 2.8' fill='%23FF8FA3'/%3E%3C/g%3E%3Cg transform='translate(408 294) rotate(10)' fill='none'%3E%3Crect x='2' y='3' width='32' height='18' rx='9' stroke='%23A7F3D0' stroke-width='2.1'/%3E%3Cpath d='M11 8.5v7M7.5 12h7' stroke='%23A7F3D0' stroke-width='2.1' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='10.5' r='1.6' fill='%23FF8FA3'/%3E%3Ccircle cx='27.5' cy='13.5' r='1.6' fill='%23FEF08A'/%3E%3C/g%3E%3Cg transform='translate(86 396) rotate(-7)' fill='none'%3E%3Crect x='4' y='12' width='24' height='15' rx='3' stroke='%23FEF08A' stroke-width='2'/%3E%3Cpath d='M4 12l24-5-1.2-4-24 5z' stroke='%23FEF08A' stroke-width='1.9' stroke-linejoin='round'/%3E%3Cpath d='M13 17l7 2.8-7 2.8z' fill='%236EE7B7'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(ellipse at 50% 35%, rgba(52, 216, 153, 0.18) 0%, rgba(10, 28, 22, 0.5) 100%),
+        linear-gradient(rgba(167, 243, 208, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(167, 243, 208, 0.08) 1px, transparent 1px),
+        linear-gradient(155deg, #275C4A 0%, #16362C 100%) !important;
+    background-size: 512px 512px, 100% 100%, 32px 32px, 32px 32px, 100% 100% !important;
+    background-position: center, center, center, center, center !important;
     background-attachment: fixed !important;
     color: var(--cn-ink);
 }
@@ -2154,7 +2155,7 @@ html[data-theme="cherteya_new"]:has(.portal-header) {
     overflow-x: hidden !important;
 }
 
-/* Финальный фон #14 (Ретро-аркада) + 5 статичных скетч-элементов (яркость 16%, плотность ~40) */
+/* Раскладка портала без скролла на десктопе (фон наследуется от общего body) */
 html[data-theme="cherteya_new"] body:has(.portal-header) {
     width: 100% !important;
     min-height: 100vh !important;
@@ -2164,16 +2165,6 @@ html[data-theme="cherteya_new"] body:has(.portal-header) {
     justify-content: center !important;
     gap: clamp(14px, 2vh, 24px) !important;
     padding: clamp(12px, 1.8vh, 20px) 20px !important;
-    background-color: #1F4B3C !important;
-    background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'%3E%3Cg opacity='0.16'%3E%3Cg transform='translate(58 44) rotate(-9) scale(0.95)' fill='none'%3E%3Cpath d='M2 7Q10 1 18 7T34 7M2 14Q10 8 18 14T34 14' stroke='%236EE7B7' stroke-width='2.4' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(312 86) rotate(8)' fill='none'%3E%3Cpath d='M5 10c0-4 4-5 11-5s11 1 11 5v9c0 4-4 5-11 5h-4l-5 5 1.5-5C6 23.5 5 21.5 5 19z' stroke='%23FAF3E4' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='11.5' cy='14.5' r='1.4' fill='%23FEF08A'/%3E%3Ccircle cx='16' cy='14.5' r='1.4' fill='%23FEF08A'/%3E%3Ccircle cx='20.5' cy='14.5' r='1.4' fill='%23FEF08A'/%3E%3C/g%3E%3Cg transform='translate(174 218) rotate(-11) scale(0.94)' fill='none'%3E%3Cpath d='M16 26S6 19.5 6 12.8C6 9.4 8.6 7 11.7 7c2 0 3.4 1.1 4.3 2.5.9-1.4 2.3-2.5 4.3-2.5 3.1 0 5.7 2.4 5.7 5.8C26 19.5 16 26 16 26z' fill='%23FF8FA3'/%3E%3Cpath d='M8.5 8.5L5.5 3.5l6 2.8M23.5 8.5l3-5-6 2.8' fill='%23FF8FA3'/%3E%3C/g%3E%3Cg transform='translate(408 294) rotate(10)' fill='none'%3E%3Crect x='2' y='3' width='32' height='18' rx='9' stroke='%23A7F3D0' stroke-width='2.1'/%3E%3Cpath d='M11 8.5v7M7.5 12h7' stroke='%23A7F3D0' stroke-width='2.1' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='10.5' r='1.6' fill='%23FF8FA3'/%3E%3Ccircle cx='27.5' cy='13.5' r='1.6' fill='%23FEF08A'/%3E%3C/g%3E%3Cg transform='translate(86 396) rotate(-7)' fill='none'%3E%3Crect x='4' y='12' width='24' height='15' rx='3' stroke='%23FEF08A' stroke-width='2'/%3E%3Cpath d='M4 12l24-5-1.2-4-24 5z' stroke='%23FEF08A' stroke-width='1.9' stroke-linejoin='round'/%3E%3Cpath d='M13 17l7 2.8-7 2.8z' fill='%236EE7B7'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
-        radial-gradient(ellipse at 50% 35%, rgba(52, 216, 153, 0.18) 0%, rgba(10, 28, 22, 0.5) 100%),
-        linear-gradient(rgba(167, 243, 208, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(167, 243, 208, 0.08) 1px, transparent 1px),
-        linear-gradient(155deg, #275C4A 0%, #16362C 100%) !important;
-    background-size: 512px 512px, 100% 100%, 32px 32px, 32px 32px, 100% 100% !important;
-    background-position: center, center, center, center, center !important;
-    background-attachment: fixed !important;
 }
 
 /* Слои: фон -> стикеры theme-loader (1) -> интерфейс портала (5) */

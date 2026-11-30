@@ -2141,11 +2141,6 @@ html[data-theme="cherteya_new"] .don-btn.don-slot-3:hover svg {
    ГЛАВНАЯ СТРАНИЦА АРХИВОВ (lists/index.html) — ТЕМА cherteya_new
    ========================================================================== */
 
-@keyframes cnPortalAppear {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
 html[data-theme="cherteya_new"] #falling-stars-container {
     display: none !important;
 }
@@ -2153,23 +2148,44 @@ html[data-theme="cherteya_new"] body:has(.portal-header)::before {
     display: none !important;
 }
 
-/* Вся страница без вертикальной прокрутки на десктопе */
+/* Защита от горизонтального скролла и вспышек фона на мобильных */
+html[data-theme="cherteya_new"]:has(.portal-header) {
+    background-color: #16362C !important;
+    overflow-x: hidden !important;
+}
+
+/* Финальный фон #14 (Ретро-аркада) + 5 статичных скетч-элементов (яркость 16%, плотность ~40) */
 html[data-theme="cherteya_new"] body:has(.portal-header) {
+    width: 100% !important;
     min-height: 100vh !important;
     height: 100vh !important;
     max-height: 100vh !important;
     overflow: hidden !important;
     justify-content: center !important;
-    gap: clamp(12px, 2vh, 22px) !important;
-    padding: clamp(10px, 1.8vh, 20px) 20px !important;
+    gap: clamp(14px, 2vh, 24px) !important;
+    padding: clamp(12px, 1.8vh, 20px) 20px !important;
+    background-color: #1F4B3C !important;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'%3E%3Cg opacity='0.16'%3E%3Cg transform='translate(58 44) rotate(-9) scale(0.95)' fill='none'%3E%3Cpath d='M2 7Q10 1 18 7T34 7M2 14Q10 8 18 14T34 14' stroke='%236EE7B7' stroke-width='2.4' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(312 86) rotate(8)' fill='none'%3E%3Cpath d='M5 10c0-4 4-5 11-5s11 1 11 5v9c0 4-4 5-11 5h-4l-5 5 1.5-5C6 23.5 5 21.5 5 19z' stroke='%23FAF3E4' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='11.5' cy='14.5' r='1.4' fill='%23FEF08A'/%3E%3Ccircle cx='16' cy='14.5' r='1.4' fill='%23FEF08A'/%3E%3Ccircle cx='20.5' cy='14.5' r='1.4' fill='%23FEF08A'/%3E%3C/g%3E%3Cg transform='translate(174 218) rotate(-11) scale(0.94)' fill='none'%3E%3Cpath d='M16 26S6 19.5 6 12.8C6 9.4 8.6 7 11.7 7c2 0 3.4 1.1 4.3 2.5.9-1.4 2.3-2.5 4.3-2.5 3.1 0 5.7 2.4 5.7 5.8C26 19.5 16 26 16 26z' fill='%23FF8FA3'/%3E%3Cpath d='M8.5 8.5L5.5 3.5l6 2.8M23.5 8.5l3-5-6 2.8' fill='%23FF8FA3'/%3E%3C/g%3E%3Cg transform='translate(408 294) rotate(10)' fill='none'%3E%3Crect x='2' y='3' width='32' height='18' rx='9' stroke='%23A7F3D0' stroke-width='2.1'/%3E%3Cpath d='M11 8.5v7M7.5 12h7' stroke='%23A7F3D0' stroke-width='2.1' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='10.5' r='1.6' fill='%23FF8FA3'/%3E%3Ccircle cx='27.5' cy='13.5' r='1.6' fill='%23FEF08A'/%3E%3C/g%3E%3Cg transform='translate(86 396) rotate(-7)' fill='none'%3E%3Crect x='4' y='12' width='24' height='15' rx='3' stroke='%23FEF08A' stroke-width='2'/%3E%3Cpath d='M4 12l24-5-1.2-4-24 5z' stroke='%23FEF08A' stroke-width='1.9' stroke-linejoin='round'/%3E%3Cpath d='M13 17l7 2.8-7 2.8z' fill='%236EE7B7'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(ellipse at 50% 35%, rgba(52, 216, 153, 0.18) 0%, rgba(10, 28, 22, 0.5) 100%),
+        linear-gradient(rgba(167, 243, 208, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(167, 243, 208, 0.08) 1px, transparent 1px),
+        linear-gradient(155deg, #275C4A 0%, #16362C 100%) !important;
+    background-size: 512px 512px, 100% 100%, 32px 32px, 32px 32px, 100% 100% !important;
+    background-position: center, center, center, center, center !important;
+    background-attachment: fixed !important;
 }
 
+/* Слои: фон -> стикеры theme-loader (1) -> интерфейс портала (5) */
+html[data-theme="cherteya_new"] body:has(.portal-header) #theme-ambient-layer {
+    z-index: 1 !important;
+}
 html[data-theme="cherteya_new"] .portal-header,
 html[data-theme="cherteya_new"] .cards-wrapper,
 html[data-theme="cherteya_new"] .social-wrapper,
 html[data-theme="cherteya_new"] .help-btn {
     position: relative;
-    z-index: 2;
+    z-index: 5;
 }
 
 /* Шапка портала — строго колонка по центру */
@@ -2191,7 +2207,8 @@ html[data-theme="cherteya_new"] .portal-header {
     box-shadow: 7px 8px 0 var(--cn-ink, #2B1A12), 0 16px 32px rgba(43, 26, 18, 0.24) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    animation: cnPortalAppear 0.35s ease forwards !important;
+    opacity: 1 !important;
+    animation: none !important;
 }
 
 html[data-theme="cherteya_new"] .portal-header::before {
@@ -2211,6 +2228,7 @@ html[data-theme="cherteya_new"] .portal-header::before {
     pointer-events: none;
 }
 
+/* Заголовок «ДЛЯ ЧАТИКА» + рисованная мята по краям */
 html[data-theme="cherteya_new"] .portal-header h1 {
     display: inline-flex !important;
     align-items: center !important;
@@ -2236,7 +2254,15 @@ html[data-theme="cherteya_new"] .portal-header h1::after {
     background-size: contain !important;
     background-repeat: no-repeat !important;
     background-position: center !important;
-    filter: drop-shadow(2px 3px 0 rgba(43, 26, 18, 0.38)) !important;
+    filter: drop-shadow(2px 3px 0 rgba(43, 26, 18, 0.36)) !important;
+}
+html[data-theme="cherteya_new"] .portal-header h1::before {
+    transform: rotate(-9deg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M10 38C6 22 18 8 36 10c2 18-10 30-26 28z' fill='%2334D899' stroke='%232B1A12' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M10 38L28 20M18 30l-3-7M23 25l7 2' stroke='%232B1A12' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+}
+html[data-theme="cherteya_new"] .portal-header h1::after {
+    transform: rotate(9deg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M38 38c4-16-8-30-26-28-2 18 10 30 26 28z' fill='%236EE7B7' stroke='%232B1A12' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M38 38L20 20M30 30l3-7M25 25l-7 2' stroke='%232B1A12' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") !important;
 }
 
 html[data-theme="cherteya_new"] .portal-header p {
@@ -2252,6 +2278,7 @@ html[data-theme="cherteya_new"] .portal-header p {
     font-weight: 800 !important;
     font-size: clamp(13.5px, 1.7vh, 16px) !important;
     letter-spacing: 0.3px !important;
+    max-width: 100%;
 }
 
 /* Контейнер карточек */
@@ -2260,7 +2287,7 @@ html[data-theme="cherteya_new"] .cards-wrapper {
     gap: clamp(24px, 3vw, 44px) !important;
 }
 
-/* Карточки хранилищ — ровно та же плавность 0.22s ease, как у нижних кнопок */
+/* Карточки хранилищ — плавность 0.22s ease */
 html[data-theme="cherteya_new"] .portal-card {
     width: clamp(380px, 31vw, 480px) !important;
     background-color: var(--cn-paper, #FAF3E4) !important;
@@ -2322,7 +2349,7 @@ html[data-theme="cherteya_new"] .portal-card:hover::before {
     border-color: #D96B27 !important;
 }
 
-/* Картинка впритык с перекрытием 2px — полностью убирает любые белые полоски */
+/* Картинка впритык без белых полосок и лишней обрезки */
 html[data-theme="cherteya_new"] .portal-card .card-img-wrapper {
     height: clamp(230px, 35vh, 335px) !important;
     background: #2B1A12 !important;
@@ -2374,7 +2401,7 @@ html[data-theme="cherteya_new"] .portal-card .card-title {
     box-shadow: 4px 4px 0 var(--cn-ink, #2B1A12) !important;
     text-shadow: none !important;
     transform: rotate(-1.1deg);
-    transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease !important;
+    transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease !important;
 }
 html[data-theme="cherteya_new"] .portal-card:nth-child(2) .card-title {
     background: var(--cn-yellow, #FEF08A) !important;
@@ -2407,11 +2434,12 @@ html[data-theme="cherteya_new"] .portal-card .card-desc {
     line-height: 1.32 !important;
 }
 
-/* Кнопки соцсетей и Инструкция — компактно без лишних отступов */
+/* Кнопки соцсетей и Инструкция */
 html[data-theme="cherteya_new"] .social-wrapper {
     margin: 0 !important;
     gap: 14px !important;
-    animation: cnPortalAppear 0.35s ease 0.1s forwards !important;
+    opacity: 1 !important;
+    animation: none !important;
 }
 html[data-theme="cherteya_new"] .social-btn {
     height: clamp(44px, 5.4vh, 52px) !important;
@@ -2451,7 +2479,8 @@ html[data-theme="cherteya_new"] .help-btn {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     font-family: 'Balsamiq Sans', 'Comfortaa', cursive !important;
-    animation: cnPortalAppear 0.35s ease 0.15s forwards !important;
+    opacity: 1 !important;
+    animation: none !important;
     transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease !important;
 }
 html[data-theme="cherteya_new"] .help-btn:hover {
@@ -2462,27 +2491,64 @@ html[data-theme="cherteya_new"] .help-btn:hover {
     transform: translate(-2px, -3px) scale(1.03) !important;
 }
 
-/* На мобильных и очень низких экранах возвращаем естественный скролл */
-@media (max-width: 900px), (max-height: 620px) {
+/* === МОБИЛЬНАЯ АДАПТАЦИЯ ПОРТАЛА (БЕЗ ПЕРЕПОЛНЕНИЯ И ПОЛОСЫ СПРАВА) === */
+@media (max-width: 900px), (max-height: 640px) {
     html[data-theme="cherteya_new"] body:has(.portal-header) {
         height: auto !important;
         max-height: none !important;
         overflow-y: auto !important;
+        overflow-x: hidden !important;
         justify-content: flex-start !important;
-        padding: 20px 15px 28px !important;
+        gap: 24px !important;
+        padding: 26px 18px 34px !important;
+    }
+    html[data-theme="cherteya_new"] .portal-header {
+        width: 100% !important;
+        max-width: 440px !important;
+        padding: 18px 16px 16px !important;
+        box-shadow: 5px 6px 0 var(--cn-ink, #2B1A12), 0 12px 24px rgba(43, 26, 18, 0.24) !important;
+    }
+    html[data-theme="cherteya_new"] .cards-wrapper {
+        width: 100% !important;
+        max-width: 440px !important;
+        gap: 28px !important;
     }
     html[data-theme="cherteya_new"] .portal-card {
         width: 100% !important;
         max-width: 440px !important;
+        box-shadow: 5px 6px 0 var(--cn-ink, #2B1A12), 0 12px 24px rgba(43, 26, 18, 0.24) !important;
     }
 }
+
 @media (max-width: 768px) {
-    html[data-theme="cherteya_new"] .portal-header { padding: 18px 18px !important; }
-    html[data-theme="cherteya_new"] .portal-header h1 { gap: 10px !important; font-size: 26px !important; }
+    html[data-theme="cherteya_new"] .portal-header h1 {
+        gap: 10px !important;
+        font-size: clamp(22px, 6.5vw, 30px) !important;
+        letter-spacing: 1px !important;
+    }
     html[data-theme="cherteya_new"] .portal-header h1::before,
-    html[data-theme="cherteya_new"] .portal-header h1::after { width: 28px !important; height: 28px !important; }
-    html[data-theme="cherteya_new"] .portal-header p { font-size: 13.5px !important; padding: 6px 14px !important; }
-    html[data-theme="cherteya_new"] .portal-card .card-img-wrapper { height: 195px !important; }
+    html[data-theme="cherteya_new"] .portal-header h1::after {
+        display: inline-block !important;
+        width: 28px !important;
+        height: 28px !important;
+    }
+    html[data-theme="cherteya_new"] .portal-header p {
+        font-size: 13.5px !important;
+        padding: 7px 14px !important;
+        border-radius: 18px !important;
+        line-height: 1.3 !important;
+    }
+    html[data-theme="cherteya_new"] .portal-card .card-img-wrapper {
+        height: clamp(190px, 52vw, 240px) !important;
+    }
+    html[data-theme="cherteya_new"] .portal-card .card-title {
+        font-size: 22px !important;
+        padding: 5px 18px !important;
+    }
+    html[data-theme="cherteya_new"] .portal-card .card-desc {
+        min-height: 48px !important;
+        font-size: 13.5px !important;
+    }
 }
 
 

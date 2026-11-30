@@ -400,15 +400,166 @@
         customSelectInstances = [];
     }
 
+    // --- Точная адаптация заголовков (список, модалка, плитка) для cherteya_new ---
+    let titleFitTimer = null;
+    let titleObservers = [];
+    let titleResizeHandler = null;
+
+    function fitSingleOrTwoLines(el, maxSize, minOneLine, minTwoLines) {
+        if (!el || el.offsetParent === null || el.clientWidth === 0) return;
+
+        const range = document.createRange();
+        range.selectNodeContents(el);
+
+        el.style.display = 'block';
+        el.style.whiteSpace = 'nowrap';
+        el.style.overflow = 'hidden';
+        el.style.textOverflow = 'clip';
+        el.style.webkitLineClamp = '';
+        el.style.webkitBoxOrient = '';
+
+        let size = maxSize;
+        el.style.fontSize = size + 'px';
+
+        const getAvailW = () => {
+            const cs = getComputedStyle(el);
+            return el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        };
+
+        // 1. Пытаемся уместить в 1 строку за счёт уменьшения шрифта
+        while (range.getBoundingClientRect().width > getAvailW() + 1 && size > minOneLine) {
+            size -= 1;
+            el.style.fontSize = size + 'px';
+        }
+
+        // 2. Если даже на минимальном размере длинное — переносим на 2 строки
+        if (range.getBoundingClientRect().width > getAvailW() + 1) {
+            el.style.whiteSpace = 'normal';
+            el.style.overflow = 'visible';
+
+            let lh = parseFloat(getComputedStyle(el).lineHeight) || (size * 1.2);
+            while (range.getBoundingClientRect().height > lh * 2.35 && size > minTwoLines) {
+                size -= 1;
+                el.style.fontSize = size + 'px';
+                lh = parseFloat(getComputedStyle(el).lineHeight) || (size * 1.2);
+            }
+
+            if (range.getBoundingClientRect().height > lh * 2.35) {
+                el.style.display = '-webkit-box';
+                el.style.webkitLineClamp = '2';
+                el.style.webkitBoxOrient = 'vertical';
+                el.style.overflow = 'hidden';
+            }
+        } else {
+            el.style.overflow = 'visible';
+        }
+    }
+
+    function fitAllCherteyaTitles() {
+        if (document.documentElement.getAttribute('data-theme') !== 'cherteya_new') return;
+        const is4k = window.innerWidth >= 2560;
+
+        // Список (названия фильмов/игр в таблице)
+        document.querySelectorAll('.movie-row .movie-title').forEach(el => {
+            fitSingleOrTwoLines(el, is4k ? 28 : 24, is4k ? 20 : 16, is4k ? 16 : 13);
+        });
+
+        // Модальное окно (десктоп)
+        if (window.innerWidth >= 768) {
+            const modalTitle = document.getElementById('modalTitle');
+            if (modalTitle) {
+                fitSingleOrTwoLines(modalTitle, is4k ? 36 : 32, 18, 15);
+            }
+        }
+
+        // Плитка (с учётом внутренних отступов новой рамки)
+        document.querySelectorAll('.card-title-container').forEach(container => {
+            const titleEl = container.querySelector('.resize-title');
+            if (!titleEl || container.offsetParent === null) return;
+            const cs = getComputedStyle(container);
+            const maxH = container.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+            const maxW = container.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+            if (maxH <= 0 || maxW <= 0) return;
+
+            titleEl.style.display = 'block';
+            titleEl.style.whiteSpace = 'normal';
+            titleEl.style.overflow = 'visible';
+            titleEl.style.webkitLineClamp = '';
+            titleEl.style.webkitBoxOrient = '';
+
+            let size = 16;
+            titleEl.style.fontSize = size + 'px';
+            while ((titleEl.scrollHeight > maxH || titleEl.scrollWidth > maxW + 1) && size > 9) {
+                size -= 0.5;
+                titleEl.style.fontSize = size + 'px';
+            }
+            if (titleEl.scrollHeight > maxH) {
+                titleEl.style.display = '-webkit-box';
+                titleEl.style.webkitLineClamp = '3';
+                titleEl.style.webkitBoxOrient = 'vertical';
+                titleEl.style.overflow = 'hidden';
+            }
+        });
+    }
+
+    function scheduleTitleFit(delay = 50) {
+        clearTimeout(titleFitTimer);
+        titleFitTimer = setTimeout(fitAllCherteyaTitles, delay);
+    }
+
+    function mountTitleAutoFit() {
+        if (titleResizeHandler) return;
+
+        const renderArea = document.getElementById('render-area');
+        if (renderArea) {
+            const obs = new MutationObserver(() => scheduleTitleFit(60));
+            obs.observe(renderArea, { childList: true, subtree: true });
+            titleObservers.push(obs);
+        }
+
+        const modal = document.getElementById('movieModal');
+        if (modal) {
+            const mObs = new MutationObserver(() => {
+                if (modal.classList.contains('active')) scheduleTitleFit(40);
+            });
+            mObs.observe(modal, { attributes: true, attributeFilter: ['class'] });
+            titleObservers.push(mObs);
+        }
+
+        titleResizeHandler = () => scheduleTitleFit(80);
+        window.addEventListener('resize', titleResizeHandler);
+
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => scheduleTitleFit(30));
+        }
+        document.querySelectorAll('link[rel="stylesheet"][href*="themes.css"]').forEach(link => {
+            link.addEventListener('load', () => scheduleTitleFit(30), { once: true });
+        });
+
+        scheduleTitleFit(80);
+    }
+
+    function unmountTitleAutoFit() {
+        clearTimeout(titleFitTimer);
+        titleObservers.forEach(o => o.disconnect());
+        titleObservers = [];
+        if (titleResizeHandler) {
+            window.removeEventListener('resize', titleResizeHandler);
+            titleResizeHandler = null;
+        }
+    }
+
     function mountCherteyaNewExtras() {
         if (document.documentElement.getAttribute('data-theme') !== 'cherteya_new') return;
         mountCherteyaNewAmbient();
         mountCustomSelects();
+        mountTitleAutoFit();
     }
 
     function unmountCherteyaNewExtras() {
         unmountAmbient();
         unmountCustomSelects();
+        unmountTitleAutoFit();
     }
 
     function syncAmbient(themeName) {

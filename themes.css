@@ -2800,6 +2800,83 @@ html[data-theme="cherteya_new"] #modalStudios {
     }
 }
 
+
+/* Кнопка «В Steam» в таблице — всегда в одну строку */
+html[data-theme="cherteya_new"] .steam-link-btn {
+    white-space: nowrap !important;
+    width: fit-content !important;
+    min-width: 106px !important;
+    padding: 5px 11px !important;
+    gap: 6px !important;
+    line-height: 1.15 !important;
+}
+html[data-theme="cherteya_new"] .steam-link-btn svg {
+    flex-shrink: 0 !important;
+}
+
+/* Плашка «Обновлено: дата» в колонке цен (список Игр и Вишлиста) */
+html[data-theme="cherteya_new"] td:has(.price-badge) > div > div:first-child {
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: fit-content !important;
+    min-width: 104px;
+    padding: 4px 10px !important;
+    margin-bottom: 8px !important;
+    background: #FEF3C7 !important;
+    color: #5C4033 !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 11px !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+    line-height: 1.25 !important;
+}
+html[data-theme="cherteya_new"] td:has(.price-badge) > div > div:first-child br {
+    display: none !important;
+}
+html[data-theme="cherteya_new"] td:has(.price-badge) > div > div:first-child span {
+    color: var(--mint-dark) !important;
+    font-size: 12px !important;
+    font-weight: 900 !important;
+    margin-top: 1px;
+}
+
+/* Плашка «Цены (обновлено ...)» в модальном окне Игр и Вишлиста */
+html[data-theme="cherteya_new"] #modalPriceCol .grid-label,
+html[data-theme="cherteya_new"] .grid-item:has(#modalPrice) .grid-label,
+html[data-theme="cherteya_new"] .grid-label:has(#modalDatePrice) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin: 0 auto 10px !important;
+    padding: 5px 14px !important;
+    background: #FEF3C7 !important;
+    color: var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 12px !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+}
+html[data-theme="cherteya_new"] #modalPriceCol .grid-label span[style*="opacity"],
+html[data-theme="cherteya_new"] .grid-item:has(#modalPrice) .grid-label span[style*="opacity"],
+html[data-theme="cherteya_new"] .grid-label:has(#modalDatePrice) span[style*="opacity"] {
+    opacity: 1 !important;
+    color: #5C4033 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+}
+html[data-theme="cherteya_new"] #modalDatePrice {
+    color: var(--mint-dark) !important;
+    font-weight: 900 !important;
+}
+
+
 /* ==========================================================================
    8. МОБИЛЬНАЯ АДАПТАЦИЯ (всегда в самом конце файла)
    ========================================================================== */

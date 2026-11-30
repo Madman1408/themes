@@ -2138,14 +2138,203 @@ html[data-theme="cherteya_new"] .don-btn.don-slot-3:hover svg {
 
 
 /* ==========================================================================
+   ГЛАВНАЯ СТРАНИЦА АРХИВОВ (lists/index.html) — ТЕМА cherteya_new
+   ========================================================================== */
+
+/* Отключаем 4K-блюр и неоновые падающие звёзды в новой теме */
+html[data-theme="cherteya_new"] body::before,
+html[data-theme="cherteya_new"] #falling-stars-container {
+    display: none !important;
+}
+
+/* Шапка портала — лист скетчбука в клетку с твёрдой тенью */
+html[data-theme="cherteya_new"] .portal-header {
+    position: relative;
+    background-color: var(--cn-paper, #FAF3E4) !important;
+    background-image:
+        linear-gradient(rgba(166, 127, 94, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(166, 127, 94, 0.16) 1px, transparent 1px) !important;
+    background-size: 24px 24px !important;
+    border: 3px solid var(--cn-ink, #2B1A12) !important;
+    border-radius: 26px !important;
+    box-shadow: 8px 9px 0 var(--cn-ink, #2B1A12), 0 18px 36px rgba(43, 26, 18, 0.25) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Декоративный мятный скотч сверху по центру шапки */
+html[data-theme="cherteya_new"] .portal-header::before {
+    content: '';
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1.5deg);
+    width: 96px;
+    height: 20px;
+    background-color: var(--cn-mint-bright, #34D899);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Crect width='44' height='22' fill='%2334D899'/%3E%3Cpath d='M-6 6 Q5 1 16 6 T38 6 T60 6' fill='none' stroke='%23164B35' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M-6 15 Q5 20 16 15 T38 15 T60 15' fill='none' stroke='%23164B35' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-size: 44px 22px;
+    border: 2px solid var(--cn-ink, #2B1A12);
+    border-radius: 4px;
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.35);
+    pointer-events: none;
+}
+
+html[data-theme="cherteya_new"] .portal-header h1 {
+    font-family: 'Balsamiq Sans', 'Comfortaa', cursive !important;
+    color: var(--cn-ink, #2B1A12) !important;
+    text-shadow: 3px 3px 0 var(--cn-yellow, #FEF08A) !important;
+    letter-spacing: 2px !important;
+}
+
+html[data-theme="cherteya_new"] .portal-header h1::before,
+html[data-theme="cherteya_new"] .portal-header h1::after {
+    content: '🍃' !important;
+    color: inherit !important;
+    filter: drop-shadow(1px 2px 0 rgba(43, 26, 18, 0.35)) !important;
+}
+
+html[data-theme="cherteya_new"] .portal-header p {
+    color: #5C4033 !important;
+    opacity: 1 !important;
+    font-weight: 700 !important;
+}
+
+/* Карточки хранилищ (Игровая / Кино и Сериалы) — обложка скетчбука с кремовым листом */
+html[data-theme="cherteya_new"] .portal-card {
+    background-color: var(--cn-paper, #FAF3E4) !important;
+    background-image:
+        linear-gradient(rgba(166, 127, 94, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(166, 127, 94, 0.16) 1px, transparent 1px) !important;
+    background-size: 24px 24px !important;
+    border: 3px solid var(--cn-ink, #2B1A12) !important;
+    border-radius: 26px !important;
+    padding: 14px !important;
+    box-shadow: 8px 9px 0 var(--cn-ink, #2B1A12), 0 16px 34px rgba(43, 26, 18, 0.25) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+html[data-theme="cherteya_new"] .portal-card::before {
+    top: 6px !important; left: 6px !important; right: 6px !important; bottom: 6px !important;
+    border: 2px dashed rgba(43, 26, 18, 0.22) !important;
+    border-radius: 19px !important;
+}
+
+/* Скотч сверху каждой карточки */
+html[data-theme="cherteya_new"] .portal-card::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 78px;
+    height: 18px;
+    background-color: var(--cn-mint-bright, #34D899);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Crect width='44' height='22' fill='%2334D899'/%3E%3Cpath d='M-6 6 Q5 1 16 6 T38 6 T60 6' fill='none' stroke='%23164B35' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M-6 15 Q5 20 16 15 T38 15 T60 15' fill='none' stroke='%23164B35' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-size: 44px 22px;
+    border: 2px solid var(--cn-ink, #2B1A12);
+    border-radius: 4px;
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.35);
+    pointer-events: none;
+    z-index: 12;
+}
+html[data-theme="cherteya_new"] .portal-card:nth-child(2)::after {
+    transform: translateX(-50%) rotate(2.2deg);
+}
+
+html[data-theme="cherteya_new"] .portal-card:hover {
+    transform: translateY(-10px) scale(1.015) !important;
+    border-color: var(--cn-ink, #2B1A12) !important;
+    box-shadow: 12px 14px 0 var(--cn-ink, #2B1A12), 0 22px 42px rgba(43, 26, 18, 0.3) !important;
+}
+html[data-theme="cherteya_new"] .portal-card:hover::before {
+    border-color: #D96B27 !important;
+}
+
+/* Постер-полароид внутри карточки */
+html[data-theme="cherteya_new"] .card-img-wrapper {
+    background: var(--cn-paper-bright, #FFFDF8) !important;
+    border: 2.5px solid var(--cn-ink, #2B1A12) !important;
+    border-radius: 16px !important;
+    box-shadow: 4px 4px 0 var(--cn-ink, #2B1A12) !important;
+}
+html[data-theme="cherteya_new"] .card-img {
+    top: 5px !important; left: 5px !important;
+    width: calc(100% - 10px) !important;
+    height: calc(100% - 10px) !important;
+    border-radius: 11px !important;
+}
+html[data-theme="cherteya_new"] .card-overlay {
+    display: none !important;
+}
+
+html[data-theme="cherteya_new"] .card-title {
+    font-family: 'Balsamiq Sans', 'Comfortaa', cursive !important;
+    color: var(--cn-ink, #2B1A12) !important;
+    text-shadow: 2px 2px 0 var(--cn-yellow, #FEF08A) !important;
+}
+html[data-theme="cherteya_new"] .portal-card:hover .card-title {
+    color: #B34F15 !important;
+    text-shadow: 2px 2px 0 var(--cn-yellow, #FEF08A) !important;
+}
+html[data-theme="cherteya_new"] .card-desc {
+    color: #5C4033 !important;
+    font-weight: 700 !important;
+}
+
+/* Кнопки соцсетей — стикеры */
+html[data-theme="cherteya_new"] .social-btn {
+    background: var(--cn-paper-bright, #FFFDF8) !important;
+    color: var(--cn-ink, #2B1A12) !important;
+    border: 2.5px solid var(--cn-ink, #2B1A12) !important;
+    box-shadow: 4px 4px 0 var(--cn-ink, #2B1A12) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    font-family: 'Balsamiq Sans', 'Comfortaa', cursive !important;
+}
+html[data-theme="cherteya_new"] .social-btn.pill-btn {
+    background: #DBEAFE !important;
+}
+html[data-theme="cherteya_new"] .social-btn:hover {
+    background: var(--cn-mint-bright, #34D899) !important;
+    color: var(--cn-ink, #2B1A12) !important;
+    border-color: var(--cn-ink, #2B1A12) !important;
+    box-shadow: 6px 6px 0 var(--cn-ink, #2B1A12) !important;
+    transform: translate(-2px, -3px) !important;
+}
+html[data-theme="cherteya_new"] .social-btn:active {
+    transform: translate(1px, 1px) !important;
+    box-shadow: 2px 2px 0 var(--cn-ink, #2B1A12) !important;
+}
+
+/* Кнопка «Инструкция» — жёлтый стикер как кнопка «Случайная» */
+html[data-theme="cherteya_new"] .help-btn {
+    background: var(--cn-yellow, #FEF08A) !important;
+    color: var(--cn-ink, #2B1A12) !important;
+    border: 2.5px solid var(--cn-ink, #2B1A12) !important;
+    box-shadow: 4px 4px 0 var(--cn-ink, #2B1A12) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    font-family: 'Balsamiq Sans', 'Comfortaa', cursive !important;
+}
+html[data-theme="cherteya_new"] .help-btn:hover {
+    background: var(--cn-mint-bright, #34D899) !important;
+    color: var(--cn-ink, #2B1A12) !important;
+    border-color: var(--cn-ink, #2B1A12) !important;
+    box-shadow: 6px 6px 0 var(--cn-ink, #2B1A12) !important;
+    transform: translate(-2px, -3px) !important;
+}
+html[data-theme="cherteya_new"] .help-btn:active {
+    transform: translate(1px, 1px) !important;
+    box-shadow: 2px 2px 0 var(--cn-ink, #2B1A12) !important;
+}
+
+
+
+/* ==========================================================================
    8. МОБИЛЬНАЯ АДАПТАЦИЯ (всегда в самом конце файла)
    ========================================================================== */
-   
-   
-   
-   
-   
-  
 
 /* Прокрутка списка частей в модальном окне при большом количестве записей */
 html[data-theme="cherteya_new"] .parts-modal-content {

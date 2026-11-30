@@ -2260,7 +2260,7 @@ html[data-theme="cherteya_new"] .cards-wrapper {
     gap: clamp(24px, 3vw, 44px) !important;
 }
 
-/* Карточки хранилищ — плавное приближение при наведении */
+/* Карточки хранилищ — ровно та же плавность 0.22s ease, как у нижних кнопок */
 html[data-theme="cherteya_new"] .portal-card {
     width: clamp(340px, 28vw, 415px) !important;
     background-color: var(--cn-paper, #FAF3E4) !important;
@@ -2274,10 +2274,10 @@ html[data-theme="cherteya_new"] .portal-card {
     box-shadow: 7px 8px 0 var(--cn-ink, #2B1A12), 0 14px 30px rgba(43, 26, 18, 0.24) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    opacity: 0;
-    animation: cnPortalAppear 0.35s ease forwards !important;
-    transform: translate(0, 0) scale(1);
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease !important;
+    opacity: 1 !important;
+    animation: none !important;
+    transform: translate(0, 0) scale(1) !important;
+    transition: transform 0.22s ease, box-shadow 0.22s ease !important;
     will-change: transform;
 }
 
@@ -2285,6 +2285,7 @@ html[data-theme="cherteya_new"] .portal-card::before {
     top: 6px !important; left: 6px !important; right: 6px !important; bottom: 6px !important;
     border: 2px dashed rgba(43, 26, 18, 0.22) !important;
     border-radius: 17px !important;
+    transition: border-color 0.22s ease !important;
 }
 
 html[data-theme="cherteya_new"] .portal-card::after {
@@ -2309,37 +2310,41 @@ html[data-theme="cherteya_new"] .portal-card:nth-child(2)::after {
 }
 
 html[data-theme="cherteya_new"] .portal-card:hover {
-    transform: translate(-3px, -6px) scale(1.035) !important;
+    transform: translate(-2px, -3px) scale(1.025) !important;
     border-color: var(--cn-ink, #2B1A12) !important;
-    box-shadow: 11px 13px 0 var(--cn-ink, #2B1A12), 0 22px 42px rgba(43, 26, 18, 0.3) !important;
+    box-shadow: 10px 11px 0 var(--cn-ink, #2B1A12), 0 20px 36px rgba(43, 26, 18, 0.28) !important;
 }
 html[data-theme="cherteya_new"] .portal-card:active {
-    transform: translate(1px, 1px) scale(0.995) !important;
+    transform: translate(1px, 1px) scale(1) !important;
     box-shadow: 4px 5px 0 var(--cn-ink, #2B1A12) !important;
 }
 html[data-theme="cherteya_new"] .portal-card:hover::before {
     border-color: #D96B27 !important;
 }
 
-/* Картинка без белых обводок — на всю область рамки */
+/* Картинка впритык с перекрытием 2px — полностью убирает любые белые полоски */
 html[data-theme="cherteya_new"] .portal-card .card-img-wrapper {
-    height: clamp(170px, 27vh, 250px) !important;
-    background: var(--cn-ink, #2B1A12) !important;
-    border: 2.5px solid var(--cn-ink, #2B1A12) !important;
+    height: clamp(160px, 25vh, 240px) !important;
+    background: #2B1A12 !important;
+    padding: 0 !important;
+    border: 2.5px solid #2B1A12 !important;
     border-radius: 15px !important;
-    box-shadow: 4px 4px 0 var(--cn-ink, #2B1A12) !important;
+    box-shadow: 4px 4px 0 #2B1A12 !important;
+    overflow: hidden !important;
+    isolation: isolate;
 }
 html[data-theme="cherteya_new"] .portal-card .card-img {
-    top: 0 !important;
-    left: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
+    top: -2px !important;
+    left: -2px !important;
+    width: calc(100% + 4px) !important;
+    height: calc(100% + 4px) !important;
     border-radius: 0 !important;
     object-fit: cover !important;
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    transform: scale(1.03) !important;
+    transition: transform 0.22s ease !important;
 }
 html[data-theme="cherteya_new"] .portal-card:hover .card-img {
-    transform: scale(1.06) !important;
+    transform: scale(1.07) !important;
 }
 html[data-theme="cherteya_new"] .portal-card .card-overlay {
     display: none !important;

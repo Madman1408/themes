@@ -2,6 +2,21 @@
     const STORAGE_KEY = 'streamer_site_theme';
     const DEFAULT_THEME = 'cherteya_old';
 
+	// Автоматический сброс кэша themes.css на всех страницах
+    function bustThemeCssCache() {
+        if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
+        document.querySelectorAll('link[rel="stylesheet"][href*="themes.css"]').forEach(link => {
+            if (link.dataset.cacheBusted === '1') return;
+            link.dataset.cacheBusted = '1';
+            const base = (link.getAttribute('href') || '').split('?')[0];
+            link.setAttribute('href', base + '?t=' + Date.now());
+        });
+    }
+    bustThemeCssCache();
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bustThemeCssCache, { once: true });
+    }
+
     const FLOATING_STICKERS = [
         // 1. Белая кружка на зелёной подставке-лягушке с анимированным дымком
         {

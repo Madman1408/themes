@@ -2141,15 +2141,24 @@ html[data-theme="cherteya_new"] .don-btn.don-slot-3:hover svg {
    ГЛАВНАЯ СТРАНИЦА АРХИВОВ (lists/index.html) — ТЕМА cherteya_new
    ========================================================================== */
 
-/* Отключаем 4K-блюр и неоновые падающие звёзды в новой теме */
-html[data-theme="cherteya_new"] body::before,
 html[data-theme="cherteya_new"] #falling-stars-container {
     display: none !important;
 }
+html[data-theme="cherteya_new"] body:has(.portal-header)::before {
+    display: none !important;
+}
 
-/* Шапка портала — лист скетчбука в клетку с твёрдой тенью */
-html[data-theme="cherteya_new"] .portal-header {
+/* Контент выше фоновых стикеров */
+html[data-theme="cherteya_new"] .portal-header,
+html[data-theme="cherteya_new"] .cards-wrapper,
+html[data-theme="cherteya_new"] .social-wrapper,
+html[data-theme="cherteya_new"] .help-btn {
     position: relative;
+    z-index: 2;
+}
+
+/* Шапка портала — лист скетчбука в клетку */
+html[data-theme="cherteya_new"] .portal-header {
     background-color: var(--cn-paper, #FAF3E4) !important;
     background-image:
         linear-gradient(rgba(166, 127, 94, 0.16) 1px, transparent 1px),
@@ -2160,9 +2169,10 @@ html[data-theme="cherteya_new"] .portal-header {
     box-shadow: 8px 9px 0 var(--cn-ink, #2B1A12), 0 18px 36px rgba(43, 26, 18, 0.25) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+    padding: 28px 50px 26px !important;
 }
 
-/* Декоративный мятный скотч сверху по центру шапки */
+/* Мятный скотч сверху шапки */
 html[data-theme="cherteya_new"] .portal-header::before {
     content: '';
     position: absolute;
@@ -2180,27 +2190,49 @@ html[data-theme="cherteya_new"] .portal-header::before {
     pointer-events: none;
 }
 
+/* Заголовок «ДЛЯ ЧАТИКА» + место под стикеры по бокам */
 html[data-theme="cherteya_new"] .portal-header h1 {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 16px !important;
     font-family: 'Balsamiq Sans', 'Comfortaa', cursive !important;
     color: var(--cn-ink, #2B1A12) !important;
     text-shadow: 3px 3px 0 var(--cn-yellow, #FEF08A) !important;
     letter-spacing: 2px !important;
+    margin-bottom: 16px !important;
 }
 
 html[data-theme="cherteya_new"] .portal-header h1::before,
 html[data-theme="cherteya_new"] .portal-header h1::after {
-    content: '🍃' !important;
-    color: inherit !important;
-    filter: drop-shadow(1px 2px 0 rgba(43, 26, 18, 0.35)) !important;
+    content: '' !important;
+    display: inline-block !important;
+    width: 46px !important;
+    height: 46px !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    filter: drop-shadow(2px 3px 0 rgba(43, 26, 18, 0.38)) !important;
 }
 
+/* Плашка-капсула для подзаголовка «Выбери хранилище...» */
 html[data-theme="cherteya_new"] .portal-header p {
-    color: #5C4033 !important;
+    display: inline-block !important;
+    background: var(--cn-paper-bright, #FFFDF8) !important;
+    color: var(--cn-ink, #2B1A12) !important;
+    border: 2.5px solid var(--cn-ink, #2B1A12) !important;
+    border-radius: 999px !important;
+    padding: 8px 24px !important;
+    box-shadow: 3px 3px 0 var(--cn-ink, #2B1A12) !important;
     opacity: 1 !important;
-    font-weight: 700 !important;
+    font-weight: 800 !important;
+    font-size: 17px !important;
+    letter-spacing: 0.4px !important;
 }
 
-/* Карточки хранилищ (Игровая / Кино и Сериалы) — обложка скетчбука с кремовым листом */
+/* Карточки хранилищ */
 html[data-theme="cherteya_new"] .portal-card {
     background-color: var(--cn-paper, #FAF3E4) !important;
     background-image:
@@ -2221,7 +2253,6 @@ html[data-theme="cherteya_new"] .portal-card::before {
     border-radius: 19px !important;
 }
 
-/* Скотч сверху каждой карточки */
 html[data-theme="cherteya_new"] .portal-card::after {
     content: '';
     position: absolute;
@@ -2252,38 +2283,81 @@ html[data-theme="cherteya_new"] .portal-card:hover::before {
     border-color: #D96B27 !important;
 }
 
-/* Постер-полароид внутри карточки */
-html[data-theme="cherteya_new"] .card-img-wrapper {
+/* Постер-полароид (строго внутри .portal-card, чтобы НЕ трогать Кино и Игры!) */
+html[data-theme="cherteya_new"] .portal-card .card-img-wrapper {
     background: var(--cn-paper-bright, #FFFDF8) !important;
     border: 2.5px solid var(--cn-ink, #2B1A12) !important;
     border-radius: 16px !important;
     box-shadow: 4px 4px 0 var(--cn-ink, #2B1A12) !important;
 }
-html[data-theme="cherteya_new"] .card-img {
+html[data-theme="cherteya_new"] .portal-card .card-img {
     top: 5px !important; left: 5px !important;
     width: calc(100% - 10px) !important;
     height: calc(100% - 10px) !important;
     border-radius: 11px !important;
 }
-html[data-theme="cherteya_new"] .card-overlay {
+html[data-theme="cherteya_new"] .portal-card .card-overlay {
     display: none !important;
 }
 
-html[data-theme="cherteya_new"] .card-title {
+/* Плашки для заголовков и описаний внутри карточек */
+html[data-theme="cherteya_new"] .portal-card .card-info {
+    padding: 20px 10px 10px !important;
+}
+html[data-theme="cherteya_new"] .portal-card .card-info > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+html[data-theme="cherteya_new"] .portal-card .card-title {
+    display: inline-block !important;
     font-family: 'Balsamiq Sans', 'Comfortaa', cursive !important;
+    font-size: 28px !important;
     color: var(--cn-ink, #2B1A12) !important;
-    text-shadow: 2px 2px 0 var(--cn-yellow, #FEF08A) !important;
+    background: #A7F3D0 !important;
+    border: 2.5px solid var(--cn-ink, #2B1A12) !important;
+    border-radius: 16px !important;
+    padding: 7px 24px !important;
+    margin-bottom: 0 !important;
+    box-shadow: 4px 4px 0 var(--cn-ink, #2B1A12) !important;
+    text-shadow: none !important;
+    transform: rotate(-1.2deg);
+    transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease !important;
+}
+html[data-theme="cherteya_new"] .portal-card:nth-child(2) .card-title {
+    background: var(--cn-yellow, #FEF08A) !important;
+    transform: rotate(1.2deg);
 }
 html[data-theme="cherteya_new"] .portal-card:hover .card-title {
-    color: #B34F15 !important;
-    text-shadow: 2px 2px 0 var(--cn-yellow, #FEF08A) !important;
+    color: var(--cn-ink, #2B1A12) !important;
+    background: var(--cn-mint-bright, #34D899) !important;
+    text-shadow: none !important;
+    transform: rotate(0deg) translateY(-2px) !important;
+    box-shadow: 5px 5px 0 var(--cn-ink, #2B1A12) !important;
 }
-html[data-theme="cherteya_new"] .card-desc {
-    color: #5C4033 !important;
+html[data-theme="cherteya_new"] .portal-card:nth-child(2):hover .card-title {
+    background: #FDE047 !important;
+}
+html[data-theme="cherteya_new"] .portal-card .card-desc {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 64px !important;
+    padding: 10px 16px !important;
+    background: var(--cn-paper-bright, #FFFDF8) !important;
+    color: #4A3224 !important;
+    border: 2px solid var(--cn-ink, #2B1A12) !important;
+    border-radius: 14px !important;
+    box-shadow: 3px 3px 0 rgba(43, 26, 18, 0.28) !important;
     font-weight: 700 !important;
+    font-size: 15px !important;
+    line-height: 1.38 !important;
 }
 
-/* Кнопки соцсетей — стикеры */
+/* Кнопки соцсетей и Инструкция */
 html[data-theme="cherteya_new"] .social-btn {
     background: var(--cn-paper-bright, #FFFDF8) !important;
     color: var(--cn-ink, #2B1A12) !important;
@@ -2293,9 +2367,7 @@ html[data-theme="cherteya_new"] .social-btn {
     -webkit-backdrop-filter: none !important;
     font-family: 'Balsamiq Sans', 'Comfortaa', cursive !important;
 }
-html[data-theme="cherteya_new"] .social-btn.pill-btn {
-    background: #DBEAFE !important;
-}
+html[data-theme="cherteya_new"] .social-btn.pill-btn { background: #DBEAFE !important; }
 html[data-theme="cherteya_new"] .social-btn:hover {
     background: var(--cn-mint-bright, #34D899) !important;
     color: var(--cn-ink, #2B1A12) !important;
@@ -2303,12 +2375,6 @@ html[data-theme="cherteya_new"] .social-btn:hover {
     box-shadow: 6px 6px 0 var(--cn-ink, #2B1A12) !important;
     transform: translate(-2px, -3px) !important;
 }
-html[data-theme="cherteya_new"] .social-btn:active {
-    transform: translate(1px, 1px) !important;
-    box-shadow: 2px 2px 0 var(--cn-ink, #2B1A12) !important;
-}
-
-/* Кнопка «Инструкция» — жёлтый стикер как кнопка «Случайная» */
 html[data-theme="cherteya_new"] .help-btn {
     background: var(--cn-yellow, #FEF08A) !important;
     color: var(--cn-ink, #2B1A12) !important;
@@ -2325,9 +2391,22 @@ html[data-theme="cherteya_new"] .help-btn:hover {
     box-shadow: 6px 6px 0 var(--cn-ink, #2B1A12) !important;
     transform: translate(-2px, -3px) !important;
 }
-html[data-theme="cherteya_new"] .help-btn:active {
-    transform: translate(1px, 1px) !important;
-    box-shadow: 2px 2px 0 var(--cn-ink, #2B1A12) !important;
+
+@media (max-width: 768px) {
+    html[data-theme="cherteya_new"] .portal-header { padding: 20px 18px !important; }
+    html[data-theme="cherteya_new"] .portal-header h1 { gap: 10px !important; }
+    html[data-theme="cherteya_new"] .portal-header h1::before,
+    html[data-theme="cherteya_new"] .portal-header h1::after { width: 30px !important; height: 30px !important; }
+    html[data-theme="cherteya_new"] .portal-header p { font-size: 14px !important; padding: 6px 14px !important; }
+    html[data-theme="cherteya_new"] .portal-card .card-title { font-size: 23px !important; padding: 6px 18px !important; }
+    html[data-theme="cherteya_new"] .portal-card .card-desc { min-height: 52px !important; font-size: 13.5px !important; }
+}
+@media (min-width: 2560px) {
+    html[data-theme="cherteya_new"] .portal-header h1::before,
+    html[data-theme="cherteya_new"] .portal-header h1::after { width: 68px !important; height: 68px !important; }
+    html[data-theme="cherteya_new"] .portal-header p { font-size: 24px !important; padding: 12px 36px !important; }
+    html[data-theme="cherteya_new"] .portal-card .card-title { font-size: 40px !important; padding: 10px 34px !important; }
+    html[data-theme="cherteya_new"] .portal-card .card-desc { min-height: 92px !important; font-size: 20px !important; padding: 14px 22px !important; }
 }
 
 

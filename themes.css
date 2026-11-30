@@ -306,6 +306,10 @@ html[data-theme="cherteya_new"] .header::after {
 }
 
 html[data-theme="cherteya_new"] .header-top h1 {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 14px !important;
     color: var(--cn-ink) !important;
     font-weight: 700 !important;
     text-shadow: 3px 3px 0 var(--cn-yellow) !important;
@@ -314,11 +318,24 @@ html[data-theme="cherteya_new"] .header-top h1 {
 
 html[data-theme="cherteya_new"] .header-top h1::before,
 html[data-theme="cherteya_new"] .header-top h1::after {
-    filter: drop-shadow(2px 2px 0 var(--cn-ink)) !important;
+    content: '' !important;
+    display: inline-block !important;
+    width: 40px !important;
+    height: 40px !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    filter: drop-shadow(2px 3px 0 rgba(43, 26, 18, 0.36)) !important;
     animation: cnewLeafWiggle 3.4s ease-in-out infinite;
+}
+html[data-theme="cherteya_new"] .header-top h1::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M7 12C7 7 11 4 24 4s17 3 17 8v15c0 5-4 8-17 8h-6l-9 8 3-8c-4-1-5-4-5-8z' fill='%2334D899' stroke='%232B1A12' stroke-width='3.2' stroke-linejoin='round'/%3E%3Ccircle cx='16.5' cy='19.5' r='2.7' fill='%232B1A12'/%3E%3Ccircle cx='24' cy='19.5' r='2.7' fill='%232B1A12'/%3E%3Ccircle cx='31.5' cy='19.5' r='2.7' fill='%232B1A12'/%3E%3C/svg%3E") !important;
 }
 html[data-theme="cherteya_new"] .header-top h1::after {
     animation-delay: -1.7s;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M41 12c0-5-4-8-17-8S7 7 7 12v15c0 5 4 8 17 8h6l9 8-3-8c4-1 5-4 5-8z' fill='%23FEF08A' stroke='%232B1A12' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M24 27.5s-8-4.7-8-9.9c0-2.6 2-4.3 4.4-4.3 1.6 0 2.9.9 3.6 2.1.7-1.2 2-2.1 3.6-2.1 2.4 0 4.4 1.7 4.4 4.3 0 5.2-8 9.9-8 9.9z' fill='%23FF7A90' stroke='%232B1A12' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
 }
 
 /* --- Кнопки шапки --- */
@@ -2584,7 +2601,204 @@ html[data-theme="cherteya_new"] .help-btn:hover {
     }
 }
 
+/* ==========================================================================
+   ПЛАШКИ ГОДА (ПЛИТКА), НАЗВАНИЯ/ГОДА/ЖАНРОВ/СТУДИЙ (СПИСОК И МОДАЛКА)
+   ========================================================================== */
 
+/* 1. Режим плитки: плашка для года рядом с временем / Steam */
+html[data-theme="cherteya_new"] .card-date-meta {
+    gap: 6px !important;
+    padding-bottom: 2px;
+}
+html[data-theme="cherteya_new"] .card-date-meta > span:first-child:not(.grid-time-badge) {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    background: #FEF3C7 !important;
+    color: var(--cn-ink) !important;
+    border: 1.5px solid var(--cn-ink) !important;
+    border-radius: 10px !important;
+    padding: 2px 9px !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+}
+html[data-theme="cherteya_new"] .grid-time-badge {
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+    font-weight: 800 !important;
+}
+
+/* 2. Режим списка: плашки названия, года, жанров и студий */
+html[data-theme="cherteya_new"] .movie-info {
+    padding: 4px 8px 8px 10px !important;
+    gap: 8px !important;
+}
+html[data-theme="cherteya_new"] .movie-header {
+    align-items: center !important;
+    gap: 10px !important;
+    padding-bottom: 3px;
+}
+html[data-theme="cherteya_new"] .movie-title {
+    box-sizing: border-box;
+    max-width: 100%;
+    background: var(--cn-paper-bright) !important;
+    color: var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 13px !important;
+    padding: 4px 14px !important;
+    box-shadow: 3px 3px 0 var(--cn-ink) !important;
+    text-shadow: 2px 2px 0 var(--cn-yellow) !important;
+}
+html[data-theme="cherteya_new"] .movie-meta-box {
+    margin-top: 0 !important;
+    gap: 8px !important;
+}
+html[data-theme="cherteya_new"] .movie-year {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    background: var(--cn-yellow) !important;
+    color: var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 11px !important;
+    padding: 4px 11px !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    line-height: 1.1 !important;
+    box-shadow: 2px 2px 0 var(--cn-ink) !important;
+    opacity: 1 !important;
+}
+html[data-theme="cherteya_new"] .movie-header .copy-btn {
+    top: 0 !important;
+}
+
+/* Жанры в списке — нежно-лимонная плашка (как в модальном окне) */
+html[data-theme="cherteya_new"] .movie-genres:empty {
+    display: none !important;
+}
+html[data-theme="cherteya_new"] .movie-genres {
+    display: inline-flex !important;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    background: #FEF3C7 !important;
+    color: var(--cn-ink) !important;
+    border: 1.5px solid var(--cn-ink) !important;
+    border-radius: 10px !important;
+    padding: 3px 12px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    line-height: 1.3 !important;
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.3) !important;
+    opacity: 1 !important;
+}
+
+/* Студии в списке — светлая бумажная плашка с рыжим акцентом слева */
+html[data-theme="cherteya_new"] .movie-studios-list:empty {
+    display: none !important;
+}
+html[data-theme="cherteya_new"] .movie-studios-list {
+    display: inline-flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 0 !important;
+    background: var(--cn-paper-bright) !important;
+    color: #5C341A !important;
+    border: 1.5px solid var(--cn-ink) !important;
+    border-left: 4px solid var(--cn-leather) !important;
+    border-radius: 6px 10px 10px 6px !important;
+    padding: 4px 12px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    box-shadow: 2px 2px 0 rgba(43, 26, 18, 0.28) !important;
+}
+
+/* 3. Модальное окно: плашки названия, года и студий */
+html[data-theme="cherteya_new"] .modal-title-wrapper {
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 2px 6px 6px 0 !important;
+    overflow: visible !important;
+}
+html[data-theme="cherteya_new"] .modal-title {
+    box-sizing: border-box;
+    max-width: 100%;
+    background: var(--cn-paper) !important;
+    color: var(--cn-ink) !important;
+    border: 2.5px solid var(--cn-ink) !important;
+    border-radius: 15px !important;
+    padding: 6px 16px !important;
+    box-shadow: 4px 4px 0 var(--cn-ink) !important;
+    text-shadow: 2px 2px 0 var(--cn-yellow) !important;
+}
+html[data-theme="cherteya_new"] .modal-title-extras {
+    margin-top: 0 !important;
+    gap: 8px !important;
+}
+html[data-theme="cherteya_new"] .modal-year {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    background: var(--cn-yellow) !important;
+    color: var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-radius: 12px !important;
+    padding: 5px 12px !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    line-height: 1.1 !important;
+    box-shadow: 3px 3px 0 var(--cn-ink) !important;
+    opacity: 1 !important;
+}
+
+html[data-theme="cherteya_new"] #modalStudios {
+    display: inline-flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 6px !important;
+    padding: 8px 15px !important;
+    background: var(--cn-paper-bright) !important;
+    color: var(--cn-ink) !important;
+    border: 2px solid var(--cn-ink) !important;
+    border-left: 4px solid var(--cn-leather) !important;
+    border-radius: 8px 13px 13px 8px !important;
+    box-shadow: 3px 3px 0 var(--cn-ink) !important;
+    font-weight: 700 !important;
+    font-size: 14.5px !important;
+    line-height: 1.4 !important;
+}
+
+@media (min-width: 1920px) {
+    html[data-theme="cherteya_new"] .header-top h1::before,
+    html[data-theme="cherteya_new"] .header-top h1::after {
+        width: 48px !important;
+        height: 48px !important;
+    }
+}
+@media (max-width: 768px) {
+    html[data-theme="cherteya_new"] .header-top h1 {
+        gap: 10px !important;
+    }
+    html[data-theme="cherteya_new"] .header-top h1::before,
+    html[data-theme="cherteya_new"] .header-top h1::after {
+        width: 28px !important;
+        height: 28px !important;
+    }
+    html[data-theme="cherteya_new"] .modal-title {
+        padding: 5px 12px !important;
+    }
+    html[data-theme="cherteya_new"] .modal-year {
+        font-size: 15px !important;
+        padding: 4px 10px !important;
+    }
+}
 
 /* ==========================================================================
    8. МОБИЛЬНАЯ АДАПТАЦИЯ (всегда в самом конце файла)
